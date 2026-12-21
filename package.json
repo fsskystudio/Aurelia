@@ -1,0 +1,20 @@
+{
+  "name": "aurelia-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aurelia — 你的口袋 AI 小窝（Capacitor 6 Android App）",
+  "scripts": {
+    "cap:add": "cap add android",
+    "cap:sync": "cap sync android",
+    "android:patch": "python3 scripts/patch_android.py",
+    "android:build": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.4",
+    "@capacitor/app": "6.0.3",
+    "@capacitor/core": "6.2.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.4"
+  }
+}

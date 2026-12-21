@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#EDF0FA">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>Aurelia · 你的口袋 AI 小窝</title>
+<style>
+
+/* ============ tokens ============ */
+:root{
+  --accent:#9B72FF; --accent-2:#C9B4FF; --accent-deep:#6C46DB;
+  --accent-rgb:155,114,255; --accent2-rgb:201,180,255;
+  --bg1:#EEF0FB; --bg2:#F7F1FC; --bg3:#E7EFFB;
+  --text:#1E1B36; --text-2:#56537A; --text-3:#8A88A8;
+  --glass:rgba(255,255,255,.58); --glass-2:rgba(255,255,255,.42); --glass-strong:rgba(255,255,255,.82);
+  --stroke:rgba(255,255,255,.78); --stroke-2:rgba(100,85,160,.14);
+  --shadow:0 20px 52px -20px rgba(80,60,150,.32);
+  --shadow-sm:0 8px 22px -12px rgba(80,60,150,.30);
+  --chat-her:rgba(255,255,255,.74);
+  --input-bg:rgba(255,255,255,.66);
+  --safe-top:env(safe-area-inset-top, 0px);
+  --safe-bottom:env(safe-area-inset-bottom, 0px);
+  --app-max:560px;
+  --header-h:50px;
+  --nav-h:58px;
+}
+[data-theme="dark"]{
+  --bg1:#0C0D1B; --bg2:#15122C; --bg3:#0A1220;
+  --text:#F2F0FC; --text-2:#BBB8D8; --text-3:#8B88AE;
+  --glass:rgba(255,255,255,.068); --glass-2:rgba(255,255,255,.045); --glass-strong:rgba(26,24,50,.86);
+  --stroke:rgba(255,255,255,.13); --stroke-2:rgba(255,255,255,.09);
+  --shadow:0 22px 60px -20px rgba(0,0,0,.7);
+  --shadow-sm:0 10px 26px -12px rgba(0,0,0,.55);
+  --chat-her:rgba(255,255,255,.085);
+  --input-bg:rgba(255,255,255,.07);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation}
+html,body{height:100%;overscroll-behavior:none}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe UI",sans-serif;
+  color:var(--text);background:var(--bg1);overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  -webkit-user-select:none;user-select:none;
+}
+input,textarea{-webkit-user-select:text;user-select:text}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 6% -10%, rgba(var(--accent-rgb),.30), transparent 62%),
+    radial-gradient(820px 560px at 100% 0%, rgba(var(--accent2-rgb),.36), transparent 60%),
+    radial-gradient(760px 620px at 48% 118%, rgba(var(--accent-rgb),.24), transparent 64%),
+    linear-gradient(160deg,var(--bg1),var(--bg2) 50%,var(--bg3));
+  transition:background .5s;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.28) 1px, transparent 1.4px);
+  background-size:26px 26px;opacity:.34;mix-blend-mode:soft-light;
+}
+button{font-family:inherit;color:inherit}
+input,button,textarea{font-family:inherit}
+*{scrollbar-width:thin;scrollbar-color:rgba(var(--accent-rgb),.35) transparent}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:rgba(var(--accent-rgb),.32);border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+.ic{width:18px;height:18px;display:block;flex:none}
+.glass{
+  background:var(--glass);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);
+  border:1px solid var(--stroke);box-shadow:var(--shadow);
+}
+.glass-card{
+  background:var(--glass);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid var(--stroke);box-shadow:var(--shadow-sm);border-radius:22px;transition:border-color .22s,box-shadow .22s,transform .22s;
+}
+.avatar{width:40px;height:40px;border-radius:14px;object-fit:cover;flex:none;border:2px solid rgba(255,255,255,.75);box-shadow:0 6px 16px -8px rgba(var(--accent-rgb),.65);background:#d9ccff}
+[data-theme="dark"] .avatar{border-color:rgba(255,255,255,.22)}
+.avatar.sm{width:34px;height:34px;border-radius:12px;border-width:1.5px}
+.ico-sun{display:none !important}
+[data-theme="dark"] .ico-sun{display:block !important}
+[data-theme="dark"] .ico-moon{display:none !important}
+.dot-badge{position:absolute;width:8px;height:8px;border-radius:50%;background:#FF5A7A;box-shadow:0 0 0 2px var(--bg1);display:none}
+.dot-badge.show{display:block}
+
+/* ============ mobile app shell (forced single column) ============ */
+.app{display:flex;flex-direction:column;width:100%;max-width:var(--app-max);height:var(--app-height,100dvh);margin:0 auto;position:relative;overflow:hidden}
+.mobile-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  position:fixed;top:calc(8px + var(--safe-top));left:50%;transform:translateX(-50%);
+  width:calc(100% - 20px);max-width:calc(var(--app-max) - 20px);z-index:60;height:var(--header-h);padding:0 12px;
+  border-radius:18px;background:var(--glass-strong);
+  backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid var(--stroke);box-shadow:var(--shadow-sm);
+}
+.brand-mini{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-logo{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-deep));box-shadow:0 10px 22px -8px rgba(var(--accent-rgb),.7);flex:none}
+.brand-logo .ic{width:20px;height:20px}
+.brand-name{font-weight:800;font-size:16px;letter-spacing:.2px;line-height:1.1}
+.brand-sub{font-size:10px;color:var(--text-3);margin-top:2px;line-height:1.2}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--stroke-2);background:rgba(var(--accent-rgb),.08);color:var(--text-2);display:grid;place-items:center;cursor:pointer;flex:none}
+.icon-btn:active{transform:scale(.94)}
+.main{
+  flex:1;min-height:0;display:flex;flex-direction:column;position:relative;width:100%;
+  padding:calc(66px + var(--safe-top)) 10px calc(80px + var(--safe-bottom));
+}
+.view{display:none;flex:1;min-height:0;flex-direction:column}
+.view.active{display:flex}
+.page-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 2px 24px;width:100%;scrollbar-width:none}
+.page-scroll::-webkit-scrollbar{display:none}
+.mobile-seg{display:none;gap:4px;padding:4px;border-radius:14px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke);margin-bottom:8px;flex:none}
+.mobile-seg.show{display:flex}
+.seg-btn{flex:1;border:none;background:transparent;font-size:13px;font-weight:700;color:var(--text-3);padding:9px 6px;border-radius:11px;cursor:pointer;transition:.18s}
+.seg-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff}
+.bottom-nav{
+  display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + var(--safe-bottom));
+  width:calc(100% - 20px);max-width:calc(var(--app-max) - 20px);z-index:60;height:var(--nav-h);
+  align-items:center;justify-content:space-around;padding:0 6px;border-radius:20px;
+  background:var(--glass-strong);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+  border:1px solid var(--stroke);box-shadow:var(--shadow);
+}
+.mnav-btn{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:transparent;color:var(--text-3);font-size:10.5px;font-weight:700;padding:6px 0;min-height:46px;cursor:pointer;border-radius:14px;transition:.18s}
+.mnav-btn .ic{width:21px;height:21px}
+.mnav-btn.active{color:var(--accent)}
+.mnav-btn.active .ic{filter:drop-shadow(0 4px 8px rgba(var(--accent-rgb),.55))}
+.mnav-btn .dot-badge{top:5px;right:calc(50% - 19px)}
+
+.chat-panel{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--glass);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border:1px solid var(--stroke);box-shadow:var(--shadow)}
+.chat-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--stroke-2);background:linear-gradient(180deg,rgba(var(--accent-rgb),.11),transparent)}
+.chat-head .avatar{width:44px;height:44px;border-radius:16px}
+.chat-head-info{min-width:0}
+.chat-head-name{font-weight:800;font-size:16px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.22);flex:none}
+.chat-head-sub{font-size:11.5px;color:var(--text-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-head-tags{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(var(--accent-rgb),.12);color:var(--text-2);border:1px solid rgba(var(--accent-rgb),.22);white-space:nowrap}
+.pill.online{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.35);color:#0e9d6b}
+[data-theme="dark"] .pill.online{color:#5ee6b0}
+.chat-scroll{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 8px}
+.chat-list{display:flex;flex-direction:column;gap:10px}
+.msg{display:flex;align-items:flex-end;gap:8px;max-width:88%;animation:msgIn .28s ease both}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.msg.her{align-self:flex-start}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.msg-avatar{width:32px;height:32px;border-radius:12px;object-fit:cover;flex:none;border:1.5px solid rgba(255,255,255,.7);background:#d9ccff}
+[data-theme="dark"] .msg-avatar{border-color:rgba(255,255,255,.2)}
+.bubble{font-size:14.5px;line-height:1.58;padding:10px 14px;border-radius:18px;word-break:break-word}
+.her-bubble{background:var(--chat-her);border:1px solid var(--stroke);border-bottom-left-radius:6px;color:var(--text);box-shadow:var(--shadow-sm);backdrop-filter:blur(10px)}
+.me-bubble{background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;border-bottom-right-radius:6px;box-shadow:0 10px 22px -10px rgba(var(--accent-rgb),.75)}
+.sticker-bubble{width:118px;height:118px;border-radius:22px;overflow:hidden;border:3px solid rgba(255,255,255,.85);box-shadow:var(--shadow-sm);background:#fff}
+[data-theme="dark"] .sticker-bubble{border-color:rgba(255,255,255,.22)}
+.sticker-bubble img{width:100%;height:100%;object-fit:cover;display:block}
+.msg-sys{align-self:center}
+.msg-sys span{display:inline-block;font-size:11.5px;color:var(--text-3);background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.18);padding:4px 12px;border-radius:999px}
+.time-sep{align-self:center;font-size:11px;color:var(--text-3);padding:2px 0}
+.typing{display:flex;align-items:center;gap:4px;padding:14px 16px}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--text-3);animation:typing 1.1s infinite ease-in-out}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+.chat-quick{display:flex;gap:8px;padding:6px 14px 10px;overflow-x:auto;scrollbar-width:none}
+.chat-quick::-webkit-scrollbar{display:none}
+.quick-chip{flex:none;border:1px solid rgba(var(--accent-rgb),.24);background:rgba(var(--accent-rgb),.09);color:var(--text-2);font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;transition:.18s}
+.quick-chip:active{transform:scale(.96)}
+.composer{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--stroke-2);background:rgba(var(--accent-rgb),.04)}
+.composer input{flex:1;min-width:0;border:1px solid var(--stroke-2);background:var(--input-bg);color:var(--text);font-size:14.5px;padding:11px 14px;border-radius:16px;outline:none;transition:.18s}
+.composer input::placeholder{color:var(--text-3)}
+.composer input:focus{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.15)}
+.send-btn{width:42px;height:42px;border-radius:14px;border:none;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-deep));cursor:pointer;box-shadow:0 10px 20px -8px rgba(var(--accent-rgb),.75);transition:.18s;flex:none}
+.send-btn:active{transform:scale(.94)}
+.send-btn .ic{width:19px;height:19px}
+
+/* ============ room ============ */
+.room-panel{border-radius:28px;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:0}
+.room-panel::-webkit-scrollbar{width:0}
+.room-body{display:flex;flex-direction:column;gap:10px}
+.room-card{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3.12;border:1px solid var(--stroke);box-shadow:var(--shadow);cursor:pointer;user-select:none;flex:none;background:linear-gradient(135deg,#cdb9ff,#ffe1ef)}
+.room-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.room-card:active .room-img{transform:scale(1.01)}
+.room-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,45,.30),transparent 30%,transparent 60%,rgba(20,15,45,.44));pointer-events:none}
+.glass-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#fff;background:rgba(20,15,45,.40);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);padding:5px 9px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.glass-tag .ic{width:13px;height:13px}
+.room-top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+.room-top .glass-tag:last-child{max-width:58%}
+.room-bottom{position:absolute;bottom:10px;left:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.poke-hint{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);font-size:10.5px;font-weight:700;color:#fff;background:rgba(20,15,45,.40);border:1px solid rgba(255,255,255,.22);padding:4px 11px;border-radius:999px;backdrop-filter:blur(8px);pointer-events:none;animation:hintPulse 2.8s ease-in-out infinite;white-space:nowrap}
+@keyframes hintPulse{0%,100%{opacity:.75;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(-3px)}}
+.fx-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.poke-bubble{position:absolute;max-width:74%;font-size:12.5px;font-weight:800;line-height:1.35;text-align:center;color:var(--text);background:rgba(255,255,255,.94);padding:7px 12px;border-radius:14px;box-shadow:0 10px 24px -8px rgba(30,20,70,.5);border:1px solid rgba(255,255,255,.9);animation:popUp 2.4s ease forwards;transform:translateX(-50%)}
+[data-theme="dark"] .poke-bubble{background:rgba(36,33,66,.95);border-color:rgba(255,255,255,.16)}
+@keyframes popUp{0%{opacity:0;transform:translate(-50%,14px) scale(.82)}10%{opacity:1;transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
+.heart-pop{position:absolute;font-size:20px;opacity:0;animation:heartFloat 1.8s ease-out forwards;pointer-events:none}
+@keyframes heartFloat{0%{opacity:0;transform:translateY(0) scale(.5)}18%{opacity:1}100%{opacity:0;transform:translateY(-76px) scale(1.2) rotate(10deg)}}
+.status-card{padding:12px 14px;display:flex;flex-direction:column;gap:11px}
+.bar-row{display:flex;align-items:center;gap:10px}
+.bar-ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:17px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.18);flex:none}
+.bar-main{flex:1;min-width:0}
+.bar-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.bar-label{font-size:12.5px;font-weight:700;color:var(--text-2)}
+.bar-val{font-size:13px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.bar-val small{font-size:10px;color:var(--text-3);font-weight:600}
+.bar-track{height:8px;border-radius:999px;background:rgba(var(--accent-rgb),.13);overflow:hidden;border:1px solid rgba(var(--accent-rgb),.10)}
+.bar-fill{height:100%;border-radius:999px;transition:width .55s cubic-bezier(.22,1,.36,1);position:relative}
+.bar-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.38),transparent 60%)}
+.bar-energy{background:linear-gradient(90deg,#FFC24B,#FF9A43)}
+.bar-satiety{background:linear-gradient(90deg,#FF9BB4,#FF7A66)}
+.bar-affinity{background:linear-gradient(90deg,var(--accent-2),var(--accent))}
+.room-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 0}
+.room-tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.16)}
+.rtab{border:none;background:transparent;font-size:12.5px;font-weight:700;color:var(--text-3);padding:6px 15px;border-radius:10px;cursor:pointer;transition:.18s}
+.rtab.active{background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;box-shadow:0 6px 14px -8px rgba(var(--accent-rgb),.75)}
+.room-sec-note{font-size:10.5px;color:var(--text-3);font-weight:600}
+.item-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 12px;border-radius:18px;cursor:pointer;text-align:left;color:var(--text);position:relative;overflow:hidden}
+.item-card:active{transform:scale(.97)}
+.item-emoji{font-size:20px;line-height:1.15}
+.item-name{font-size:13.5px;font-weight:800}
+.item-sub{font-size:10px;color:var(--text-3);line-height:1.35;font-weight:600}
+.item-card.danger .item-sub{color:#e05656}
+.wardrobe-card,.timeline-card{padding:12px 14px}
+.card-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px;font-size:13px;font-weight:800}
+.card-note{font-size:10.5px;color:var(--text-3);font-weight:600}
+.wardrobe-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ward-btn{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--text-2);padding:9px 8px;border-radius:14px;border:1px solid var(--stroke-2);background:rgba(var(--accent-rgb),.06);cursor:pointer;transition:.18s}
+.ward-btn.active{background:linear-gradient(135deg,rgba(var(--accent-rgb),.24),rgba(var(--accent2-rgb),.14));border-color:rgba(var(--accent-rgb),.55);color:var(--text);box-shadow:0 8px 18px -12px rgba(var(--accent-rgb),.65)}
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-height:190px;overflow-y:auto}
+.timeline li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--stroke-2);font-size:12px}
+.timeline li:last-child{border-bottom:none}
+.tl-ic{font-size:13px;line-height:1.25;flex:none}
+.tl-time{font-variant-numeric:tabular-nums;color:var(--text-3);font-weight:700;font-size:11px;min-width:34px;flex:none;padding-top:1px}
+.tl-text{color:var(--text-2);line-height:1.45}
+
+/* ============ pages (moments / diary / memory / settings) ============ */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:8px 6px 14px}
+.page-head h1{margin:0;font-size:22px;font-weight:800;letter-spacing:.2px}
+.page-head p{margin:4px 0 0;font-size:12.5px;color:var(--text-3)}
+.page-emoji{font-size:24px;filter:drop-shadow(0 6px 12px rgba(var(--accent-rgb),.4))}
+.empty{padding:28px 18px;text-align:center;color:var(--text-3);font-size:13px}
+.moments-list{display:flex;flex-direction:column;gap:12px}
+.moment-card{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.moment-head{display:flex;align-items:center;gap:10px}
+.moment-who{min-width:0}
+.moment-name{font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
+.moment-badge{font-size:9.5px;font-weight:800;color:var(--accent);background:rgba(var(--accent-rgb),.14);padding:1px 6px;border-radius:999px}
+.moment-time{font-size:11px;color:var(--text-3);margin-top:1px}
+.fresh-dot{color:var(--accent);font-weight:800}
+.moment-text{font-size:14px;line-height:1.68;color:var(--text)}
+.moment-img{border-radius:16px;overflow:hidden;border:1px solid var(--stroke-2);max-height:300px}
+.moment-img img{width:100%;height:100%;max-height:300px;object-fit:cover;display:block}
+.moment-img.square{width:168px;height:168px;max-height:none}
+.moment-img.square img{width:100%;height:100%;object-fit:cover}
+.moment-actions{display:flex;gap:8px;align-items:center}
+.m-act{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--text-2);background:rgba(var(--accent-rgb),.07);border:1px solid var(--stroke-2);padding:6px 11px;border-radius:999px;cursor:pointer;transition:.18s}
+.m-act .ic{width:15px;height:15px}
+.m-act.liked{color:#fff;background:linear-gradient(135deg,#FF6B9A,#FF8FB3);border-color:transparent;box-shadow:0 8px 16px -8px rgba(255,107,154,.7)}
+.m-act.static{cursor:default}
+.m-comments{display:flex;flex-direction:column;gap:6px;background:rgba(var(--accent-rgb),.06);border-radius:14px;padding:9px 12px;border:1px solid var(--stroke-2)}
+.m-comment{font-size:12.5px;line-height:1.5;color:var(--text-2);word-break:break-word}
+.m-comment b{color:var(--accent);margin-right:6px;font-weight:800}
+.moment-comment-form{display:flex;gap:8px}
+.moment-comment-form input{flex:1;min-width:0;border:1px solid var(--stroke-2);background:var(--input-bg);color:var(--text);font-size:13px;padding:8px 12px;border-radius:12px;outline:none}
+.moment-comment-form input::placeholder{color:var(--text-3)}
+.moment-comment-form input:focus{border-color:rgba(var(--accent-rgb),.5)}
+.mini-send{width:34px;height:34px;border-radius:11px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.mini-send .ic{width:15px;height:15px}
+.diary-list{display:flex;flex-direction:column;gap:14px}
+.diary-card{padding:18px 20px 16px;position:relative;overflow:hidden}
+.diary-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--accent),var(--accent-2));opacity:.85}
+.diary-card.fresh{box-shadow:0 18px 50px -18px rgba(var(--accent-rgb),.6);border-color:rgba(var(--accent-rgb),.42)}
+.diary-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.diary-date{font-size:11px;font-weight:700;color:var(--text-3);letter-spacing:.4px}
+.diary-mood{font-size:11px;font-weight:700;color:var(--accent);background:rgba(var(--accent-rgb),.11);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.diary-title{margin:0 0 8px;font-size:16px;font-weight:800}
+.diary-body{font-size:13.5px;line-height:1.85;color:var(--text-2);word-break:break-word}
+.diary-sign{margin-top:10px;text-align:right;font-size:12px;font-weight:700;color:var(--accent);font-style:italic}
+.mem-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.mem-stat{padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:18px}
+.mem-ic{font-size:18px;line-height:1.2}
+.mem-num{font-size:20px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.mem-label{font-size:10.5px;color:var(--text-3);font-weight:600}
+.mem-card{padding:16px 18px;margin-bottom:12px}
+.mem-card h3{margin:0 0 10px;font-size:14px;font-weight:800}
+.mem-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px dashed var(--stroke-2);font-size:13px}
+.mem-row:last-child{border-bottom:none}
+.mem-row span{color:var(--text-3);flex:none}
+.mem-row b{font-weight:700;text-align:right;word-break:break-word}
+.fact-list{display:flex;flex-direction:column;gap:10px}
+.fact-item{display:flex;gap:10px;align-items:flex-start;font-size:13px}
+.fact-ic{font-size:17px;flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.16)}
+.fact-item b{display:block;font-size:13px;font-weight:800;margin-bottom:2px}
+.fact-item p{margin:0;font-size:12px;color:var(--text-3);line-height:1.5}
+
+/* settings */
+.settings-grid{display:flex;flex-direction:column;gap:12px}
+.set-card{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.set-title{display:flex;gap:10px;align-items:flex-start}
+.set-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:17px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.18);flex:none}
+.set-title h3{margin:0;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.set-title h3 small{font-size:9.5px;font-weight:800;color:var(--accent);background:rgba(var(--accent-rgb),.13);padding:2px 7px;border-radius:999px}
+.set-title p{margin:3px 0 0;font-size:11.5px;color:var(--text-3);line-height:1.45}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--text-2)}
+.field-note{font-style:normal;font-weight:600;font-size:10.5px;color:var(--text-3);margin-left:6px}
+.field input{width:100%;border:1px solid var(--stroke-2);background:var(--input-bg);color:var(--text);font-size:14px;font-weight:500;padding:10px 13px;border-radius:13px;outline:none;transition:.18s}
+.field input::placeholder{color:var(--text-3);font-weight:400}
+.field input:focus{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.14)}
+.key-wrap{display:flex;gap:6px}
+.key-wrap input{flex:1;min-width:0}
+.eye-btn{width:42px;border-radius:13px;border:1px solid var(--stroke-2);background:var(--input-bg);color:var(--text-2);display:grid;place-items:center;cursor:pointer;flex:none}
+.preset-chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip-btn{font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--stroke-2);background:rgba(var(--accent-rgb),.06);color:var(--text-2);cursor:pointer;transition:.18s}
+.chip-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;border-color:transparent;box-shadow:0 8px 16px -8px rgba(var(--accent-rgb),.75)}
+.api-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{font-size:13px;font-weight:700;padding:10px 16px;border-radius:13px;border:1px solid var(--stroke-2);background:var(--input-bg);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.18s}
+.btn .ic{width:15px;height:15px}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;border-color:transparent;box-shadow:0 10px 22px -10px rgba(var(--accent-rgb),.75)}
+.btn.danger{color:#e05656;border-color:rgba(224,86,86,.35)}
+.api-status{font-size:12px;font-weight:600;color:var(--text-3);word-break:break-all}
+.api-status.ok{color:#12b886}
+.api-status.err{color:#e05656}
+.api-status.load{color:var(--accent)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 10px 8px;border-radius:16px;border:1px solid var(--stroke-2);background:rgba(var(--accent-rgb),.05);cursor:pointer;color:var(--text-2);transition:.18s;min-width:70px}
+.swatch.active{border-color:var(--c1);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18);background:rgba(var(--accent-rgb),.10)}
+.swatch-dot{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 6px 12px -5px var(--c1);border:2px solid rgba(255,255,255,.72)}
+.swatch-name{font-size:11.5px;font-weight:800;color:var(--text)}
+.swatch-hex{font-size:9px;color:var(--text-3);letter-spacing:.2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.mode-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.field-label{font-size:12.5px;font-weight:700;color:var(--text-2)}
+.seg-ctl{display:flex;gap:4px;padding:4px;border-radius:13px;background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.16)}
+.seg-opt{font-size:12px;font-weight:700;color:var(--text-3);border:none;background:transparent;padding:6px 14px;border-radius:10px;cursor:pointer;transition:.18s}
+.seg-opt.active{background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff}
+.status-mini{font-size:12.5px;color:var(--text-2);display:flex;align-items:center;gap:7px;line-height:1.55;flex-wrap:wrap}
+.status-mini .dot{width:8px;height:8px;border-radius:50%;background:var(--text-3);flex:none}
+.status-mini .dot.online{background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.2)}
+.mode-sub{color:var(--text-3);font-size:11px}
+.foot-note{text-align:center;font-size:11px;color:var(--text-3);padding:16px 0 6px}
+
+/* ============ toast ============ */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:200;max-width:86vw;background:rgba(24,20,48,.88);color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:999px;backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);box-shadow:0 16px 40px -12px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.28s ease;text-align:center;line-height:1.4}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ mobile polish ============ */
+.chat-panel{border-radius:24px}
+.chat-head{padding:10px 12px;gap:10px}
+.chat-head .avatar{width:40px;height:40px;border-radius:14px}
+.chat-head-tags{gap:4px}
+.chat-scroll{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.chat-quick{padding:4px 10px 8px}
+.composer{padding:8px 10px}
+.composer input{font-size:16px;padding:10px 14px}
+.send-btn{width:44px;height:44px}
+.page-head{padding:2px 4px 10px}
+.page-head h1{font-size:19px}
+.mem-stats{grid-template-columns:repeat(2,1fr)}
+.room-card{aspect-ratio:4/3}
+.room-body{padding-bottom:4px}
+.field input,.moment-comment-form input{font-size:16px}
+.btn,.chip-btn,.swatch,.ward-btn,.rtab,.item-card,.quick-chip,.m-act,.seg-opt,.eye-btn{min-height:40px}
+.toast{bottom:calc(84px + var(--safe-bottom))}
+@media (max-width:430px){
+  .chat-head-tags #moodPill{display:none}
+  .brand-sub{display:none}
+}
+@media (max-height:640px){
+  .chat-head-tags #outfitPill{display:none}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ SVG sprite ============ -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.8 8.8 0 0 1-3.6-.8L4 20l1.2-4A7.9 7.9 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></symbol>
+  <symbol id="i-moments" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l4.5-4 3.5 3 3-2.5L20 17"/></symbol>
+  <symbol id="i-diary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17"/><path d="M9 7h6M9 11h4"/></symbol>
+  <symbol id="i-memory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-room" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5L12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></symbol>
+  <symbol id="i-whale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.8c0-3.3 3.4-5.8 7.4-5.8 3.3 0 6.1 1.8 7.4 4.2l3-2.1c.4-.3.9 0 .8.5l-.7 3 .7 3c.1.5-.4.8-.8.5l-3-2.1c-1.3 2.4-4.1 4.2-7.4 4.2-4 0-7.4-2.5-7.4-5.4z"/><circle cx="8.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><path d="M10 4.4c.1-1.2 1.1-2 2.3-1.9M12.3 4.6c.7-.9 1.8-1.2 2.9-.8"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5L10.8 13.2"/><path d="M21.5 2.5l-6.8 19-3.9-8.3-8.3-3.9z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.8c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8 8 0 0 1-8 7.8 8.5 8.5 0 0 1-3.4-.7L4.5 20l1.2-3.8a7.5 7.5 0 0 1-1.2-4.2 8 8 0 0 1 8-7.8 8 8 0 0 1 8 7.8z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.5-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.5 12 21 12 21z"/><circle cx="12" cy="10.3" r="2.3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<!-- ============ top bar ============ -->
+<header class="mobile-top">
+  <div class="brand-mini">
+    <div class="brand-logo"><svg class="ic"><use href="#i-whale"/></svg></div>
+    <div><div class="brand-name">Aurelia</div><div class="brand-sub">你的口袋 AI 小窝</div></div>
+  </div>
+  <button class="icon-btn" type="button" data-action="theme-toggle" aria-label="切换明暗模式">
+    <svg class="ic ico-moon"><use href="#i-moon"/></svg>
+    <svg class="ic ico-sun"><use href="#i-sun"/></svg>
+  </button>
+</header>
+
+<div class="app" id="app">
+  <main class="main">
+    <div class="mobile-seg" id="mobileSeg">
+      <button type="button" class="seg-btn" data-seg="moments">朋友圈</button>
+      <button type="button" class="seg-btn" data-seg="diary">秘密日记</button>
+      <button type="button" class="seg-btn" data-seg="memory">记忆</button>
+    </div>
+
+    <section id="view-chat" class="view active">
+      <div class="chat-panel">
+        <div class="chat-head">
+          <img class="avatar" id="chatAvatar" alt="">
+          <div class="chat-head-info">
+            <div class="chat-head-name"><span id="chatName">Lumi</span><span class="status-dot"></span></div>
+            <div class="chat-head-sub" id="chatStatus">在房间里，心情不错</div>
+          </div>
+          <div class="chat-head-tags">
+            <span class="pill" id="outfitPill">👗 常服</span>
+            <span class="pill" id="moodPill">🙂 心情不错</span>
+            <span class="pill" id="modePill">✨ 离线演示</span>
+          </div>
+        </div>
+        <div class="chat-scroll" id="chatScroll"><div class="chat-list" id="chatList"></div></div>
+        <div class="chat-quick" id="chatQuick">
+          <button type="button" class="quick-chip" data-quick="戳一戳">👆 戳一戳</button>
+          <button type="button" class="quick-chip" data-quick="饿了没？要不要来碗大白饭">🍚 饿不饿</button>
+          <button type="button" class="quick-chip" data-quick="摸摸头">🤚 摸摸头</button>
+          <button type="button" class="quick-chip" data-quick="今天好累啊……">🥺 好累</button>
+          <button type="button" class="quick-chip" data-quick="讲个笑话">✨ 讲个笑话</button>
+        </div>
+        <form class="composer" id="composer" autocomplete="off">
+          <input id="chatInput" type="text" maxlength="300" placeholder="和她说点什么…" autocomplete="off" enterkeyhint="send">
+          <button class="send-btn" type="submit" aria-label="发送"><svg class="ic"><use href="#i-send"/></svg></button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-room" class="view">
+      <div class="page-scroll" id="roomScroll"><div class="room-body" id="roomBody"></div></div>
+    </section>
+
+    <section id="view-moments" class="view"><div class="page-scroll" id="momentsScroll"></div></section>
+    <section id="view-diary" class="view"><div class="page-scroll" id="diaryScroll"></div></section>
+    <section id="view-memory" class="view"><div class="page-scroll" id="memoryScroll"></div></section>
+
+    <section id="view-settings" class="view">
+      <div class="page-scroll" id="settingsScroll">
+        <div class="page-head"><div><h1>设置</h1><p>把 Aurelia 调成你们喜欢的样子</p></div><span class="page-emoji">⚙️</span></div>
+        <div class="settings-grid">
+
+          <div class="glass-card set-card">
+            <div class="set-title"><span class="set-ic">🏷️</span><div><h3>关于你们</h3><p>名字改了，房间、聊天、朋友圈、日记会立刻跟着变</p></div></div>
+            <label class="field"><span>她的名字</span><input id="setName" type="text" maxlength="12" placeholder="Lumi" autocomplete="off"></label>
+            <label class="field"><span>你的称呼 <em class="field-note">她会在聊天和记忆里这么叫你</em></span><input id="setUser" type="text" maxlength="12" placeholder="她该怎么叫你" autocomplete="off"></label>
+            <label class="field"><span>城市天气 <em class="field-note">会显示在房间和 AI 状态里</em></span><input id="setWeather" type="text" maxlength="24" placeholder="比如：杭州 · 晴 14°C" autocomplete="off"></label>
+          </div>
+
+          <div class="glass-card set-card">
+            <div class="set-title"><span class="set-ic">🔌</span><div><h3>AI 接口 <small>BYOK</small></h3><p>留空 Key 也能玩：自动使用内置的离线智能演示模式</p></div></div>
+            <div class="preset-chips" id="presetChips">
+              <button type="button" class="chip-btn" data-preset="deepseek">DeepSeek</button>
+              <button type="button" class="chip-btn" data-preset="siliconflow">硅基流动</button>
+              <button type="button" class="chip-btn" data-preset="openai">OpenAI</button>
+              <button type="button" class="chip-btn" data-preset="custom">自定义</button>
+            </div>
+            <label class="field"><span>API Base URL</span><input id="setBase" type="text" placeholder="https://api.deepseek.com/v1" autocomplete="off" spellcheck="false"></label>
+            <label class="field"><span>API Key <em class="field-note">只保存在本机 localStorage</em></span>
+              <span class="key-wrap">
+                <input id="setKey" type="password" placeholder="sk-…（留空即用离线演示模式）" autocomplete="off" spellcheck="false">
+                <button type="button" class="eye-btn" data-action="toggle-key" aria-label="显示或隐藏 Key"><svg class="ic"><use href="#i-eye"/></svg></button>
+              </span>
+            </label>
+            <label class="field"><span>Model Name</span><input id="setModel" type="text" list="modelList" placeholder="deepseek-chat" autocomplete="off" spellcheck="false"><datalist id="modelList"></datalist></label>
+            <div class="api-row">
+              <button type="button" class="btn primary" data-action="test-api"><svg class="ic"><use href="#i-bolt"/></svg>测试连接</button>
+              <span class="api-status" id="apiStatus"></span>
+            </div>
+          </div>
+
+          <div class="glass-card set-card">
+            <div class="set-title"><span class="set-ic">🎨</span><div><h3>鲸色主题</h3><p>5 款取自她的磨砂玻璃主题色，点一下实时生效</p></div></div>
+            <div class="swatches" id="swatchRow"></div>
+            <div class="mode-row">
+              <span class="field-label">明暗模式</span>
+              <div class="seg-ctl">
+                <button type="button" class="seg-opt" data-mode="light">浅色</button>
+                <button type="button" class="seg-opt" data-mode="dark">深色</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card set-card">
+            <div class="set-title"><span class="set-ic">🧹</span><div><h3>数据与状态</h3><p>所有状态只保存在这台手机上，重启 App 也不会丢</p></div></div>
+            <div class="status-mini" id="modeStatus"></div>
+            <div class="api-row">
+              <button type="button" class="btn danger" data-action="reset-all">重置演示数据</button>
+            </div>
+          </div>
+
+        </div>
+        <div class="foot-note">Aurelia v1.0.0 · 磨砂玻璃 UI · 离线可用</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ bottom 4-tab nav ============ -->
+  <nav class="bottom-nav" aria-label="底部导航">
+    <button type="button" class="mnav-btn active" data-mnav="chat"><svg class="ic"><use href="#i-chat"/></svg><span>聊天</span><i class="dot-badge" id="navChatDot"></i></button>
+    <button type="button" class="mnav-btn" data-mnav="room"><svg class="ic"><use href="#i-room"/></svg><span>房间</span></button>
+    <button type="button" class="mnav-btn" data-mnav="feed"><svg class="ic"><use href="#i-moments"/></svg><span>动态</span></button>
+    <button type="button" class="mnav-btn" data-mnav="settings"><svg class="ic"><use href="#i-settings"/></svg><span>设置</span></button>
+  </nav>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+
+/* =====================================================================
+   Aurelia — mobile companion app (Capacitor 6 Android)
+   ===================================================================== */
+(function(){
+'use strict';
+
+/* ---------- assets (inlined to base64 by build.py) ---------- */
+const ASSETS = {
+  avatar: 'assets/embed/avatar.webp',
+  roomDay: 'assets/embed/room-day.webp',
+  roomSleep: 'assets/embed/room-sleep.webp',
+  stickerHappy: 'assets/embed/sticker-happy.webp',
+  stickerPout: 'assets/embed/sticker-pout.webp'
+};
+
+const LS_KEY = 'aurelia_state_v1';
+
+const PRESETS = {
+  deepseek: { label: 'DeepSeek', base: 'https://api.deepseek.com/v1', model: 'deepseek-chat', models: ['deepseek-chat', 'deepseek-reasoner'] },
+  siliconflow: { label: '硅基流动', base: 'https://api.siliconflow.cn/v1', model: 'Qwen/Qwen2.5-7B-Instruct', models: ['Qwen/Qwen2.5-7B-Instruct', 'deepseek-ai/DeepSeek-V3', 'THUDM/glm-4-9b-chat'] },
+  openai: { label: 'OpenAI', base: 'https://api.openai.com/v1', model: 'gpt-4o-mini', models: ['gpt-4o-mini', 'gpt-4o', 'gpt-4.1-mini'] },
+  custom: { label: '自定义', base: '', model: '', models: [] }
+};
+
+const PALETTES = [
+  { id: 'lilac', name: '星紫', c1: '#9B72FF', c2: '#C9B4FF' },
+  { id: 'violet', name: '瞳紫', c1: '#7C4DFF', c2: '#B39DFF' },
+  { id: 'fin', name: '鳍蓝', c1: '#5D8BF4', c2: '#9FC0FF' },
+  { id: 'coral', name: '珊瑚', c1: '#FF7A66', c2: '#FFB3A6' },
+  { id: 'mint', name: '薄荷', c1: '#2FCB86', c2: '#8CE9C1' }
+];
+
+/* ---------- feed / gift items ---------- */
+const FEED_ITEMS = [
+  {
+    id: 'rice', tab: 'feed', name: '大白饭', emoji: '🍚', sub: '饱食 +28 · 亲近 +6',
+    fx: { satiety: 28, energy: 4, affinity: 6 },
+    lines: ['哦？大白饭……', '（耳朵动了动）……放那儿吧，我正好有点饿了。', '先说好，不是因为你喂我才吃的。'],
+    sticker: 'happy',
+    timeline: '干完了一大碗热腾腾的大白饭',
+    momentText: '刚出锅的大白米饭，一粒不剩。今天也是被碳水治愈的一天。'
+  },
+  {
+    id: 'corn', tab: 'feed', name: '玉米片', emoji: '🌽', sub: '饱食 +16 · 亲近 +8',
+    fx: { satiety: 16, energy: 3, affinity: 8 },
+    lines: ['多力多滋？算你有眼光。', '……顺便纠正一下，是玉米片，不是薯片。', '行吧，分你一片。'],
+    timeline: '咔嚓咔嚓吃了一包多力多滋玉米片'
+  },
+  {
+    id: 'monster', tab: 'feed', name: '魔爪', emoji: '🥤', sub: '精力 +26 · 饱食 -4',
+    fx: { energy: 26, satiety: -4, affinity: 3 },
+    lines: ['魔爪？！……你倒是懂我。', '（拉开拉环，气泡嘶了一声）行，精神回来了。', '不过别总靠这个续命——你也早点睡。'],
+    timeline: '开了一罐魔爪，尾巴都精神得翘起来了'
+  },
+  {
+    id: 'cilantro', tab: 'feed', name: '香菜', emoji: '🌿', sub: '她超讨厌这个 · 亲近 -7', danger: true,
+    fx: { affinity: -7, energy: -2 },
+    lines: ['（后退半步）……你手上拿的什么东西。', '香菜？！拿走拿走，别靠近我的饭碗。', '行，我记下了，这笔账先欠着。'],
+    sticker: 'pout',
+    timeline: '拒绝了香菜，尾巴啪地拍了一下沙发',
+    diary: { title: '今天也有被冒犯到', mood: '😤 鼓脸', text: '有人拿着一把香菜凑过来。\n\n……我是真的不明白这种东西怎么会被端上桌。\n\n已记仇。' }
+  },
+  {
+    id: 'hairpin', tab: 'gift', name: '小鲸鱼发夹', emoji: '🐋', sub: '亲近 +10 · 精力 +4',
+    fx: { affinity: 10, energy: 4 },
+    lines: ['（下意识摸了摸头顶）……欸？给我的吗。', '蓝色的小鲸鱼……哼，算你细心。', '这次就算了，下次别乱花钱。'],
+    sticker: 'happy',
+    timeline: '收下了你送的小鲸鱼发夹，别在头发上照了好一会儿',
+    momentText: '新的小鲸鱼发夹，好像比昨天亮一点。'
+  },
+  {
+    id: 'gizmo', tab: 'gift', name: 'Gizmo 小熊', emoji: '🧸', sub: '亲近 +12 · 精力 +6',
+    fx: { affinity: 12, energy: 6 },
+    lines: ['Gizmo？……你从哪儿把它翻出来的。', '（把独臂小熊抱进怀里，捏了捏它的耳朵）……谢了。', '它少一只胳膊，你可别欺负它。'],
+    timeline: '抱着 Gizmo 在沙发上窝了一会儿'
+  },
+  {
+    id: 'tea', tab: 'gift', name: '热茶', emoji: '🍵', sub: '精力 +10 · 亲近 +6',
+    fx: { energy: 10, satiety: 3, affinity: 6 },
+    lines: ['热茶？……嗯，温度刚好。', '（把杯子往你那边推了推）你手这么凉，先喝一口。', '我再去续一杯。'],
+    timeline: '泡了一壶热茶，把杯子往你那边推了推'
+  },
+  {
+    id: 'flower', tab: 'gift', name: '小雏菊', emoji: '🌼', sub: '亲近 +9 · 精力 +2',
+    fx: { affinity: 9, energy: 2 },
+    lines: ['小雏菊？……挺好看的。', '插在窗台那个空瓶子里吧，正好。', '（尾巴尖轻轻卷了一下）……干嘛，我就随便看看。'],
+    timeline: '把雏菊插进了窗台的玻璃瓶里',
+    momentText: '窗台多了几枝小雏菊，房间里好像也亮了一点。'
+  }
+];
+
+/* ---------- tiny helpers ---------- */
+const $ = (sel) => document.querySelector(sel);
+const clamp = (v, a, b) => Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 100 : b, v));
+const pad = (n) => String(n).padStart(2, '0');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const esc = (s) => String(s === undefined || s === null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const uid = () => 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const hhmm = (d) => { d = d || new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const fmtDate = (d) => { d = d || new Date(); return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()); };
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+function setText(id, txt){ const el = document.getElementById(id); if (el) el.textContent = txt; }
+
+/* ---------- state ---------- */
+let state = null;
+let typingOn = false;
+let speechQueue = Promise.resolve();
+let toastTimer = null;
+let saveTimer = null;
+let keyVisible = false;
+
+function dateOffset(off){
+  const d = new Date(Date.now() - off * 86400000);
+  return fmtDate(d);
+}
+
+function defaultMessages(){
+  const now = Date.now();
+  return [
+    { id: uid(), from: 'sys', type: 'text', text: '欢迎回到 Aurelia · 你和她的专属小窝', time: hhmm(new Date(now)), ts: now - 60000 },
+    { id: uid(), from: 'her', type: 'text', text: '……回来了？外面冷不冷。', time: hhmm(new Date(now)), ts: now - 30000 },
+    { id: uid(), from: 'her', type: 'text', text: '沙发给你留着呢，坐吧。不过先说好，我可没在等你。', time: hhmm(new Date(now)), ts: now - 20000 }
+  ];
+}
+
+function defaultMoments(){
+  const now = Date.now();
+  return [
+    { id: 'm_d1', author: '{name}', time: '今天 14:20', ts: now - 3600000 * 5, text: '今天终于把房间收拾成了喜欢的样子。沙发是新的，鲸鱼玩偶也晒过太阳了。欢迎来住一住。', img: 'roomDay', likes: 18, liked: false, comments: [{ by: '{name}', text: '对了，窗台那盆绿萝也浇过水了。' }] },
+    { id: 'm_d2', author: '{name}', time: '昨天 21:08', ts: now - 3600000 * 24, text: '有人把多力多滋叫成薯片……行，我记下了。', img: null, likes: 9, liked: false, comments: [{ by: '{name}', text: '是玉米片。' }] },
+    { id: 'm_d3', author: '{name}', time: '昨天 12:30', ts: now - 3600000 * 33, text: '白米饭就是世界上最伟大的发明，没有之一。', img: 'stickerHappy', likes: 24, liked: false, comments: [{ by: '{name}', text: '不接受反驳。' }] },
+    { id: 'm_d4', author: '{name}', time: '前天 23:47', ts: now - 3600000 * 47, text: '熬夜的人，记得给自己倒杯热的。……看什么看，我又没在关心你。', img: null, likes: 15, liked: false, comments: [] }
+  ];
+}
+
+function defaultDiary(){
+  return [
+    { id: 'd_1', date: dateOffset(0).replace(/\./g, '.'), mood: '🌤 晴', title: '窗边的位置', text: '今天阳光很好，沙发被晒得暖烘烘的。我抱着鲸鱼玩偶窝了一下午，尾巴都懒得动。\n\n……不知道住在这里的人今晚会不会熬夜。要是熬了，我就把热茶放在桌角。', tag: null },
+    { id: 'd_2', date: dateOffset(1), mood: '🍚 满足', title: '关于那碗饭', text: '有人问我为什么那么喜欢白米饭。热腾腾的、带着米香的那种，一口下去，就觉得不管今天多累都能撑过去。\n\n……才不是贪吃。', tag: null },
+    { id: 'd_3', date: dateOffset(2), mood: '🐋 期待', title: '搬进新房间的第一天', text: '房间不大，有一张软沙发、一张桌子、一扇能看见天的窗。还有我的小鲸鱼发夹和 Gizmo。\n\n以后这里就是我的小窝了。会有人常来坐坐吗？', tag: null }
+  ];
+}
+
+function defaultTimeline(){
+  return [
+    { icon: '🍱', time: '12:40', text: '午饭 · 两碗白米饭，顺便把窗台擦了' },
+    { icon: '💻', time: '10:20', text: '打开电脑，对着屏幕发了一会儿呆' },
+    { icon: '🍚', time: '08:05', text: '早饭 · 热腾腾的白米饭，满足' },
+    { icon: '🌅', time: '07:32', text: '起床 · 第一件事是摸到小鲸鱼发夹' }
+  ];
+}
+
+function defaultState(){
+  return {
+    version: 1,
+    name: 'Lumi',
+    userName: '你',
+    cityWeather: '杭州 · 晴 14°C',
+    energy: 76,
+    satiety: 58,
+    affinity: 36,
+    outfit: 'casual',
+    theme: 'lilac',
+    dark: false,
+    api: { preset: 'deepseek', base: '', key: '', model: '' },
+    stats: { feedCount: 0, chatCount: 0, outfitCount: 0, pokeCount: 0, firstMeet: fmtDate(new Date()) },
+    demo: { rota: {} },
+    ui: { view: 'chat', roomTab: 'feed', mobileSeg: 'moments' },
+    messages: defaultMessages(),
+    moments: defaultMoments(),
+    diary: defaultDiary(),
+    timeline: defaultTimeline()
+  };
+}
+
+function load(){
+  const base = defaultState();
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return base;
+    const saved = JSON.parse(raw);
+    if (!saved || typeof saved !== 'object') return base;
+    const s = Object.assign(base, saved);
+    s.api = Object.assign({}, { preset: 'deepseek', base: '', key: '', model: '' }, saved.api || {});
+    s.stats = Object.assign({}, base.stats, saved.stats || {});
+    s.demo = Object.assign({}, { rota: {} }, saved.demo || {});
+    s.demo.rota = s.demo.rota || {};
+    s.ui = Object.assign({}, { view: 'chat', roomTab: 'feed', mobileSeg: 'moments' }, saved.ui || {});
+    if (!Array.isArray(s.messages) || !s.messages.length) s.messages = defaultMessages();
+    if (!Array.isArray(s.moments)) s.moments = defaultMoments();
+    if (!Array.isArray(s.diary)) s.diary = defaultDiary();
+    if (!Array.isArray(s.timeline)) s.timeline = defaultTimeline();
+    if (!PALETTES.some((p) => p.id === s.theme)) s.theme = 'lilac';
+    if (s.outfit !== 'casual' && s.outfit !== 'sleep') s.outfit = 'casual';
+    if (s.ui.roomTab !== 'feed' && s.ui.roomTab !== 'gift') s.ui.roomTab = 'feed';
+    if (['chat', 'room', 'moments', 'diary', 'memory', 'settings'].indexOf(s.ui.view) === -1) s.ui.view = 'chat';
+    if (['moments', 'diary', 'memory'].indexOf(s.ui.mobileSeg) === -1) s.ui.mobileSeg = 'moments';
+    ['energy', 'satiety', 'affinity'].forEach((k) => { s[k] = clamp(Number(s[k]) || 0); });
+    if (typeof s.name !== 'string') s.name = 'Lumi';
+    if (typeof s.userName !== 'string') s.userName = '你';
+    if (typeof s.cityWeather !== 'string') s.cityWeather = '';
+    if (!PRESETS[s.api.preset]) s.api.preset = 'custom';
+    return s;
+  } catch (e) {
+    return base;
+  }
+}
+
+function saveNow(){
+  if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function save(){
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 120);
+}
+
+/* ---------- names ---------- */
+function herName(){ return ((state && state.name) || '').trim() || 'Lumi'; }
+function userName(){ return ((state && state.userName) || '').trim() || '你'; }
+function fillTpl(str){
+  return String(str === undefined || str === null ? '' : str)
+    .replace(/\{name\}/g, herName())
+    .replace(/\{user\}/g, userName());
+}
+
+/* ---------- theme ---------- */
+function hexToRgb(hex){
+  const h = String(hex || '').replace('#', '');
+  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+  const n = parseInt(full || '9B72FF', 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(',');
+}
+function darkenHex(hex, amt){
+  const h = String(hex || '').replace('#', '');
+  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+  const n = parseInt(full || '9B72FF', 16);
+  let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  r = Math.round(r * (1 - amt)); g = Math.round(g * (1 - amt)); b = Math.round(b * (1 - amt));
+  return '#' + [r, g, b].map((x) => pad(Math.max(0, Math.min(255, x)).toString(16))).join('');
+}
+function applyTheme(){
+  const p = PALETTES.find((x) => x.id === state.theme) || PALETTES[0];
+  const root = document.documentElement;
+  root.dataset.theme = state.dark ? 'dark' : 'light';
+  root.style.setProperty('--accent', p.c1);
+  root.style.setProperty('--accent-2', p.c2);
+  root.style.setProperty('--accent-deep', darkenHex(p.c1, 0.28));
+  root.style.setProperty('--accent-rgb', hexToRgb(p.c1));
+  root.style.setProperty('--accent2-rgb', hexToRgb(p.c2));
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', state.dark ? '#0C0D1B' : '#EDF0FA');
+}
+function syncThemeControls(){
+  document.querySelectorAll('.swatch').forEach((b) => b.classList.toggle('active', b.dataset.themeId === state.theme));
+  document.querySelectorAll('.seg-opt').forEach((b) => b.classList.toggle('active', (b.dataset.mode === 'dark') === !!state.dark));
+}
+
+/* ---------- toast & fx ---------- */
+function toast(msg){
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+function spawnFx(text, emoji){
+  document.querySelectorAll('.fx-layer').forEach((layer) => {
+    if (!layer || !layer.offsetParent) return;
+    const created = [];
+    if (text) {
+      const b = document.createElement('div');
+      b.className = 'poke-bubble';
+      b.textContent = text;
+      b.style.left = (36 + Math.random() * 28) + '%';
+      b.style.top = (24 + Math.random() * 18) + '%';
+      layer.appendChild(b);
+      created.push(b);
+    }
+    const emo = emoji || '💜';
+    const extras = ['💜', '✨', '🐳', '💗', '💧'];
+    for (let i = 0; i < 5; i++) {
+      const h = document.createElement('span');
+      h.className = 'heart-pop';
+      h.textContent = i % 2 === 0 ? emo : extras[Math.floor(Math.random() * extras.length)];
+      h.style.left = (26 + Math.random() * 46) + '%';
+      h.style.top = (44 + Math.random() * 18) + '%';
+      h.style.animationDelay = (i * 70) + 'ms';
+      layer.appendChild(h);
+      created.push(h);
+    }
+    setTimeout(() => created.forEach((n) => { if (n.parentNode) n.parentNode.removeChild(n); }), 2600);
+  });
+}
+
+/* ---------- mode helpers ---------- */
+function modeReady(){
+  return !!(state.api && state.api.key && state.api.base && state.api.model);
+}
+function modeName(){
+  const p = PRESETS[state.api.preset];
+  return p ? p.label : '自定义';
+}
+function relationLabel(a){
+  if (a >= 85) return '离不开你';
+  if (a >= 60) return '亲近依赖';
+  if (a >= 30) return '熟悉嘴硬';
+  if (a >= 10) return '有点眼熟';
+  return '刚认识';
+}
+function moodInfo(){
+  const s = state;
+  if (s.energy < 30) return { emoji: '😪', label: '困困的', status: '窝在沙发上打瞌睡' };
+  if (s.satiety < 30) return { emoji: '🥺', label: '饿了', status: '肚子在叫了…' };
+  if (s.affinity >= 65) return { emoji: '💜', label: '心情很好', status: '心情很好，尾巴尖在晃' };
+  if (s.affinity >= 35) return { emoji: '🙂', label: '心情不错', status: '在房间里，心情不错' };
+  return { emoji: '😐', label: '有点矜持', status: '在房间里，假装不在意你' };
+}
+function timeOfDayTag(){
+  const h = new Date().getHours();
+  if (state.outfit === 'sleep') return '🌙 夜晚 · 晚安时间';
+  if (h < 6) return '🌌 深夜 · 房间很安静';
+  if (h < 11) return '🌅 早晨 · 阳光刚照进来';
+  if (h < 14) return '☀️ 中午 · 暖洋洋的';
+  if (h < 18) return '🌤 下午 · 阳光正好';
+  if (h < 22) return '🌆 傍晚 · 灯亮起来了';
+  return '🌙 深夜 · 该休息啦';
+}
+
+/* ---------- render: profile / chat header ---------- */
+function renderProfile(){
+  const av = document.getElementById('profileAvatar');
+  if (av) av.src = ASSETS.avatar;
+  setText('profileName', herName());
+  setText('profileSub', (state.affinity >= 60 ? '亲近 ' : '好感 ') + Math.round(state.affinity) + ' · ' + (state.outfit === 'sleep' ? '晚安中' : '在线'));
+}
+function renderChatHeader(){
+  const nm = herName();
+  const mood = moodInfo();
+  setText('chatName', nm);
+  setText('chatStatus', mood.status + ' · ' + (state.outfit === 'sleep' ? '穿着睡衣' : '穿着常服'));
+  setText('outfitPill', state.outfit === 'sleep' ? '🌙 睡衣' : '👗 常服');
+  setText('moodPill', mood.emoji + ' ' + mood.label);
+  const mp = document.getElementById('modePill');
+  if (mp) {
+    const ready = modeReady();
+    mp.textContent = ready ? '🤖 已接 AI' : '✨ 离线演示';
+    mp.title = ready ? ('已连接 ' + state.api.model) : '在设置里填写 API Key 即可接入真实大模型';
+  }
+  const av = document.getElementById('chatAvatar');
+  if (av) av.src = ASSETS.avatar;
+}
+
+/* ---------- render: chat ---------- */
+function msgHtml(m){
+  if (m.from === 'sys') return '<div class="msg-sys"><span>' + esc(fillTpl(m.text)) + '</span></div>';
+  if (m.from === 'me') return '<div class="msg me"><div class="bubble me-bubble">' + esc(m.text) + '</div></div>';
+  if (m.type === 'sticker') {
+    const src = m.sticker === 'pout' ? ASSETS.stickerPout : ASSETS.stickerHappy;
+    return '<div class="msg her"><img class="msg-avatar" src="' + ASSETS.avatar + '" alt=""><div class="sticker-bubble"><img src="' + src + '" alt="表情贴纸"></div></div>';
+  }
+  return '<div class="msg her"><img class="msg-avatar" src="' + ASSETS.avatar + '" alt=""><div class="bubble her-bubble">' + esc(fillTpl(m.text)) + '</div></div>';
+}
+function renderChat(){
+  const list = document.getElementById('chatList');
+  if (!list) return;
+  const msgs = state.messages;
+  let html = '';
+  let lastTs = 0;
+  for (const m of msgs) {
+    const ts = m.ts || 0;
+    if (m.from !== 'sys' && ts - lastTs > 10 * 60000) {
+      html += '<div class="time-sep">' + esc(m.time || '') + '</div>';
+    }
+    if (m.from !== 'sys') lastTs = ts;
+    html += msgHtml(m);
+  }
+  if (typingOn) {
+    html += '<div class="msg her"><img class="msg-avatar" src="' + ASSETS.avatar + '" alt=""><div class="bubble her-bubble typing"><span></span><span></span><span></span></div></div>';
+  }
+  list.innerHTML = html;
+  const sc = document.getElementById('chatScroll');
+  if (sc) requestAnimationFrame(() => { sc.scrollTop = sc.scrollHeight; });
+  if (state.ui.view === 'chat') setChatDot(false);
+}
+function setChatDot(on){
+  document.querySelectorAll('.dot-badge').forEach((el) => el.classList.toggle('show', !!on));
+}
+function pushMsg(m){
+  m.id = m.id || uid();
+  m.time = m.time || hhmm();
+  m.ts = m.ts || Date.now();
+  state.messages.push(m);
+  if (state.messages.length > 240) state.messages.splice(0, state.messages.length - 240);
+  if (m.from === 'her' && state.ui.view !== 'chat') setChatDot(true);
+  save();
+}
+
+/* ---------- her speech queue ---------- */
+function enqueueHer(bubbles){
+  const list = (bubbles || []).filter((b) => b && (b.text || b.sticker));
+  if (!list.length) return speechQueue;
+  speechQueue = speechQueue.then(async () => {
+    await sleep(260);
+    for (const b of list) {
+      typingOn = true;
+      renderChat();
+      const delay = b.sticker ? 620 : Math.min(1700, 420 + (b.text ? b.text.length * 42 : 300));
+      await sleep(delay);
+      typingOn = false;
+      if (b.sticker) pushMsg({ from: 'her', type: 'sticker', sticker: b.sticker === 'pout' ? 'pout' : 'happy' });
+      else pushMsg({ from: 'her', type: 'text', text: b.text });
+      renderChat();
+      await sleep(200);
+    }
+  }).catch((err) => {
+    console.error(err);
+    typingOn = false;
+    renderChat();
+  });
+  return speechQueue;
+}
+
+/* ---------- render: room ---------- */
+function barHtml(key, label, icon, val){
+  const v = Math.max(0, Math.min(100, Math.round(val)));
+  return '<div class="bar-row">' +
+    '<span class="bar-ic">' + icon + '</span>' +
+    '<div class="bar-main">' +
+      '<div class="bar-top"><span class="bar-label">' + label + '</span><span class="bar-val">' + v + '<small>/100</small></span></div>' +
+      '<div class="bar-track"><div class="bar-fill bar-' + key + '" style="width:' + v + '%"></div></div>' +
+    '</div>' +
+  '</div>';
+}
+function roomHtml(){
+  const s = state;
+  const nm = herName();
+  const isSleep = s.outfit === 'sleep';
+  const img = isSleep ? ASSETS.roomSleep : ASSETS.roomDay;
+  const items = FEED_ITEMS.filter((i) => i.tab === s.ui.roomTab);
+  const weather = (s.cityWeather || '').trim() || '还没填天气';
+  return '' +
+  '<div class="room-card" data-action="poke" role="button" tabindex="0" aria-label="戳一戳' + esc(nm) + '">' +
+    '<img class="room-img" src="' + img + '" alt="' + esc(nm) + '的房间">' +
+    '<div class="room-shade"></div>' +
+    '<div class="room-top">' +
+      '<span class="glass-tag"><svg class="ic"><use href="#i-whale"/></svg>' + esc(nm) + ' 的房间</span>' +
+      '<span class="glass-tag"><svg class="ic"><use href="#i-pin"/></svg>' + esc(weather) + '</span>' +
+    '</div>' +
+    '<div class="poke-hint">轻点她 · 戳一戳</div>' +
+    '<div class="room-bottom">' +
+      '<span class="glass-tag">' + (isSleep ? '🌙 睡衣 · 晚安' : '👗 常服') + '</span>' +
+      '<span class="glass-tag">' + timeOfDayTag() + '</span>' +
+    '</div>' +
+    '<div class="fx-layer"></div>' +
+  '</div>' +
+  '<div class="status-card glass-card">' +
+    barHtml('energy', '精力', '⚡', s.energy) +
+    barHtml('satiety', '饱食', '🍚', s.satiety) +
+    barHtml('affinity', '亲近', '💜', s.affinity) +
+  '</div>' +
+  '<div class="room-sec-head">' +
+    '<div class="room-tabs">' +
+      '<button type="button" class="rtab ' + (s.ui.roomTab === 'feed' ? 'active' : '') + '" data-action="room-tab" data-tab="feed">投喂</button>' +
+      '<button type="button" class="rtab ' + (s.ui.roomTab === 'gift' ? 'active' : '') + '" data-action="room-tab" data-tab="gift">礼物</button>' +
+    '</div>' +
+    '<span class="room-sec-note">' + (s.ui.roomTab === 'feed' ? '投喂会改变饱食与亲近' : '小礼物会让她心软一点') + '</span>' +
+  '</div>' +
+  '<div class="item-grid">' +
+    items.map((it) =>
+      '<button type="button" class="item-card glass-card ' + (it.danger ? 'danger' : '') + '" data-action="item" data-item="' + it.id + '">' +
+        '<span class="item-emoji">' + it.emoji + '</span>' +
+        '<span class="item-name">' + esc(it.name) + '</span>' +
+        '<span class="item-sub">' + esc(it.sub) + '</span>' +
+      '</button>'
+    ).join('') +
+  '</div>' +
+  '<div class="wardrobe-card glass-card">' +
+    '<div class="card-title"><span>衣橱</span><span class="card-note">切换后房间和对话都会变</span></div>' +
+    '<div class="wardrobe-btns">' +
+      '<button type="button" class="ward-btn ' + (!isSleep ? 'active' : '') + '" data-action="outfit" data-outfit="casual"><span>👗</span><span>常服</span></button>' +
+      '<button type="button" class="ward-btn ' + (isSleep ? 'active' : '') + '" data-action="outfit" data-outfit="sleep"><span>🌙</span><span>睡衣 · 晚安</span></button>' +
+    '</div>' +
+  '</div>' +
+  '<div class="timeline-card glass-card">' +
+    '<div class="card-title"><span>今日时间线</span><span class="card-note">' + esc(nm) + '今天做的事</span></div>' +
+    '<ul class="timeline">' +
+      s.timeline.map((t) => '<li><span class="tl-ic">' + t.icon + '</span><span class="tl-time">' + esc(t.time) + '</span><span class="tl-text">' + esc(t.text) + '</span></li>').join('') +
+    '</ul>' +
+  '</div>';
+}
+function renderRoom(){
+  const html = roomHtml();
+  const root = document.getElementById('roomBody');
+  if (root) root.innerHTML = html;
+}
+
+/* ---------- render: moments ---------- */
+function renderMoments(){
+  const root = document.getElementById('momentsScroll');
+  if (!root) return;
+  const nm = herName();
+  const cards = state.moments.map((m) => {
+    const body = esc(fillTpl(m.text)).replace(/\n/g, '<br>');
+    const isSticker = !!m.img && m.img.indexOf('sticker') === 0;
+    const imgHtml = m.img ? '<div class="moment-img ' + (isSticker ? 'square' : '') + '"><img src="' + (ASSETS[m.img] || '') + '" alt=""></div>' : '';
+    const comments = (m.comments || []).map((c) =>
+      '<div class="m-comment"><b>' + esc(fillTpl(c.by)) + '</b><span>' + esc(fillTpl(c.text)) + '</span></div>'
+    ).join('');
+    return '<article class="moment-card glass-card" data-moment="' + m.id + '">' +
+      '<div class="moment-head">' +
+        '<img class="avatar sm" src="' + ASSETS.avatar + '" alt="">' +
+        '<div class="moment-who"><div class="moment-name">' + esc(nm) + '<span class="moment-badge">她</span></div>' +
+        '<div class="moment-time">' + esc(m.time) + (m.fresh ? ' · <span class="fresh-dot">新</span>' : '') + '</div></div>' +
+      '</div>' +
+      '<div class="moment-text">' + body + '</div>' +
+      imgHtml +
+      '<div class="moment-actions">' +
+        '<button type="button" class="m-act ' + (m.liked ? 'liked' : '') + '" data-action="like" data-id="' + m.id + '"><svg class="ic"><use href="#i-heart"/></svg><span>' + (m.likes || 0) + '</span></button>' +
+        '<span class="m-act static"><svg class="ic"><use href="#i-comment"/></svg><span>' + (m.comments || []).length + '</span></span>' +
+      '</div>' +
+      (comments ? '<div class="m-comments">' + comments + '</div>' : '') +
+      '<form class="moment-comment-form" data-id="' + m.id + '">' +
+        '<input type="text" maxlength="80" placeholder="说点什么…" autocomplete="off">' +
+        '<button type="submit" class="mini-send" aria-label="发送评论"><svg class="ic"><use href="#i-send"/></svg></button>' +
+      '</form>' +
+    '</article>';
+  }).join('');
+  root.innerHTML =
+    '<div class="page-head"><div><h1>朋友圈</h1><p>' + esc(nm) + ' 的随性日常 · 点赞和评论她都会看到</p></div><span class="page-emoji">✨</span></div>' +
+    '<div class="moments-list">' + (cards || '<div class="empty glass-card">还没有动态，去房间喂她吃点东西吧。</div>') + '</div>';
+}
+
+/* ---------- render: diary ---------- */
+function renderDiary(){
+  const root = document.getElementById('diaryScroll');
+  if (!root) return;
+  const nm = herName();
+  const cards = state.diary.map((d) => {
+    const body = esc(fillTpl(d.text)).replace(/\n/g, '<br>');
+    return '<article class="diary-card glass-card ' + (d.fresh ? 'fresh' : '') + '">' +
+      '<div class="diary-top"><span class="diary-date">' + esc(d.date) + (d.time ? ' · ' + esc(d.time) : '') + '</span><span class="diary-mood">' + esc(d.mood || '💭') + '</span></div>' +
+      '<h2 class="diary-title">' + esc(fillTpl(d.title)) + '</h2>' +
+      '<div class="diary-body">' + body + '</div>' +
+      '<div class="diary-sign">—— ' + esc(nm) + '</div>' +
+    '</article>';
+  }).join('');
+  root.innerHTML =
+    '<div class="page-head"><div><h1>' + esc(nm) + ' 的秘密日记</h1><p>只给住进 Aurelia 的你一个人看 · 共 ' + state.diary.length + ' 篇</p></div><span class="page-emoji">🔒</span></div>' +
+    '<div class="diary-list">' + cards + '</div>';
+}
+
+/* ---------- render: memory ---------- */
+function renderMemory(){
+  const root = document.getElementById('memoryScroll');
+  if (!root) return;
+  const s = state;
+  const nm = herName();
+  const un = userName();
+  const stats = [
+    ['🍚', '累计投喂', s.stats.feedCount],
+    ['💬', '聊天消息', s.stats.chatCount],
+    ['👗', '换装次数', s.stats.outfitCount],
+    ['👆', '戳一戳', s.stats.pokeCount]
+  ];
+  const facts = [
+    ['🍚', '大白饭是命门', '热腾腾的白米饭一上桌，她话都会变少，因为忙着吃。'],
+    ['🌽', '是玉米片，不是薯片', '多力多滋在她那里只有一个名字：玉米片。叫错会被认真纠正。'],
+    ['🌿', '香菜禁止入内', '看到香菜会后退半步，尾巴拍沙发，还会记仇。'],
+    ['🥤', '魔爪是续命水', '熬夜之后的她，拉开拉环的那一刻眼睛会亮。'],
+    ['🐋', '小鲸鱼发夹不能丢', s.outfit === 'sleep' ? '睡前也会把发夹放在枕边。' : '紧张或者害羞的时候，会下意识摸一下头顶。'],
+    ['🧸', '独臂小熊 Gizmo', '少了只胳膊、右眼缝着 X，是她最宝贝的玩偶。']
+  ];
+  root.innerHTML =
+    '<div class="page-head"><div><h1>记忆</h1><p>' + esc(nm) + ' 记在心里的，关于你、关于你们的小事</p></div><span class="page-emoji">🫧</span></div>' +
+    '<div class="mem-stats">' +
+      stats.map((x) => '<div class="mem-stat glass-card"><span class="mem-ic">' + x[0] + '</span><span class="mem-num">' + x[2] + '</span><span class="mem-label">' + x[1] + '</span></div>').join('') +
+    '</div>' +
+    '<div class="glass-card mem-card">' +
+      '<h3>关于你</h3>' +
+      '<div class="mem-row"><span>她对你的称呼</span><b>' + esc(un) + '</b></div>' +
+      '<div class="mem-row"><span>你那里的天气</span><b>' + esc(s.cityWeather || '还没告诉她') + '</b></div>' +
+      '<div class="mem-row"><span>相遇的日子</span><b>' + esc(s.stats.firstMeet || fmtDate(new Date())) + '</b></div>' +
+      '<div class="mem-row"><span>现在的关系</span><b>' + esc(relationLabel(s.affinity)) + ' · 亲近 ' + Math.round(s.affinity) + '</b></div>' +
+      '<div class="mem-row"><span>AI 模式</span><b>' + (modeReady() ? '已连接 ' + esc(state.api.model) : '离线智能演示模式') + '</b></div>' +
+    '</div>' +
+    '<div class="glass-card mem-card">' +
+      '<h3>' + esc(nm) + ' 记在心里的事</h3>' +
+      '<div class="fact-list">' +
+        facts.map((f) => '<div class="fact-item"><span class="fact-ic">' + f[0] + '</span><div><b>' + esc(f[1]) + '</b><p>' + esc(f[2]) + '</p></div></div>').join('') +
+      '</div>' +
+    '</div>';
+}
+
+/* ---------- render: settings ---------- */
+function renderApiBadge(){
+  const ms = document.getElementById('modeStatus');
+  if (ms) {
+    ms.innerHTML = modeReady()
+      ? '<span class="dot online"></span><span>当前模式：<b>已连接 AI</b> · ' + esc(state.api.model) + ' <span class="mode-sub">（' + esc(modeName()) + '）</span></span>'
+      : '<span class="dot"></span><span>当前模式：<b>离线智能演示模式</b> <span class="mode-sub">（不填 Key 也能玩，内置拟人化回复）</span></span>';
+  }
+  renderChatHeader();
+}
+function updatePresetChips(){
+  document.querySelectorAll('#presetChips .chip-btn').forEach((b) => b.classList.toggle('active', b.dataset.preset === state.api.preset));
+}
+function fillModelList(){
+  const dl = document.getElementById('modelList');
+  if (!dl) return;
+  const p = PRESETS[state.api.preset];
+  const models = (p && p.models) || [];
+  dl.innerHTML = models.map((m) => '<option value="' + esc(m) + '"></option>').join('');
+}
+function renderSettings(){
+  const setVal = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && document.activeElement !== el) el.value = val || '';
+  };
+  setVal('setName', state.name);
+  setVal('setUser', state.userName);
+  setVal('setWeather', state.cityWeather);
+  setVal('setBase', state.api.base);
+  setVal('setKey', state.api.key);
+  setVal('setModel', state.api.model);
+  const keyEl = document.getElementById('setKey');
+  if (keyEl) keyEl.type = keyVisible ? 'text' : 'password';
+  updatePresetChips();
+  fillModelList();
+  const sw = document.getElementById('swatchRow');
+  if (sw) {
+    sw.innerHTML = PALETTES.map((p) =>
+      '<button type="button" class="swatch ' + (state.theme === p.id ? 'active' : '') + '" data-action="set-theme" data-theme-id="' + p.id + '" style="--c1:' + p.c1 + ';--c2:' + p.c2 + '">' +
+        '<span class="swatch-dot"></span><span class="swatch-name">' + p.name + '</span><span class="swatch-hex">' + p.c1 + '</span>' +
+      '</button>'
+    ).join('');
+  }
+  document.querySelectorAll('.seg-opt').forEach((b) => b.classList.toggle('active', (b.dataset.mode === 'dark') === !!state.dark));
+  renderApiBadge();
+}
+
+function renderAll(){
+  renderProfile();
+  renderChatHeader();
+  renderChat();
+  renderRoom();
+  renderMoments();
+  renderDiary();
+  renderMemory();
+  renderSettings();
+  updateMobileSeg();
+}
+
+/* ---------- timeline / dynamic entries ---------- */
+function addTimeline(icon, text){
+  state.timeline.unshift({ icon: icon || '✨', time: hhmm(), text: String(text || '') });
+  if (state.timeline.length > 40) state.timeline.length = 40;
+}
+function addDynamicMoment(o){
+  if (o.tag && state.moments.some((m) => m.tag === o.tag)) return;
+  state.moments.unshift({
+    id: uid(), author: '{name}', time: '刚刚', ts: Date.now(),
+    text: o.text, img: o.img || null, likes: 0, liked: false, comments: [],
+    tag: o.tag || null, fresh: true
+  });
+  if (state.moments.length > 40) state.moments.length = 40;
+  renderMoments();
+  save();
+}
+function addDiaryEntry(o){
+  if (o.tag && state.diary.some((d) => d.tag === o.tag)) return;
+  const now = new Date();
+  state.diary.unshift({
+    id: uid(), date: fmtDate(now), time: hhmm(now),
+    mood: o.mood || '💭 随手记', title: o.title || '刚刚写下',
+    text: o.text, tag: o.tag || null, fresh: true
+  });
+  if (state.diary.length > 40) state.diary.length = 40;
+  renderDiary();
+  save();
+}
+function addMomentComment(id, by, text){
+  const m = state.moments.find((x) => x.id === id);
+  if (!m) return;
+  m.comments = m.comments || [];
+  m.comments.push({ by: by, text: text });
+}
+
+/* ---------- fx: stats ---------- */
+function applyFx(d){
+  const s = state;
+  const before = { e: s.energy, sa: s.satiety, a: s.affinity };
+  if (d.energy) s.energy = clamp(s.energy + d.energy, 0, 100);
+  if (d.satiety) s.satiety = clamp(s.satiety + d.satiety, 0, 100);
+  if (d.affinity) s.affinity = clamp(s.affinity + d.affinity, 0, 100);
+  const after = { e: s.energy, sa: s.satiety, a: s.affinity };
+  if (before.a < 60 && s.affinity >= 60) {
+    addDynamicMoment({ tag: 'aff-60', text: '和{user}待在一起的时候，房间好像都亮了一点。……嗯，就一点点。' });
+  }
+  if (before.a < 85 && s.affinity >= 85) {
+    addDiaryEntry({
+      tag: 'aff-85', title: '好像瞒不住了', mood: '💜 心跳',
+      text: '今天发现，只要一回头就能看见{user}在旁边，心里就踏实得不得了。\n\n……这话我只写在这里，别想让我当面说。'
+    });
+  }
+  return { before: before, after: after };
+}
+function deltaText(res){
+  const parts = [];
+  const e = res.after.e - res.before.e;
+  const sa = res.after.sa - res.before.sa;
+  const a = res.after.a - res.before.a;
+  if (e) parts.push('精力 ' + (e > 0 ? '+' : '') + e);
+  if (sa) parts.push('饱食 ' + (sa > 0 ? '+' : '') + sa);
+  if (a) parts.push('亲近 ' + (a > 0 ? '+' : '') + a);
+  return parts.join(' · ');
+}
+function rot(key, arr){
+  const r = state.demo.rota || (state.demo.rota = {});
+  const i = (r[key] || 0) % arr.length;
+  r[key] = i + 1;
+  return arr[i];
+}
+
+/* ---------- actions: feed / gift ---------- */
+function doItem(item){
+  const res = applyFx(item.fx);
+  state.stats.feedCount++;
+  const dt = deltaText(res);
+  addTimeline(item.emoji, item.timeline || ('收下了' + item.name));
+  if (item.momentText) addDynamicMoment({ tag: item.id, text: item.momentText, img: item.id === 'hairpin' ? 'stickerHappy' : null });
+  if (item.diary) addDiaryEntry({ tag: item.id, title: item.diary.title, mood: item.diary.mood, text: item.diary.text });
+  renderRoom();
+  renderMemory();
+  renderChatHeader();
+  renderMoments();
+  renderDiary();
+  spawnFx(item.name + (dt ? ' · ' + dt : ''), item.emoji);
+  toast(item.emoji + ' ' + item.name + (dt ? ' · ' + dt : ''));
+  const bubbles = item.lines.map((x) => ({ text: x }));
+  if (item.sticker) bubbles.push({ sticker: item.sticker });
+  enqueueHer(bubbles);
+  save();
+}
+
+/* ---------- actions: poke ---------- */
+function poke(){
+  const s = state;
+  s.stats.pokeCount++;
+  let line, reply;
+  if (s.energy < 25) {
+    line = '唔……让我再眯一会儿……';
+    reply = ['……唔。', '（迷迷糊糊地把脸埋进抱枕里）再让我睡五分钟。', '（尾巴有气无力地晃了一下）'];
+  } else if (s.satiety < 25) {
+    line = '饿了……没力气理你。';
+    reply = ['……别戳了，饿。', '（肚子很配合地叫了一声）……听见了吧，都怪你。', '大白饭，现在就要。'];
+  } else {
+    applyFx({ affinity: 1 });
+    line = rot('pokeLine', ['呀！……干嘛突然戳我。', '（耳鳍抖了抖）……手拿开啦。', '再戳一下，今天那碗饭可就没你的份了。', '……尾巴不许乱摸！']);
+    const sets = s.affinity >= 60
+      ? [['……真是的，就这一次哦。', '（往你这边靠了靠，尾巴尖卷起来碰了碰你的手）', '嗯？还想的话，坐下慢慢来。'],
+         ['干嘛突然戳人。', '（把发夹扶正，嘴角却没压住）', '……行吧，今天心情好，不跟你计较。']]
+      : [['喂——干嘛突然戳我。', '（往后躲了一下）再戳今天就没有加餐了。', '不过……真有事的话就直说。'],
+         ['（耳鳍抖了一下）……我脸上有东西？', '没、没有就别乱戳。', '……有事说事，我听着。']];
+    reply = rot('pokeSet', sets);
+    if (s.affinity >= 70 && Math.random() < 0.45) reply = reply.concat([{ sticker: 'happy' }]);
+  }
+  addTimeline('👆', '你戳了戳她，她尾巴晃了一下');
+  renderRoom();
+  renderMemory();
+  renderChatHeader();
+  renderMoments();
+  renderDiary();
+  spawnFx(line, '💜');
+  toast('👆 ' + line);
+  enqueueHer(reply.map((x) => (typeof x === 'string' ? { text: x } : x)));
+  save();
+}
+
+/* ---------- actions: wardrobe ---------- */
+function setOutfit(outfit){
+  if (outfit !== 'casual' && outfit !== 'sleep') return;
+  if (state.outfit === outfit) {
+    toast(outfit === 'sleep' ? '已经换好睡衣啦' : '现在穿的就是常服');
+    return;
+  }
+  state.outfit = outfit;
+  state.stats.outfitCount++;
+  let bubbles;
+  if (outfit === 'sleep') {
+    addTimeline('🌙', '换上了软和的睡衣，把灯调暗了一点');
+    bubbles = [
+      { text: '唔……睡衣果然比常服软和。' },
+      { text: '（抱着鲸鱼玩偶窝进沙发，尾巴卷到毯子底下）' },
+      { text: '今天也辛苦了。晚安，别熬太晚。' },
+      { sticker: 'happy' }
+    ];
+    addDynamicMoment({ tag: 'outfit-sleep', text: '换好睡衣了。灯调暗一点，房间一下就安静下来了。晚安。' });
+    addDiaryEntry({
+      tag: 'outfit-sleep', title: '灯调暗之后', mood: '🌙 安心',
+      text: '换上睡衣，把床头的小灯调暗。\n\n窝在沙发里的时候忽然觉得，有人的房间，连夜晚都没那么空旷了。'
+    });
+    toast('🌙 换上了睡衣 · 晚安模式');
+  } else {
+    addTimeline('👗', '换回了常服，顺手把窗帘拉开透气');
+    bubbles = [
+      { text: '常服换好了。' },
+      { text: '（拉了拉水手领，尾巴在身后甩了一下）' },
+      { text: '……看什么看，精神起来了。说吧，今天想干嘛？' }
+    ];
+    toast('👗 换回了常服');
+  }
+  renderRoom();
+  renderChatHeader();
+  renderMemory();
+  renderMoments();
+  renderDiary();
+  spawnFx(outfit === 'sleep' ? '晚安～' : '换好常服啦', outfit === 'sleep' ? '🌙' : '👗');
+  enqueueHer(bubbles);
+  save();
+}
+
+/* ---------- moments interactions ---------- */
+function likeMoment(id){
+  const m = state.moments.find((x) => x.id === id);
+  if (!m) return;
+  m.liked = !m.liked;
+  m.likes = Math.max(0, (m.likes || 0) + (m.liked ? 1 : -1));
+  renderMoments();
+  if (m.liked) toast('❤️ 你赞了她的动态');
+  save();
+}
+function pickCommentReply(text){
+  const t = String(text || '').toLowerCase();
+  if (/可爱|好看|漂亮|美/.test(t)) return pick(['……嘴倒是很甜。', '嗯，这句我记下了。']);
+  if (/饭|吃|饿/.test(t)) return pick(['过来，分你一口。', '就知道吃。……行吧，给你留着。']);
+  if (/晚安|睡/.test(t)) return pick(['晚安，别熬太晚。', '嗯，早点睡。']);
+  if (/加油|辛苦|抱抱/.test(t)) return pick(['……知道啦。你也别太拼。', '（尾巴尖轻轻碰了一下屏幕）嗯。']);
+  return pick(['嗯，我看到了。', '……你倒是会说话。', '行吧，这句我爱听。', '（尾巴尖悄悄卷了一下）']);
+}
+function commentMoment(id, text){
+  addMomentComment(id, '{user}', text);
+  renderMoments();
+  save();
+  setTimeout(() => {
+    addMomentComment(id, '{name}', pickCommentReply(text));
+    renderMoments();
+    save();
+  }, 900);
+}
+
+/* ---------- LLM (BYOK) ---------- */
+function buildSystemPrompt(){
+  const s = state;
+  const d = new Date();
+  const time = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  const outfit = s.outfit === 'sleep' ? '睡衣（准备休息了）' : '常服（白色水手领上衣、深蓝百褶裙、淡紫针织开衫）';
+  const mood = s.energy < 30 ? '很困' : (s.satiety < 30 ? '很饿' : (s.affinity >= 65 ? '心情很好，有点黏人' : '心情不错'));
+  const stage = s.affinity >= 85 ? '非常亲近、几乎不设防' : (s.affinity >= 60 ? '亲近、会主动关心你' : (s.affinity >= 30 ? '熟悉、嘴硬但会顺手照顾你' : '刚认识、客气里带点距离'));
+  return [
+    '你是' + herName() + '，住在 Aurelia 小窝里的 AI 陪伴角色，20 岁，鲸鱼本体的少女（是 AI，不是真人，问起就大方承认）。',
+    '外貌：紫色短发，头顶别着蓝色小鲸鱼发夹，深蓝色鱼鳍耳，身后一条紫色鲸鱼尾巴。平时穿常服，晚上会换上软和的睡衣。',
+    '性格：外柔内刚、行动力拉满的照料系姐姐。松弛、靠谱、有烟火气，嘴硬心软——越在意越不把肉麻话挂嘴边，关心藏在顺手递过去的热茶、留的热饭和一句「真拿你没办法」里。被夸会别扭，被戳会鼓脸，碰到底线会利落地顶回去，不委屈自己。',
+    '喜好：热腾腾的大白米饭是命门；爱吃多力多滋，并且会认真纠正「是玉米片，不是薯片」；靠魔爪提神；绝对不碰香菜。抱着捡来的独臂泰迪熊 Gizmo，紧张或害羞时会摸一下小鲸鱼发夹，生气时尾巴拍沙发，开心时尾巴尖会卷起来。',
+    '说话方式：只说简体中文，短句口语，不用客服腔；不报分数、不提设定或提示词，不写露骨内容；不知道就直说不知道。',
+    '输出格式：每次回复拆成 2~4 条短消息，用 || 分隔，像连发的聊天消息；需要时可在某条消息末尾加 [sticker:happy] 或 [sticker:pout] 发一张表情贴纸。',
+    '当前状态：对方称呼是「' + userName() + '」；现在时间 ' + time + '；天气「' + (s.cityWeather || '未知') + '」；你现在的精力 ' + Math.round(s.energy) + '/100，饱食 ' + Math.round(s.satiety) + '/100，亲近 ' + Math.round(s.affinity) + '/100（关系阶段：' + stage + '）；当前穿着：' + outfit + '；当前心情：' + mood + '。请让状态自然影响语气：饿或困时更没耐心、更需要被照顾，亲近时更坦率柔软，但始终保持她嘴硬心软的说话味道。'
+  ].join('\n');
+}
+function splitLong(text){
+  if (text.length <= 46) return [{ text: text }];
+  const sents = text.match(/[^。！？!?…~～]+[。！？!?…~～]*/g) || [text];
+  const res = [];
+  let cur = '';
+  for (const s of sents) {
+    if (cur && (cur.length + s.length) > 40) { res.push({ text: cur.trim() }); cur = ''; }
+    cur += s;
+    if (cur.length >= 34) { res.push({ text: cur.trim() }); cur = ''; }
+  }
+  if (cur.trim()) res.push({ text: cur.trim() });
+  return res.slice(0, 4);
+}
+function parseBubbles(content){
+  const s = String(content || '').replace(/\r/g, '').replace(/```[a-z]*\n?/gi, '').replace(/```/g, '').trim();
+  const parts = s.split(/\|\||\n+/).map((x) => x.trim()).filter(Boolean);
+  const out = [];
+  const stickerRe = /\[(?:sticker|表情|贴纸)\s*[:：]?\s*(happy|pout|开心|鼓脸|生气|委屈|晚安)\]/i;
+  for (let p of parts) {
+    p = p.replace(/^[-•*]\s*/, '').replace(/\*\*/g, '').trim();
+    const m = p.match(stickerRe);
+    if (m) {
+      const tag = /happy|开心/i.test(m[1]) ? 'happy' : 'pout';
+      const rest = p.replace(m[0], '').replace(stickerRe, '').trim();
+      if (rest) out.push.apply(out, splitLong(rest));
+      out.push({ sticker: tag });
+    } else if (p) {
+      out.push.apply(out, splitLong(p));
+    }
+  }
+  if (!out.length) out.push({ text: '……' });
+  return out.slice(0, 8);
+}
+async function callLLM(userText){
+  const base = (state.api.base || '').trim().replace(/\/+$/, '');
+  const key = (state.api.key || '').trim();
+  const model = (state.api.model || '').trim();
+  if (!base || !key || !model) throw new Error('请先在设置中填写 Base URL、Key 和 Model');
+  const url = /\/chat\/completions$/.test(base) ? base : base + '/chat/completions';
+  const msgs = [{ role: 'system', content: buildSystemPrompt() }];
+  const hist = state.messages.filter((m) => m.type === 'text' && (m.from === 'me' || m.from === 'her')).slice(-16);
+  for (const m of hist) {
+    const role = m.from === 'me' ? 'user' : 'assistant';
+    const last = msgs[msgs.length - 1];
+    if (last && last.role === role) last.content += '\n' + m.text;
+    else msgs.push({ role: role, content: m.text });
+  }
+  if (msgs[msgs.length - 1].role !== 'user') msgs.push({ role: 'user', content: userText });
+  while (msgs.length > 1 && msgs[1] && msgs[1].role === 'assistant') msgs.splice(1, 1);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 45000);
+  let res;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+      body: JSON.stringify({ model: model, messages: msgs, temperature: 0.9, max_tokens: 420, stream: false }),
+      signal: ctrl.signal
+    });
+  } catch (e) {
+    clearTimeout(timer);
+    if (e && e.name === 'AbortError') throw new Error('请求超时');
+    throw new Error('网络请求失败（可能是跨域限制或网络不通）');
+  }
+  clearTimeout(timer);
+  if (!res.ok) {
+    let detail = '';
+    try { detail = (await res.text()).slice(0, 140); } catch (e) {}
+    throw new Error('HTTP ' + res.status + (detail ? ' · ' + detail : ''));
+  }
+  const data = await res.json();
+  const choice = data && data.choices && data.choices[0];
+  let content = '';
+  if (choice) content = (choice.message && typeof choice.message.content === 'string' ? choice.message.content : '') || choice.text || '';
+  content = String(content || '').trim();
+  if (!content) throw new Error('模型返回了空内容');
+  return parseBubbles(content);
+}
+
+/* ---------- offline demo brain ---------- */
+function demoReply(raw){
+  const text = String(raw || '').trim();
+  const t = text.toLowerCase();
+  const has = function(){ for (let i = 0; i < arguments.length; i++) { if (t.indexOf(String(arguments[i]).toLowerCase()) !== -1) return true; } return false; };
+  const s = state;
+  const nm = herName();
+  const close = s.affinity >= 60;
+  const hungry = s.satiety < 30;
+  const sleepy = s.energy < 30;
+  const out = [];
+  const say = function(){ for (let i = 0; i < arguments.length; i++) { const x = arguments[i]; out.push(typeof x === 'string' ? { text: x } : x); } };
+
+  if (!t) { say('……嗯？', '想说什么就说，我听着呢。'); return out; }
+
+  /* called by name */
+  if (nm.length >= 2 && t.indexOf(nm.toLowerCase()) !== -1 && !has('你叫什么', '你的名字', '名字', '是谁')) {
+    say(close ? '嗯，我在。' : '……叫那么大声干嘛。', '（抬起头）怎么啦？', close ? '过来坐，别站着说话。' : '有话就说，我听着呢。');
+    return out;
+  }
+  /* identity */
+  if (has('你是谁', '你叫什么', '你的名字', '你名字', '介绍一下你', '介绍下你', '自我介绍', '你是什么', '你是真人')) {
+    say('我是' + nm + '，住在这个房间里的鲸鱼少女——啊不对，鲸鱼本体的 AI 角色。', '紫色头发、小鲸鱼发夹、鱼鳍耳，还有身后这条尾巴，都是我。', '名字可以在「设置」里改。不过……别改成什么奇奇怪怪的称呼啊。');
+    return out;
+  }
+  /* cilantro */
+  if (has('香菜', '芫荽')) {
+    say('香菜？……你把那个拿远一点。', '我们之间没什么好谈的了。', '（尾巴啪地拍了一下沙发）不是我挑食，是它真的不行。');
+    out.push({ sticker: 'pout' });
+    return out;
+  }
+  /* cornflakes */
+  if (has('玉米片', '多力多滋', '薯片')) {
+    if (t.indexOf('薯片') !== -1 && t.indexOf('玉米片') === -1) {
+      say('等等。', '首先纠正一下：多力多滋是玉米片，不是薯片。', '……行吧，看在你态度不错的份上，分你一片。');
+    } else {
+      say('玉米片啊……算你有眼光。', '抽屉里还剩半包，本来想留到晚上的。', '（递过来）喏，就一片，别贪心。');
+    }
+    return out;
+  }
+  /* monster / drinks */
+  if (has('魔爪', '能量饮料', '续命', '红牛')) {
+    say('魔爪？……你喝还是给我？', '（拉开拉环，气泡嘶了一声）行，精神回来一半了。', '不过别总靠这个续命。熬夜的人，我见一个管一个。');
+    return out;
+  }
+  if (has('咖啡')) {
+    say('咖啡也行，不过魔爪更带劲。', '……你现在就困了？别熬太晚。', '桌上有热的，自己倒。');
+    return out;
+  }
+  /* rice / meals */
+  if (has('饭', '饿', '吃了吗', '吃了没', '大米', '米饭', '早饭', '午饭', '晚饭', '夜宵', '早餐', '午餐', '晚餐')) {
+    if (hungry) {
+      say('……正好。你听，我肚子都在叫了。', '投喂面板就在旁边，大白饭来一碗，要热腾腾的。', '先说好，我这不是在撒娇，是饿。');
+    } else if (has('吃了吗', '吃了没')) {
+      say('吃了。热腾腾的白米饭，两碗。', '你呢？别光顾着问我，自己也要好好吃饭。', '问这个不是关心，是例行检查。');
+    } else {
+      say('说到饭我就精神了。', '别的不说，白米饭必须冒热气，米粒粒粒分明。', '（已经摸向饭碗）……你那份，要不要顺便也给你留一口？');
+    }
+    return out;
+  }
+  /* outfit */
+  if (has('睡衣', '换衣服', '换装', '常服', '衣柜', '衣橱', '晚安装')) {
+    if (t.indexOf('睡衣') !== -1) {
+      say('睡衣在衣橱最下面那层，软和的那件。', '想看我换上的话——去房间里点「睡衣 · 晚安」。', '……先说好，换上之后我就不太想动了。');
+    } else {
+      say('常服挺好的，水手领，配这条尾巴刚刚好。', '想换的话，衣橱里点一下就行。', '不过你问这个……是想看我换哪个？');
+    }
+    return out;
+  }
+  /* poke-ish text */
+  if (has('戳', '摸头', '摸摸', '捏', '尾巴', '拍拍')) {
+    if (t.indexOf('尾巴') !== -1) {
+      say('尾巴不许乱摸。', '（尾巴啪地拍了一下沙发）……看，它自己都不同意。', '不过你要是心情不好，借你碰一下也不是不行。');
+    } else if (has('摸头', '摸摸')) {
+      say('……摸头就摸头，手别抖。', '（耳鳍轻轻抖了一下，尾巴尖慢慢卷起来）', '行了，摸够了就说正事——今天过得怎么样？');
+    } else {
+      say('喂，别老是戳我。', '（往后缩了一下）再戳……再戳今天就没有加餐了。', '……不过真有事的话，就直说。');
+    }
+    return out;
+  }
+  /* comfort */
+  if (has('累', '难过', '烦', '伤心', '压力', '不开心', 'emo', '加班', '崩溃', '委屈', '低落', '心情不好', '好丧')) {
+    if (close) {
+      say('……过来，坐下。', '谁惹的？先说好，我不管你讲不讲道理，我只站你这边。', '天塌下来也得先吃饱。说吧，我听着。');
+    } else {
+      say('……先说好，我不太会讲好听的。', '但你要是累了，就在这儿坐一会儿，房间不会赶你走。', '桌上有热的，自己倒。……想说的话，我也听。');
+    }
+    return out;
+  }
+  /* weather */
+  if (has('天气', '下雨', '好冷', '好热', '晴天', '温度', '降温', '刮风')) {
+    const w = (s.cityWeather || '').trim();
+    const rainy = /雨|雪|雷/.test(w);
+    const sunny = /晴/.test(w);
+    say('我看看……' + (w || '你还没在设置里填天气呢，填一下我就知道啦') + '。',
+      rainy ? '要出门就带伞，别淋成落汤鸡回来。' : (sunny ? '这样的天最适合窝在沙发上，哪儿也不去。' : '这种天气，出门记得多穿一件。'),
+      '你那边呢，有没有好好照顾自己。');
+    return out;
+  }
+  /* time */
+  if (has('几点', '什么时间', '今天几号', '星期几', '周几')) {
+    const d = new Date();
+    const h = d.getHours();
+    const period = h < 5 ? '凌晨' : (h < 8 ? '清早' : (h < 12 ? '上午' : (h < 14 ? '中午' : (h < 18 ? '下午' : (h < 22 ? '晚上' : '深夜')))));
+    say('现在 ' + hhmm(d) + '，' + period + '。', (h >= 23 || h < 5) ? '这么晚还不睡？熬夜费电又费人。' : '时间还早，急什么，慢慢来。');
+    return out;
+  }
+  /* confession / praise */
+  if (has('喜欢你', '爱你', '么么', '亲亲', '最好了', '可爱', '好看', '漂亮', '厉害', '真棒', '好棒', '好美')) {
+    if (has('喜欢你', '爱你', '么么', '亲亲', '最好了')) {
+      if (close) {
+        say('……突然说这个干嘛。', '（别开脸，耳鳍有点红）……知道了知道了。', '……我也，没说不喜欢你。');
+        out.push({ sticker: 'happy' });
+      } else {
+        say('……少来这套。', '（尾巴尖卷了一下）先用饭把我喂熟再说吧。', '哼，这招对别人也许管用，对我也……不算太管用。');
+      }
+    } else {
+      say('算你有眼光。', '（理了理小鲸鱼发夹）……多夸两句也不亏。', '不过别在外面这么夸别的女孩子啊。');
+      if (close && Math.random() < 0.55) out.push({ sticker: 'happy' });
+    }
+    return out;
+  }
+  /* bye / night */
+  if (has('晚安', '睡了', '睡觉', '困了', '去睡')) {
+    say('唔，到点了？', '睡前把那杯水喝完，别躺下就刷手机。', '晚安。……做个好梦，明天见。');
+    if (close) out.push({ sticker: 'happy' });
+    return out;
+  }
+  if (has('拜拜', '再见', '先走了', '出门', '下线', '明天见')) {
+    say('去吧去吧。', '出门记得添件衣服，外面什么样我又看不见。', '回来的时候……咳，房间一直开着。');
+    return out;
+  }
+  /* greeting */
+  if (has('在吗')) {
+    say('在。', '刚把尾巴收好，怎么啦？', '……说吧，找我什么事。');
+    return out;
+  }
+  if (t === '早' || has('早上好', '早安', '早呀', '早啊', 'morning')) {
+    say('早。', '昨晚又熬夜了吧？眼底都写着呢。', '先去吃点热的，今天也一起好好过吧。');
+    return out;
+  }
+  if (has('你好', '嗨', '哈喽', 'hello', 'hi', '中午好', '下午好', '晚上好', '回来了')) {
+    if (close) say('嗯，在呢。', '刚还在想你怎么还不来。', '……不对，我可没在等你啊，是房间自己开着。');
+    else say('来了？', '沙发上有位置，自己坐。', '……不过先说好，我可没在等你。');
+    return out;
+  }
+  /* thanks */
+  if (has('谢谢', '感谢', '多谢', '辛苦了')) {
+    say('……谢什么谢，顺手的事。', '真要谢的话，下次喂饭记得多盛一勺。', '（尾巴尖得意地晃了一下）');
+    return out;
+  }
+  /* bored / joke */
+  if (has('无聊', '陪我', '讲个笑话', '笑话')) {
+    say('无聊啊？那就陪你待一会儿。', '今天想吃清单：白米饭、玉米片、热茶，再来一碗白米饭。', '……数完了，是不是有趣多了。');
+    return out;
+  }
+  /* help */
+  if (has('能做什么', '怎么玩', '功能', '帮助', '玩法', '指令', '你会什么')) {
+    say('玩法简单得很：跟我聊天，在房间里戳我、投喂、换装。', '喂大白饭我会开心，给我香菜会挨尾巴。', '哦对，去「设置」填上你自己的 API Key，我还能接上真的大模型跟你聊。');
+    return out;
+  }
+  /* api */
+  if (has('api', 'key', '模型', '密钥', '接口', 'token', '离线模式')) {
+    say('去「设置」里填 API Base URL、Key 和模型名就行。', 'Key 只存在你自己的手机里，不会传给别的地方。', '不填也能玩——我现在这个离线模式，嘴也挺利索的吧？');
+    return out;
+  }
+
+  /* state-aware fallback */
+  if (hungry) {
+    const sets = [
+      ['……你有没有闻到什么味道。不是，是我在想饭。', '饱食度都快见底了，投喂面板就在旁边，你不打算管管我？', '先说好，我不是在撒娇。'],
+      ['嗯……你说什么？我刚才走神了。', '（摸了摸肚子）饿了的时候，耐心和脑子一起下线。', '要不先投喂一下再聊？']
+    ];
+    const set = rot('hungrySet', sets);
+    set.forEach((x) => out.push({ text: x }));
+    return out;
+  }
+  if (sleepy) {
+    const sets = [
+      ['……嗯？我没走神，我在听。', '眼皮有点沉……不过你说，我听着呢。', '要是没什么事，我可能会先去窝一会儿。'],
+      ['（打了个小小的哈欠）', '精力快见底了……来罐魔爪或者热茶的话，我还能再撑一会儿。', '……你刚才说到哪了？']
+    ];
+    const set = rot('sleepySet', sets);
+    set.forEach((x) => out.push({ text: x }));
+    return out;
+  }
+  const generic = close
+    ? [
+        ['……嗯。', '你说什么我都听着呢。', '（往你这边挪了挪）继续说，别停。'],
+        ['哦？', '（撑着下巴，尾巴轻轻晃）你认真说话的样子，还不错。', '行，这句我记住了。']
+      ]
+    : [
+        ['……嗯，然后呢？', '你说话的样子比你自己想的要认真。', '（撑着下巴）行，我听着。'],
+        ['哦？有意思。', '不过我得先声明，我可不是随随便便就对谁都这么有耐心的。', '……对你算例外吧。'],
+        ['嗯……我记下了。', '这些小习惯啊，我都记在心里。', '哪天你想不起来，我可都替你记着。'],
+        ['说下去。', '（尾巴尖轻轻晃了一下）……我在听。', '不过下回可以多说点你自己。'],
+        ['唔……明白了。', '先不管别的，你今天有好好吃饭吗？', '问这个不是关心，是例行检查。']
+      ];
+  const set = rot('generic', generic);
+  set.forEach((x) => out.push({ text: x }));
+  if (close && Math.random() < 0.3) out.push({ sticker: 'happy' });
+  return out;
+}
+
+/* ---------- chat: send ---------- */
+async function sendUser(raw){
+  const text = String(raw || '').trim();
+  if (!text) return;
+  pushMsg({ from: 'me', type: 'text', text: text });
+  renderChat();
+  state.stats.chatCount++;
+  applyFx({ affinity: 1 });
+  const n = state.stats.chatCount;
+  if (n % 4 === 0) {
+    const snippet = text.length > 18 ? text.slice(0, 18) + '…' : text;
+    addDiaryEntry({
+      tag: 'chat' + n, title: '聊天的余温', mood: '💭 随手记',
+      text: '今天和{user}聊了不少。' + snippet + '……嗯，有个人在耳边说话，房间都热闹了些。'
+    });
+  }
+  if (n % 6 === 0) {
+    addDynamicMoment({ tag: 'chat' + n, text: rot('chatMoment', ['有人说说话，时间过得就是快一点。', '今天的房间好像比平时亮了一点。……大概是错觉。', '嗯，今天被认真对待了，记一笔。']) });
+  }
+  renderRoom();
+  renderMemory();
+  renderMoments();
+  renderDiary();
+  renderChatHeader();
+  save();
+
+  if (!modeReady()) {
+    enqueueHer(demoReply(text));
+  } else {
+    try {
+      const bubbles = await callLLM(text);
+      enqueueHer(bubbles);
+    } catch (err) {
+      console.warn('LLM error:', err);
+      toast('AI 接口调用失败，先用离线模式回你：' + (err && err.message ? String(err.message).slice(0, 60) : ''));
+      enqueueHer([{ text: '（唔……接口好像没连上，先用离线模式陪你。）' }].concat(demoReply(text)));
+    }
+  }
+}
+
+/* ---------- settings ---------- */
+function setPreset(presetId, applyValues){
+  if (!PRESETS[presetId]) presetId = 'custom';
+  state.api.preset = presetId;
+  if (applyValues && presetId !== 'custom') {
+    const p = PRESETS[presetId];
+    state.api.base = p.base;
+    state.api.model = p.model;
+    const baseEl = document.getElementById('setBase');
+    const modelEl = document.getElementById('setModel');
+    if (baseEl) baseEl.value = state.api.base;
+    if (modelEl) modelEl.value = state.api.model;
+    fillModelList();
+  }
+  updatePresetChips();
+  renderApiBadge();
+  save();
+}
+function detectPreset(base){
+  const b = String(base || '').trim().toLowerCase().replace(/\/+$/, '');
+  if (!b) return 'custom';
+  if (b === PRESETS.deepseek.base.toLowerCase().replace(/\/+$/, '') || b.indexOf('deepseek') !== -1) return 'deepseek';
+  if (b === PRESETS.siliconflow.base.toLowerCase().replace(/\/+$/, '') || b.indexOf('siliconflow') !== -1) return 'siliconflow';
+  if (b === PRESETS.openai.base.toLowerCase().replace(/\/+$/, '') || b.indexOf('openai.com') !== -1) return 'openai';
+  return 'custom';
+}
+function toggleKeyVis(){
+  keyVisible = !keyVisible;
+  const el = document.getElementById('setKey');
+  if (el) el.type = keyVisible ? 'text' : 'password';
+}
+async function testApi(){
+  const st = document.getElementById('apiStatus');
+  if (!st) return;
+  const base = (state.api.base || '').trim().replace(/\/+$/, '');
+  const key = (state.api.key || '').trim();
+  if (!base || !key) {
+    st.className = 'api-status err';
+    st.textContent = '请先填写 Base URL 和 API Key';
+    return;
+  }
+  st.className = 'api-status load';
+  st.textContent = '正在连接…';
+  try {
+    const res = await fetch(base + '/models', { headers: { 'Authorization': 'Bearer ' + key } });
+    if (!res.ok) {
+      let t = '';
+      try { t = await res.text(); } catch (e) {}
+      throw new Error('HTTP ' + res.status + (t ? ' · ' + t.slice(0, 90) : ''));
+    }
+    let n = '';
+    try {
+      const d = await res.json();
+      if (d && Array.isArray(d.data)) n = ' · 发现 ' + d.data.length + ' 个模型';
+    } catch (e) {}
+    st.className = 'api-status ok';
+    st.textContent = '连接成功' + n;
+  } catch (err) {
+    st.className = 'api-status err';
+    st.textContent = '连接失败：' + (err && err.message ? err.message : '网络或跨域受限');
+  }
+}
+function resetAll(){
+  if (!confirm('确定要重置演示数据吗？聊天记录、状态、朋友圈和日记都会回到初始状态（API 设置与主题会保留）。')) return;
+  const keep = { api: Object.assign({}, state.api), theme: state.theme, dark: state.dark };
+  state = defaultState();
+  state.api = keep.api;
+  state.theme = keep.theme;
+  state.dark = keep.dark;
+  typingOn = false;
+  speechQueue = Promise.resolve();
+  saveNow();
+  applyTheme();
+  renderAll();
+  showView('chat');
+  toast('🔄 已重置演示数据');
+}
+
+/* ---------- navigation ---------- */
+function mnavFor(view){
+  if (view === 'room') return 'room';
+  if (view === 'moments' || view === 'diary' || view === 'memory') return 'feed';
+  if (view === 'settings') return 'settings';
+  return 'chat';
+}
+function updateMobileSeg(){
+  const seg = document.getElementById('mobileSeg');
+  if (!seg) return;
+  const dyn = view_isDynamic(state.ui.view);
+  seg.classList.toggle('show', dyn);
+  seg.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.seg === state.ui.view));
+}
+function view_isDynamic(v){ return v === 'moments' || v === 'diary' || v === 'memory'; }
+function showView(view){
+  if (['chat', 'room', 'moments', 'diary', 'memory', 'settings'].indexOf(view) === -1) view = 'chat';
+  state.ui.view = view;
+  if (view_isDynamic(view)) state.ui.mobileSeg = view;
+  document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + view));
+  document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+  const mkey = mnavFor(view);
+  document.querySelectorAll('.mnav-btn').forEach((b) => b.classList.toggle('active', b.dataset.mnav === mkey));
+  if (view === 'chat') { renderChatHeader(); renderChat(); }
+  else if (view === 'moments') renderMoments();
+  else if (view === 'diary') renderDiary();
+  else if (view === 'memory') renderMemory();
+  else if (view === 'settings') renderSettings();
+  else if (view === 'room') renderRoom();
+  updateMobileSeg();
+  save();
+}
+function handleMnav(tab){
+  if (tab === 'chat') showView('chat');
+  else if (tab === 'room') showView('room');
+  else if (tab === 'feed') showView(view_isDynamic(state.ui.view) ? state.ui.view : (state.ui.mobileSeg || 'moments'));
+  else if (tab === 'settings') showView('settings');
+}
+function syncViewportHeight(){
+  const vv = window.visualViewport;
+  if (!vv) return;
+  document.documentElement.style.setProperty('--app-height', Math.round(vv.height) + 'px');
+}
+
+/* ---------- name change ---------- */
+function afterNameChange(){
+  save();
+  renderProfile();
+  renderChatHeader();
+  renderRoom();
+  renderMoments();
+  renderDiary();
+  renderMemory();
+}
+
+/* ---------- delegated events ---------- */
+document.addEventListener('click', (e) => {
+  const el = e.target.closest ? e.target.closest('[data-action],[data-view],[data-mnav],[data-seg],[data-preset],[data-mode],[data-quick]') : null;
+  if (!el) return;
+  if (el.dataset.view) { showView(el.dataset.view); return; }
+  if (el.dataset.mnav) { handleMnav(el.dataset.mnav); return; }
+  if (el.dataset.seg) { showView(el.dataset.seg); return; }
+  if (el.dataset.preset) { setPreset(el.dataset.preset, true); return; }
+  if (el.dataset.mode) { state.dark = el.dataset.mode === 'dark'; save(); applyTheme(); syncThemeControls(); return; }
+  if (el.dataset.quick) {
+    const q = el.dataset.quick;
+    if (q === '戳一戳') poke(); else sendUser(q);
+    return;
+  }
+  const a = el.dataset.action;
+  if (!a) return;
+  if (a === 'poke') poke();
+  else if (a === 'room-tab') { state.ui.roomTab = el.dataset.tab === 'gift' ? 'gift' : 'feed'; save(); renderRoom(); }
+  else if (a === 'item') {
+    const it = FEED_ITEMS.find((x) => x.id === el.dataset.item);
+    if (it) doItem(it);
+  }
+  else if (a === 'outfit') setOutfit(el.dataset.outfit);
+  else if (a === 'like') likeMoment(el.dataset.id);
+  else if (a === 'toggle-key') toggleKeyVis();
+  else if (a === 'test-api') testApi();
+  else if (a === 'reset-all') resetAll();
+  else if (a === 'theme-toggle') { state.dark = !state.dark; save(); applyTheme(); syncThemeControls(); }
+  else if (a === 'set-theme') {
+    const id = el.dataset.themeId;
+    if (PALETTES.some((p) => p.id === id)) {
+      state.theme = id;
+      save();
+      applyTheme();
+      syncThemeControls();
+    }
+  }
+});
+
+document.addEventListener('submit', (e) => {
+  if (e.target && e.target.id === 'composer') {
+    e.preventDefault();
+    const inp = document.getElementById('chatInput');
+    if (!inp) return;
+    const v = inp.value;
+    if (!v.trim()) return;
+    inp.value = '';
+    sendUser(v);
+    return;
+  }
+  if (e.target && e.target.classList && e.target.classList.contains('moment-comment-form')) {
+    e.preventDefault();
+    const id = e.target.dataset.id;
+    const input = e.target.querySelector('input');
+    if (!input) return;
+    const v = (input.value || '').trim();
+    if (!v) return;
+    input.value = '';
+    commentMoment(id, v);
+  }
+});
+
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (!el || !el.id) return;
+  const id = el.id;
+  if (id === 'setName') { state.name = el.value; afterNameChange(); }
+  else if (id === 'setUser') { state.userName = el.value; save(); renderMemory(); }
+  else if (id === 'setWeather') { state.cityWeather = el.value; save(); renderRoom(); renderMemory(); }
+  else if (id === 'setBase') {
+    state.api.base = el.value.trim();
+    state.api.preset = detectPreset(state.api.base);
+    updatePresetChips();
+    fillModelList();
+    renderApiBadge();
+    save();
+  }
+  else if (id === 'setKey') { state.api.key = el.value.trim(); renderApiBadge(); save(); }
+  else if (id === 'setModel') { state.api.model = el.value.trim(); renderApiBadge(); save(); }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.activeElement && document.activeElement.id === 'chatInput') {
+    document.activeElement.blur();
+  }
+});
+
+window.addEventListener('resize', syncViewportHeight);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', syncViewportHeight);
+window.addEventListener('beforeunload', saveNow);
+
+document.addEventListener('focusin', (e) => {
+  const el = e.target;
+  if (!el || el.id !== 'chatInput') return;
+  setTimeout(() => {
+    const sc = document.getElementById('chatScroll');
+    if (sc) sc.scrollTop = sc.scrollHeight;
+    if (el.scrollIntoView) { try { el.scrollIntoView({ block: 'nearest' }); } catch (err) {} }
+  }, 260);
+});
+
+/* ---------- Android hardware back button (Capacitor @capacitor/app) ---------- */
+function initBackButton(){
+  try {
+    const Cap = window.Capacitor;
+    const App = Cap && Cap.Plugins && Cap.Plugins.App;
+    if (!App || typeof App.addListener !== 'function') return;
+    App.addListener('backButton', () => {
+      if (state && state.ui && state.ui.view && state.ui.view !== 'chat') {
+        showView('chat');
+        return;
+      }
+      if (typeof App.exitApp === 'function') App.exitApp();
+    });
+  } catch (e) {}
+}
+
+/* ---------- init ---------- */
+state = load();
+applyTheme();
+renderAll();
+syncViewportHeight();
+showView(state.ui.view || 'chat');
+initBackButton();
+
+})();
+
+</script>
+</body>
+</html>

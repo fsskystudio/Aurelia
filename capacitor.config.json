@@ -1,0 +1,8 @@
+{
+  "appId": "com.fsskystudio.aurelia",
+  "appName": "Aurelia",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}

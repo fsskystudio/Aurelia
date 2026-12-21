@@ -1,0 +1,12 @@
+# dependencies
+node_modules/
+
+# Capacitor generated native project (rebuilt in CI by `npx cap add android`)
+/android/
+/out/
+
+# misc
+.DS_Store
+*.log
+__pycache__/
+*.pyc
