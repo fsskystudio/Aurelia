@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Generate Aurelia Android launcher icons and splash screens with Pillow.
+"""Generate neutral Aurelia Android launcher icons and splash screens with Pillow.
+
+Brand mark: purple aurora gradient + white ring + frosted light disc + a
+4-point sparkle (plus a small warm gold sparkle) — intentionally character-neutral
+so the Aurelia app shell is not tied to any single character card.
 
 Outputs (repo-relative):
   res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png
@@ -10,23 +14,14 @@ Outputs (repo-relative):
   res/drawable-land-{...}/splash.png
 
 Usage: python3 tools/gen_icons.py
-Source avatar: www/assets/embed/avatar.webp (falls back to tools/avatar.jpg)
 """
+import math
 import pathlib
-import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RES = ROOT / 'res'
-
-SRC_CANDIDATES = [
-    ROOT / 'www' / 'assets' / 'embed' / 'avatar.webp',
-    ROOT / 'tools' / 'avatar.jpg',
-]
-SRC = next((p for p in SRC_CANDIDATES if p.is_file()), None)
-if SRC is None:
-    sys.exit('avatar source not found: ' + ', '.join(str(p) for p in SRC_CANDIDATES))
 
 FONT_BOLD_CANDIDATES = [
     '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
@@ -35,7 +30,7 @@ FONT_BOLD_CANDIDATES = [
 FONT_CJK_CANDIDATES = [
     '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
     '/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc',
-    '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf',
+    '/usr/share/fonts/truetype/pickle-hwp/NotoSansCJKkr-Regular.ttf',
     '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc',
 ]
 
@@ -66,21 +61,6 @@ def gradient(size, c1, c2):
     return base
 
 
-def avatar_circle(size, diameter, shift_y=0.0):
-    """Circular avatar image (RGBA) of the given diameter."""
-    av = Image.open(SRC).convert('RGB')
-    w, h = av.size
-    side = min(w, h)
-    left = (w - side) // 2
-    top = max(0, min(h - side, int((h - side) / 2 - shift_y * side)))
-    av = av.crop((left, top, left + side, top + side)).resize((diameter, diameter), Image.LANCZOS)
-    mask = Image.new('L', (diameter, diameter), 0)
-    ImageDraw.Draw(mask).ellipse((0, 0, diameter - 1, diameter - 1), fill=255)
-    out = Image.new('RGBA', (diameter, diameter), (0, 0, 0, 0))
-    out.paste(av, (0, 0), mask)
-    return out
-
-
 def draw_shadow(canvas, center, radius, blur):
     """Soft purple shadow disc onto RGBA canvas."""
     w, h = canvas.size
@@ -105,23 +85,59 @@ def circle_mask(size):
     return mask
 
 
+def sparkle_points(cx, cy, outer, inner_ratio=0.26, rotation=-math.pi / 2):
+    """8-point polygon for a crisp 4-point sparkle star."""
+    pts = []
+    for i in range(8):
+        ang = rotation + i * math.pi / 4
+        r = outer if i % 2 == 0 else outer * inner_ratio
+        pts.append((cx + r * math.cos(ang), cy + r * math.sin(ang)))
+    return pts
+
+
+def draw_emblem(canvas, cx, cy, ring_r):
+    """Neutral Aurelia mark: white ring + frosted light disc + purple/gold sparkles."""
+    inner_r = int(ring_r * 0.90)
+    draw_shadow(canvas, (cx, cy), ring_r, max(2, int(ring_r * 0.12)))
+    d = ImageDraw.Draw(canvas)
+    d.ellipse((cx - ring_r, cy - ring_r, cx + ring_r, cy + ring_r), fill=(255, 255, 255, 248))
+
+    # soft frosted gradient disc inside the ring
+    disc_size = inner_r * 2
+    disc = gradient((disc_size, disc_size), (246, 241, 255), (211, 194, 255)).convert('RGBA')
+    dmask = Image.new('L', (disc_size, disc_size), 0)
+    ImageDraw.Draw(dmask).ellipse((0, 0, disc_size - 1, disc_size - 1), fill=255)
+    disc.putalpha(dmask)
+    canvas.alpha_composite(disc, (cx - inner_r, cy - inner_r))
+
+    d = ImageDraw.Draw(canvas)
+    # main 4-point sparkle
+    main_r = ring_r * 0.56
+    d.polygon(sparkle_points(cx - ring_r * 0.04, cy + ring_r * 0.03, main_r, 0.24),
+              fill=(124, 77, 255, 255))
+    # inner highlight on the main sparkle for a glassy feel
+    d.polygon(sparkle_points(cx - ring_r * 0.04, cy + ring_r * 0.03, main_r * 0.46, 0.30),
+              fill=(176, 150, 255, 255))
+    # small warm gold sparkle (dawn accent)
+    d.polygon(sparkle_points(cx + ring_r * 0.46, cy - ring_r * 0.44, ring_r * 0.24, 0.28),
+              fill=(255, 180, 88, 255))
+    # tiny white floating dot
+    dot_r = max(1, int(ring_r * 0.045))
+    d.ellipse((cx - ring_r * 0.52 - dot_r, cy + ring_r * 0.48 - dot_r,
+               cx - ring_r * 0.52 + dot_r, cy + ring_r * 0.48 + dot_r), fill=(255, 255, 255, 235))
+
+
 def make_launcher(size, round_icon=False):
     S = size * 4  # supersample
     bg = gradient((S, S), (201, 180, 255), (124, 77, 255)).convert('RGBA')
     canvas = Image.new('RGBA', (S, S), (0, 0, 0, 0))
     cx = cy = S // 2
     ring_r = int(S * 0.425)
-    av_r = int(S * 0.385)
-    draw_shadow(canvas, (cx, cy), ring_r, int(S * 0.045))
-    d = ImageDraw.Draw(canvas)
-    d.ellipse((cx - ring_r, cy - ring_r, cx + ring_r, cy + ring_r), fill=(255, 255, 255, 245))
-    av = avatar_circle(S, av_r * 2, shift_y=0.02)
-    canvas.alpha_composite(av, (cx - av_r, cy - av_r))
-    out = Image.new('RGBA', (S, S), (0, 0, 0, 0))
-    out.paste(bg, (0, 0), circle_mask(S) if round_icon else rounded_mask(S, int(S * 0.22)))
-    out.alpha_composite(canvas)
-    # clip to final shape again (avatar ring is inside, shadow needs clipping to shape)
+    draw_emblem(canvas, cx, cy, ring_r)
     shape = circle_mask(S) if round_icon else rounded_mask(S, int(S * 0.22))
+    out = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    out.paste(bg, (0, 0), shape)
+    out.alpha_composite(canvas)
     final = Image.new('RGBA', (S, S), (0, 0, 0, 0))
     final.paste(out, (0, 0), shape)
     return final.resize((size, size), Image.LANCZOS)
@@ -133,20 +149,13 @@ def make_foreground(size):
     canvas = Image.new('RGBA', (S, S), (0, 0, 0, 0))
     cx = cy = S // 2
     ring_r = int(S * 0.295)   # 59% diameter, inside 66/108 = 61% safe zone
-    av_r = int(S * 0.262)
-    draw_shadow(canvas, (cx, cy), ring_r, int(S * 0.035))
-    d = ImageDraw.Draw(canvas)
-    d.ellipse((cx - ring_r, cy - ring_r, cx + ring_r, cy + ring_r), fill=(255, 255, 255, 248))
-    av = avatar_circle(S, av_r * 2, shift_y=0.02)
-    canvas.alpha_composite(av, (cx - av_r, cy - av_r))
+    draw_emblem(canvas, cx, cy, ring_r)
     return canvas.resize((size, size), Image.LANCZOS)
 
 
 def make_splash(w, h):
-    S = max(w, h)
     # soft aurora gradient matching the in-app light theme
     bg = gradient((w, h), (238, 240, 251), (222, 210, 255)).convert('RGBA')
-    # subtle radial glow (top-right accent)
     glow = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
     gd.ellipse((int(w * 0.45), int(-h * 0.22), int(w * 1.25), int(h * 0.5)), fill=(155, 114, 255, 90))
@@ -156,21 +165,15 @@ def make_splash(w, h):
 
     short = min(w, h)
     ring_r = int(short * 0.145)
-    av_r = int(short * 0.131)
     cx = w // 2
     cy = int(h * 0.44)
-    draw_shadow(bg, (cx, cy), ring_r, int(short * 0.02))
-    d = ImageDraw.Draw(bg)
-    d.ellipse((cx - ring_r, cy - ring_r, cx + ring_r, cy + ring_r), fill=(255, 255, 255, 250))
-    av = avatar_circle(short, av_r * 2, shift_y=0.02)
-    bg.alpha_composite(av, (cx - av_r, cy - av_r))
+    draw_emblem(bg, cx, cy, ring_r)
 
-    # wordmark
+    d = ImageDraw.Draw(bg)
     f_title = font(FONT_BOLD_CANDIDATES, int(short * 0.082))
     title = 'Aurelia'
     tw = d.textlength(title, font=f_title)
     d.text((cx - tw / 2, cy + ring_r + int(short * 0.055)), title, font=f_title, fill=(58, 42, 118, 255))
-    # subtitle
     f_sub = font(FONT_CJK_CANDIDATES, int(short * 0.036))
     sub = '你的口袋 AI 小窝'
     sw = d.textlength(sub, font=f_sub)

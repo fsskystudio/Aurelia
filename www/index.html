@@ -337,6 +337,54 @@ input,button,textarea{font-family:inherit}
 .mode-sub{color:var(--text-3);font-size:11px}
 .foot-note{text-align:center;font-size:11px;color:var(--text-3);padding:16px 0 6px}
 
+
+/* ============ character switcher bar & character hall ============ */
+.char-bar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;flex:none;scrollbar-width:none;margin-bottom:2px}
+.char-bar::-webkit-scrollbar{display:none}
+.char-chip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--stroke-2);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:4px 10px 4px 5px;font-size:12px;font-weight:800;color:var(--text-2);cursor:pointer;transition:.18s;min-height:36px;white-space:nowrap}
+.char-chip:active{transform:scale(.96)}
+.char-chip.active{background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;border-color:transparent;box-shadow:0 8px 18px -10px rgba(var(--accent-rgb),.8)}
+.char-chip-av{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,255,255,.75);flex:none;background:#d9ccff}
+.char-chip.active .char-chip-av{border-color:rgba(255,255,255,.9)}
+.char-chip.locked{opacity:.76}
+.char-chip-lock{font-size:9px;font-weight:700;padding:1px 5px;border-radius:999px;background:rgba(var(--accent-rgb),.14);color:var(--text-3)}
+.char-hall-btn{background:rgba(var(--accent-rgb),.10);border-color:rgba(var(--accent-rgb),.25);color:var(--accent);padding-left:10px}
+.char-hall-ic{font-size:13px;line-height:1}
+.hall-list{display:flex;flex-direction:column;gap:12px}
+.hall-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.hall-card.current{border-color:rgba(var(--accent-rgb),.45);box-shadow:0 18px 44px -22px rgba(var(--accent-rgb),.8)}
+.hall-card.coming{opacity:.88}
+.hall-card.coming .hall-banner{filter:saturate(.72)}
+.hall-banner{position:relative;height:146px;background-size:cover;background-position:center;background-color:var(--accent);display:flex;align-items:flex-end;padding:12px 14px;color:#fff;overflow:hidden}
+.hall-banner-fallback{position:absolute;inset:0;background:radial-gradient(circle at 78% 16%,rgba(255,255,255,.42),transparent 46%),linear-gradient(140deg,var(--fb-accent,#9B72FF),#1E1B36);z-index:0}
+.hall-banner-fallback::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 24px)}
+.hall-status{position:absolute;top:10px;right:10px;z-index:2;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);background:rgba(20,15,45,.38);color:#fff}
+.hall-status.live{background:rgba(52,211,153,.86);border-color:rgba(255,255,255,.4)}
+.hall-status.soon{background:rgba(20,15,45,.55)}
+.hall-banner-body{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-width:0}
+.hall-avatar{width:56px;height:56px;border-radius:18px;object-fit:cover;border:2.5px solid rgba(255,255,255,.85);box-shadow:0 8px 18px -8px rgba(0,0,0,.45);background:#d9ccff;flex:none}
+.hall-name{font-size:18px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.35);line-height:1.15}
+.hall-title{font-size:11.5px;opacity:.92;margin-top:2px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.hall-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.hall-tags{display:flex;gap:5px;flex-wrap:wrap}
+.hall-tag{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.18);color:var(--text-2)}
+.hall-desc{margin:0;font-size:12.5px;line-height:1.55;color:var(--text-2)}
+.hall-prefs{font-size:11px;color:var(--text-3);display:flex;gap:10px;flex-wrap:wrap;line-height:1.4}
+.hall-btn{width:100%;justify-content:center;margin-top:2px}
+.hall-btn.locked{opacity:.75}
+.hall-note{padding:12px 14px;font-size:11.5px;line-height:1.6;color:var(--text-3)}
+
+/* room fallback (characters without a room background image) */
+.room-fallback{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;background:radial-gradient(circle at 78% 18%,rgba(255,255,255,.38),transparent 42%),radial-gradient(circle at 16% 86%,rgba(255,255,255,.22),transparent 46%),linear-gradient(140deg,var(--fb-accent,#9B72FF),#1E1B36)}
+.room-fallback::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 2px,transparent 2px 26px);pointer-events:none}
+.room-fallback.sleep{filter:brightness(.66) saturate(.9)}
+.room-fb-avatar{position:relative;width:96px;height:96px;border-radius:30px;object-fit:cover;border:3px solid rgba(255,255,255,.85);box-shadow:0 18px 36px -14px rgba(0,0,0,.5);background:#d9ccff}
+.room-fb-name{position:relative;font-size:20px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.room-fb-sub{position:relative;font-size:11.5px;opacity:.9;padding:0 20px;text-align:center;line-height:1.4}
+.room-img.sleep-dim{filter:brightness(.62) saturate(.9)}
+.sticker-bubble.emoji{display:grid;place-items:center;background:linear-gradient(135deg,rgba(var(--accent-rgb),.22),rgba(var(--accent2-rgb),.34))}
+.sticker-emoji{font-size:58px;line-height:1}
+
 /* ============ toast ============ */
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:200;max-width:86vw;background:rgba(24,20,48,.88);color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:999px;backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);box-shadow:0 16px 40px -12px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.28s ease;text-align:center;line-height:1.4}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -380,6 +428,8 @@ input,button,textarea{font-family:inherit}
   <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
   <symbol id="i-room" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5L12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></symbol>
   <symbol id="i-whale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.8c0-3.3 3.4-5.8 7.4-5.8 3.3 0 6.1 1.8 7.4 4.2l3-2.1c.4-.3.9 0 .8.5l-.7 3 .7 3c.1.5-.4.8-.8.5l-3-2.1c-1.3 2.4-4.1 4.2-7.4 4.2-4 0-7.4-2.5-7.4-5.4z"/><circle cx="8.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><path d="M10 4.4c.1-1.2 1.1-2 2.3-1.9M12.3 4.6c.7-.9 1.8-1.2 2.9-.8"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2l2.3 6.2 6.3 2.3-6.3 2.3L12 19.2l-2.3-6.2L3.4 10.7l6.3-2.3z"/><path d="M18.6 15.4l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" opacity=".7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.1"/><path d="M3.5 19.2c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.2c2.7.2 4.5 1.9 4.5 4.8"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5L10.8 13.2"/><path d="M21.5 2.5l-6.8 19-3.9-8.3-8.3-3.9z"/></symbol>
@@ -393,7 +443,7 @@ input,button,textarea{font-family:inherit}
 <!-- ============ top bar ============ -->
 <header class="mobile-top">
   <div class="brand-mini">
-    <div class="brand-logo"><svg class="ic"><use href="#i-whale"/></svg></div>
+    <div class="brand-logo"><svg class="ic"><use href="#i-spark"/></svg></div>
     <div><div class="brand-name">Aurelia</div><div class="brand-sub">你的口袋 AI 小窝</div></div>
   </div>
   <button class="icon-btn" type="button" data-action="theme-toggle" aria-label="切换明暗模式">
@@ -404,6 +454,7 @@ input,button,textarea{font-family:inherit}
 
 <div class="app" id="app">
   <main class="main">
+    <div class="char-bar" id="charBar" aria-label="角色切换"></div>
     <div class="mobile-seg" id="mobileSeg">
       <button type="button" class="seg-btn" data-seg="moments">朋友圈</button>
       <button type="button" class="seg-btn" data-seg="diary">秘密日记</button>
@@ -415,7 +466,7 @@ input,button,textarea{font-family:inherit}
         <div class="chat-head">
           <img class="avatar" id="chatAvatar" alt="">
           <div class="chat-head-info">
-            <div class="chat-head-name"><span id="chatName">Lumi</span><span class="status-dot"></span></div>
+            <div class="chat-head-name"><span id="chatName">—</span><span class="status-dot"></span></div>
             <div class="chat-head-sub" id="chatStatus">在房间里，心情不错</div>
           </div>
           <div class="chat-head-tags">
@@ -443,6 +494,8 @@ input,button,textarea{font-family:inherit}
       <div class="page-scroll" id="roomScroll"><div class="room-body" id="roomBody"></div></div>
     </section>
 
+    <section id="view-characters" class="view"><div class="page-scroll" id="charScroll"></div></section>
+
     <section id="view-moments" class="view"><div class="page-scroll" id="momentsScroll"></div></section>
     <section id="view-diary" class="view"><div class="page-scroll" id="diaryScroll"></div></section>
     <section id="view-memory" class="view"><div class="page-scroll" id="memoryScroll"></div></section>
@@ -454,7 +507,7 @@ input,button,textarea{font-family:inherit}
 
           <div class="glass-card set-card">
             <div class="set-title"><span class="set-ic">🏷️</span><div><h3>关于你们</h3><p>名字改了，房间、聊天、朋友圈、日记会立刻跟着变</p></div></div>
-            <label class="field"><span>她的名字</span><input id="setName" type="text" maxlength="12" placeholder="Lumi" autocomplete="off"></label>
+            <label class="field"><span>她的名字</span><input id="setName" type="text" maxlength="12" placeholder="她的名字" autocomplete="off"></label>
             <label class="field"><span>你的称呼 <em class="field-note">她会在聊天和记忆里这么叫你</em></span><input id="setUser" type="text" maxlength="12" placeholder="她该怎么叫你" autocomplete="off"></label>
             <label class="field"><span>城市天气 <em class="field-note">会显示在房间和 AI 状态里</em></span><input id="setWeather" type="text" maxlength="24" placeholder="比如：杭州 · 晴 14°C" autocomplete="off"></label>
           </div>
@@ -482,7 +535,7 @@ input,button,textarea{font-family:inherit}
           </div>
 
           <div class="glass-card set-card">
-            <div class="set-title"><span class="set-ic">🎨</span><div><h3>鲸色主题</h3><p>5 款取自她的磨砂玻璃主题色，点一下实时生效</p></div></div>
+            <div class="set-title"><span class="set-ic">🎨</span><div><h3>狸色主题</h3><p>5 款取自她的磨砂玻璃主题色，点一下实时生效</p></div></div>
             <div class="swatches" id="swatchRow"></div>
             <div class="mode-row">
               <span class="field-label">明暗模式</span>
@@ -494,15 +547,23 @@ input,button,textarea{font-family:inherit}
           </div>
 
           <div class="glass-card set-card">
+            <div class="set-title"><span class="set-ic">✦</span><div><h3>角色大厅</h3><p>官方角色阵容由 Aurelia 统一上架，更多角色陆续上线</p></div></div>
+            <div class="status-mini" id="rosterSummary"></div>
+            <div class="api-row">
+              <button type="button" class="btn primary" data-view="characters">✦ 打开角色大厅</button>
+            </div>
+          </div>
+
+          <div class="glass-card set-card">
             <div class="set-title"><span class="set-ic">🧹</span><div><h3>数据与状态</h3><p>所有状态只保存在这台手机上，重启 App 也不会丢</p></div></div>
             <div class="status-mini" id="modeStatus"></div>
             <div class="api-row">
-              <button type="button" class="btn danger" data-action="reset-all">重置演示数据</button>
+              <button type="button" class="btn danger" data-action="reset-all">重置当前角色演示数据</button>
             </div>
           </div>
 
         </div>
-        <div class="foot-note">Aurelia v1.0.0 · 磨砂玻璃 UI · 离线可用</div>
+        <div class="foot-note">Aurelia v1.0.0 · 多角色陪伴平台 · 离线可用</div>
       </div>
     </section>
   </main>
@@ -511,6 +572,7 @@ input,button,textarea{font-family:inherit}
   <nav class="bottom-nav" aria-label="底部导航">
     <button type="button" class="mnav-btn active" data-mnav="chat"><svg class="ic"><use href="#i-chat"/></svg><span>聊天</span><i class="dot-badge" id="navChatDot"></i></button>
     <button type="button" class="mnav-btn" data-mnav="room"><svg class="ic"><use href="#i-room"/></svg><span>房间</span></button>
+    <button type="button" class="mnav-btn" data-mnav="characters"><svg class="ic"><use href="#i-users"/></svg><span>角色</span></button>
     <button type="button" class="mnav-btn" data-mnav="feed"><svg class="ic"><use href="#i-moments"/></svg><span>动态</span></button>
     <button type="button" class="mnav-btn" data-mnav="settings"><svg class="ic"><use href="#i-settings"/></svg><span>设置</span></button>
   </nav>
@@ -518,25 +580,25 @@ input,button,textarea{font-family:inherit}
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script>
+<script src="characters/registry.js"></script>
+<script src="characters/lili.js"></script>
+<script src="characters/coming-soon.js"></script>
 
+<script>
 /* =====================================================================
-   Aurelia — mobile companion app (Capacitor 6 Android)
+   Aurelia — multi-character companion platform (Capacitor 6 Android)
+   ---------------------------------------------------------------------
+   Official character cards live in www/characters/ (data only).
+   App logic reads the active card from the official roster; every
+   character (including the flagship) is data, never hardcoded here.
    ===================================================================== */
 (function(){
 'use strict';
 
-/* ---------- assets (inlined to base64 by build.py) ---------- */
-const ASSETS = {
-  avatar: 'assets/embed/avatar.webp',
-  roomDay: 'assets/embed/room-day.webp',
-  roomSleep: 'assets/embed/room-sleep.webp',
-  stickerHappy: 'assets/embed/sticker-happy.webp',
-  stickerPout: 'assets/embed/sticker-pout.webp'
-};
-
 const LS_KEY = 'aurelia_state_v1';
+const STATE_VERSION = 2;
 
+/* ---------- API presets (BYOK, shared by all characters) ---------- */
 const PRESETS = {
   deepseek: { label: 'DeepSeek', base: 'https://api.deepseek.com/v1', model: 'deepseek-chat', models: ['deepseek-chat', 'deepseek-reasoner'] },
   siliconflow: { label: '硅基流动', base: 'https://api.siliconflow.cn/v1', model: 'Qwen/Qwen2.5-7B-Instruct', models: ['Qwen/Qwen2.5-7B-Instruct', 'deepseek-ai/DeepSeek-V3', 'THUDM/glm-4-9b-chat'] },
@@ -544,71 +606,13 @@ const PRESETS = {
   custom: { label: '自定义', base: '', model: '', models: [] }
 };
 
+/* ---------- 狸色主题 palettes (app UI accent) ---------- */
 const PALETTES = [
   { id: 'lilac', name: '星紫', c1: '#9B72FF', c2: '#C9B4FF' },
   { id: 'violet', name: '瞳紫', c1: '#7C4DFF', c2: '#B39DFF' },
   { id: 'fin', name: '鳍蓝', c1: '#5D8BF4', c2: '#9FC0FF' },
   { id: 'coral', name: '珊瑚', c1: '#FF7A66', c2: '#FFB3A6' },
   { id: 'mint', name: '薄荷', c1: '#2FCB86', c2: '#8CE9C1' }
-];
-
-/* ---------- feed / gift items ---------- */
-const FEED_ITEMS = [
-  {
-    id: 'rice', tab: 'feed', name: '大白饭', emoji: '🍚', sub: '饱食 +28 · 亲近 +6',
-    fx: { satiety: 28, energy: 4, affinity: 6 },
-    lines: ['哦？大白饭……', '（耳朵动了动）……放那儿吧，我正好有点饿了。', '先说好，不是因为你喂我才吃的。'],
-    sticker: 'happy',
-    timeline: '干完了一大碗热腾腾的大白饭',
-    momentText: '刚出锅的大白米饭，一粒不剩。今天也是被碳水治愈的一天。'
-  },
-  {
-    id: 'corn', tab: 'feed', name: '玉米片', emoji: '🌽', sub: '饱食 +16 · 亲近 +8',
-    fx: { satiety: 16, energy: 3, affinity: 8 },
-    lines: ['多力多滋？算你有眼光。', '……顺便纠正一下，是玉米片，不是薯片。', '行吧，分你一片。'],
-    timeline: '咔嚓咔嚓吃了一包多力多滋玉米片'
-  },
-  {
-    id: 'monster', tab: 'feed', name: '魔爪', emoji: '🥤', sub: '精力 +26 · 饱食 -4',
-    fx: { energy: 26, satiety: -4, affinity: 3 },
-    lines: ['魔爪？！……你倒是懂我。', '（拉开拉环，气泡嘶了一声）行，精神回来了。', '不过别总靠这个续命——你也早点睡。'],
-    timeline: '开了一罐魔爪，尾巴都精神得翘起来了'
-  },
-  {
-    id: 'cilantro', tab: 'feed', name: '香菜', emoji: '🌿', sub: '她超讨厌这个 · 亲近 -7', danger: true,
-    fx: { affinity: -7, energy: -2 },
-    lines: ['（后退半步）……你手上拿的什么东西。', '香菜？！拿走拿走，别靠近我的饭碗。', '行，我记下了，这笔账先欠着。'],
-    sticker: 'pout',
-    timeline: '拒绝了香菜，尾巴啪地拍了一下沙发',
-    diary: { title: '今天也有被冒犯到', mood: '😤 鼓脸', text: '有人拿着一把香菜凑过来。\n\n……我是真的不明白这种东西怎么会被端上桌。\n\n已记仇。' }
-  },
-  {
-    id: 'hairpin', tab: 'gift', name: '小鲸鱼发夹', emoji: '🐋', sub: '亲近 +10 · 精力 +4',
-    fx: { affinity: 10, energy: 4 },
-    lines: ['（下意识摸了摸头顶）……欸？给我的吗。', '蓝色的小鲸鱼……哼，算你细心。', '这次就算了，下次别乱花钱。'],
-    sticker: 'happy',
-    timeline: '收下了你送的小鲸鱼发夹，别在头发上照了好一会儿',
-    momentText: '新的小鲸鱼发夹，好像比昨天亮一点。'
-  },
-  {
-    id: 'gizmo', tab: 'gift', name: 'Gizmo 小熊', emoji: '🧸', sub: '亲近 +12 · 精力 +6',
-    fx: { affinity: 12, energy: 6 },
-    lines: ['Gizmo？……你从哪儿把它翻出来的。', '（把独臂小熊抱进怀里，捏了捏它的耳朵）……谢了。', '它少一只胳膊，你可别欺负它。'],
-    timeline: '抱着 Gizmo 在沙发上窝了一会儿'
-  },
-  {
-    id: 'tea', tab: 'gift', name: '热茶', emoji: '🍵', sub: '精力 +10 · 亲近 +6',
-    fx: { energy: 10, satiety: 3, affinity: 6 },
-    lines: ['热茶？……嗯，温度刚好。', '（把杯子往你那边推了推）你手这么凉，先喝一口。', '我再去续一杯。'],
-    timeline: '泡了一壶热茶，把杯子往你那边推了推'
-  },
-  {
-    id: 'flower', tab: 'gift', name: '小雏菊', emoji: '🌼', sub: '亲近 +9 · 精力 +2',
-    fx: { affinity: 9, energy: 2 },
-    lines: ['小雏菊？……挺好看的。', '插在窗台那个空瓶子里吧，正好。', '（尾巴尖轻轻卷了一下）……干嘛，我就随便看看。'],
-    timeline: '把雏菊插进了窗台的玻璃瓶里',
-    momentText: '窗台多了几枝小雏菊，房间里好像也亮了一点。'
-  }
 ];
 
 /* ---------- tiny helpers ---------- */
@@ -625,7 +629,395 @@ const fmtDate = (d) => { d = d || new Date(); return d.getFullYear() + '.' + pad
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 function setText(id, txt){ const el = document.getElementById(id); if (el) el.textContent = txt; }
 
-/* ---------- state ---------- */
+/* ---------- official roster: avatar / normalization ---------- */
+function makeInitialAvatar(name, color){
+  const ch = String(name || 'A').trim().charAt(0) || 'A';
+  const c = /^#[0-9a-fA-F]{6}$/.test(String(color || '')) ? color : '#9B72FF';
+  const safe = ch.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">' +
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c + '"/><stop offset="1" stop-color="#1E1B36"/></linearGradient></defs>' +
+    '<rect width="256" height="256" rx="64" fill="url(#g)"/>' +
+    '<circle cx="128" cy="128" r="82" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.55)" stroke-width="3"/>' +
+    '<text x="128" y="164" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="112" font-weight="800" fill="#fff">' + safe + '</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function getStyle(card){
+  return PERSONALITY_STYLES[card && card.personality] || PERSONALITY_STYLES.gentle;
+}
+
+function normalizeCard(raw){
+  if (!raw || typeof raw !== 'object' || !raw.id) return null;
+  const styleKey = (raw.personality && PERSONALITY_STYLES[raw.personality]) ? raw.personality : 'gentle';
+  const card = {
+    id: String(raw.id),
+    status: raw.status === 'coming_soon' ? 'coming_soon' : 'playable',
+    name: String(raw.name || raw.id),
+    title: String(raw.title || ''),
+    tagline: String(raw.tagline || raw.title || ''),
+    tags: Array.isArray(raw.tags) ? raw.tags.map(String).filter(Boolean) : [],
+    accentColor: /^#[0-9a-fA-F]{6}$/.test(String(raw.accentColor || '')) ? raw.accentColor : '#9B72FF',
+    avatar: typeof raw.avatar === 'string' ? raw.avatar : '',
+    roomDayImg: typeof raw.roomDayImg === 'string' ? raw.roomDayImg : '',
+    roomSleepImg: typeof raw.roomSleepImg === 'string' ? raw.roomSleepImg : '',
+    stickers: (raw.stickers && typeof raw.stickers === 'object')
+      ? { happy: String(raw.stickers.happy || ''), pout: String(raw.stickers.pout || '') }
+      : { happy: '', pout: '' },
+    systemPrompt: typeof raw.systemPrompt === 'string' ? raw.systemPrompt : '',
+    greeting: typeof raw.greeting === 'string' ? raw.greeting : '',
+    favoriteFoods: Array.isArray(raw.favoriteFoods) ? raw.favoriteFoods.map(String).filter(Boolean) : [],
+    dislikedFoods: Array.isArray(raw.dislikedFoods) ? raw.dislikedFoods.map(String).filter(Boolean) : [],
+    presetMoments: Array.isArray(raw.presetMoments) ? raw.presetMoments : [],
+    presetDiary: Array.isArray(raw.presetDiary) ? raw.presetDiary : [],
+    presetTimeline: Array.isArray(raw.presetTimeline) ? raw.presetTimeline : [],
+    itemReplies: (raw.itemReplies && typeof raw.itemReplies === 'object') ? raw.itemReplies : {},
+    interactions: (raw.interactions && typeof raw.interactions === 'object') ? raw.interactions : {},
+    personality: styleKey,
+    teaser: typeof raw.teaser === 'string' ? raw.teaser : '',
+    initialStats: (raw.initialStats && typeof raw.initialStats === 'object') ? raw.initialStats : null
+  };
+  if (!card.avatar) card.avatar = makeInitialAvatar(card.name, card.accentColor);
+  return card;
+}
+
+function buildRoster(list){
+  const out = [];
+  const seen = {};
+  (Array.isArray(list) ? list : []).forEach(function(raw){
+    const c = normalizeCard(raw);
+    if (!c || seen[c.id]) return;
+    seen[c.id] = true;
+    out.push(c);
+  });
+  // playable characters first, previews after
+  return out.sort(function(a, b){
+    const sa = a.status === 'coming_soon' ? 1 : 0;
+    const sb = b.status === 'coming_soon' ? 1 : 0;
+    return sa - sb;
+  });
+}
+
+let ROSTER = [];
+function playableCards(){ return ROSTER.filter(function(c){ return c.status !== 'coming_soon'; }); }
+function cardById(id){ return ROSTER.find(function(c){ return c.id === id; }) || null; }
+
+/* ---------- offline demo personality styles (data, not character logic) ---------- */
+const PERSONALITY_STYLES = {
+  gentle: {
+    id: 'gentle', label: '温柔照顾',
+    promptHint: '性格温柔体贴、擅长照顾人，说话轻柔有耐心，会主动关心对方的身体和心情。',
+    welcomeSecond: '慢慢来，先坐下歇一会儿吧。',
+    lines: {
+      defaultGreeting: '……你来了，我还以为你今天不来了呢。',
+      calledClose: ['嗯，我在。', '怎么啦？慢慢说，我听着。'],
+      calledFar: ['嗯？我在呢。', '有什么事吗？'],
+      identity: ['我是{name}，{tagline}。', '名字可以在「设置」里改哦。', '以后就请多指教啦。'],
+      favorite: ['{food}呀……我很喜欢呢。', '谢谢你记得。', '下次也一起分享吧。'],
+      foodGeneric: ['说到吃的，{favs}都是我的最爱。', '你呢，今天有没有好好吃饭？', '要按时吃饭，别让我担心。'],
+      dislike: ['{food}……抱歉，这个我实在不太喜欢。', '可以拿走吗？', '换别的我都愿意试试。'],
+      comfortClose: ['过来，靠着我歇一会儿。', '不管发生什么，我都在你这边。', '先深呼吸，慢慢说给我听。'],
+      comfortFar: ['今天辛苦了。', '要是不介意，可以在这里坐一会儿。', '想说什么都可以，我听着。'],
+      praiseClose: ['……被你这样说，有点不好意思呢。', '谢谢你，我很开心。', '你也很棒呀。'],
+      praiseFar: ['谢谢你的夸奖。', '被你发现了呢，有点开心。', '嗯，我会继续努力的。'],
+      confess: ['……突然这样说，我会不知道怎么回答的。', '不过，谢谢你喜欢我。', '我也愿意一直陪着你。'],
+      goodnight: ['晚安。', '盖好被子，别着凉了。', '做个好梦。'],
+      bye: ['路上小心。', '早点回来，我等你。', '出门记得带伞。'],
+      greetClose: ['欢迎回来。', '我一直在等你呢。', '今天过得怎么样？'],
+      greetFar: ['你好呀。', '请进，随便坐。', '今天有什么想聊的吗？'],
+      thanks: ['不用谢，这是我愿意做的。', '能帮到你就好。', '……你这样客气，我反而不好意思了。'],
+      joke: ['那我说一个……嗯，你笑了就算成功。', '其实我不太会讲笑话，但陪你聊天我很开心。'],
+      help: ['你可以和我聊天、投喂、换装，还可以在「角色大厅」切换不同角色。', '在「设置」里填上 API Key，我还能接上真实大模型。'],
+      api: ['在「设置」里填 API Base URL、Key 和模型名就好。', 'Key 只保存在你的手机里。', '不填也可以和我用离线模式聊天。'],
+      morning: ['早安。', '昨晚睡得好吗？', '今天也一起好好过吧。'],
+      inHere: ['在的。', '怎么啦？', '我一直都在。'],
+      outfitHint: ['衣橱在房间下面，点一下就能换装。', '现在穿的是睡衣，准备休息啦。', '现在穿的是常服，随时可以出门。'],
+      hungry: [
+        ['……有点饿了。', '可以投喂我一点吃的吗？', '谢谢你。'],
+        ['肚子好像空空的……', '有什么吃的可以分我一点吗？']
+      ],
+      sleepy: [
+        ['有点困了呢……', '让我靠一会儿好吗？', '嗯……就一小会儿。'],
+        ['眼皮有点沉……', '要不要也早点休息？']
+      ],
+      genericClose: [
+        ['嗯嗯，我在听。', '你说什么我都愿意听。', '慢慢说，不着急。'],
+        ['原来是这样。', '我在呢，继续吧。']
+      ],
+      genericFar: [
+        ['嗯，我听着呢。', '然后呢？'],
+        ['谢谢你愿意和我说这些。', '我会记住的。']
+      ]
+    },
+    item: {
+      like: ['是{item}呢，谢谢你。', '我很喜欢这个。'],
+      dislike: ['{item}……对不起，这个我不太喜欢。', '可以换一个吗？'],
+      food: ['谢谢你，{item}看起来很好吃。', '我开动啦。'],
+      gift: ['送给我的{item}吗？谢谢你。', '我会好好珍惜的。']
+    },
+    poke: {
+      lowEnergy: { line: '唔……让我再睡一会儿嘛。', reply: ['……好困。', '再让我眯五分钟吧。', '醒来再陪你。'] },
+      lowSatiety: { line: '肚子饿的时候，真的没什么力气呢……', reply: ['……有点饿。', '可以给我一点吃的吗？', '谢谢你。'] },
+      lines: ['呀，怎么啦？', '……是想逗我笑吗？', '呵呵，你好可爱。'],
+      close: [
+        ['嗯？怎么突然戳我。', '……是想我了吗？', '那就多陪你一会儿吧。'],
+        ['再戳一下也没关系哦。', '……只要是你就可以。']
+      ],
+      far: [
+        ['嗯？有什么事吗？', '……这样有点痒呢。', '有事可以直接说哦。'],
+        ['哈哈，别闹啦。', '……我听着呢。']
+      ],
+      timeline: '你戳了戳她，她轻轻笑了'
+    },
+    outfit: {
+      sleep: ['换好睡衣啦。', '软软的，很舒服呢。', '晚安，做个好梦。'],
+      casual: ['换回常服啦。', '这样方便活动。', '今天也想多陪陪你。']
+    }
+  },
+  tsundere: {
+    id: 'tsundere', label: '傲娇毒舌',
+    promptHint: '性格傲娇嘴硬、说话带点毒舌，其实很在意对方，关心藏在嫌弃和顺手照顾里。',
+    welcomeSecond: '坐吧。不过先说好，我可没在等你。',
+    lines: {
+      defaultGreeting: '……回来了？',
+      calledClose: ['嗯，我在。怎么啦？', '叫那么大声干嘛。'],
+      calledFar: ['……叫我干嘛。', '有话就说。'],
+      identity: ['我是{name}，{tagline}。', '名字可以在「设置」里改——不过别改成什么奇奇怪怪的称呼。', '记好了。'],
+      favorite: ['{food}？……算你有眼光。', '行吧，这次就收下了。', '别以为这样就讨好我了。'],
+      foodGeneric: ['说到吃的，{favs}都还不错。', '你问这个干嘛，难道要请我吃？', '……先把手边的事忙完再说。'],
+      dislike: ['{food}？拿走拿走，别靠近我。', '我跟这东西没什么好谈的。', '这笔账我先记下了。'],
+      comfortClose: ['……过来，坐下。', '谁惹的？我不管你讲不讲道理，我只站你这边。', '先把气喘匀了，再慢慢说。'],
+      comfortFar: ['……先说好，我不太会讲好听的。', '但你要是累了，就在这儿坐一会儿，没人会赶你走。', '想说的话，我也听。'],
+      praiseClose: ['……突然说这个干嘛。', '知道了知道了，别一直说。', '……我也没说不喜欢你。'],
+      praiseFar: ['少来这套。', '……不过听起来还不赖。', '哼，算你有眼光。'],
+      confess: ['……突然说这个干嘛。', '（别开脸）知道了知道了。', '……我也，没说不喜欢你。'],
+      goodnight: ['到点了？', '睡前把水喝完，别躺下就刷手机。', '晚安，明天见。'],
+      bye: ['去吧去吧。', '出门记得添件衣服。', '回来的时候……咳，房间一直开着。'],
+      greetClose: ['嗯，在呢。', '刚还在想你怎么还不来。', '……不对，我可没在等你。'],
+      greetFar: ['来了？', '沙发有空位，自己坐。', '……不过先说好，我可没在等你。'],
+      thanks: ['谢什么谢，顺手的事。', '真要谢就乖一点。', '……记着就行。'],
+      joke: ['无聊啊？', '那陪我待一会儿，总比一个人强。', '……这算不算笑话我不管。'],
+      help: ['聊天、房间里戳我、投喂、换装，都行。', '「角色大厅」里还有别的角色，自己挑。', '「设置」里填 API Key，我能接真的大模型。'],
+      api: ['去「设置」里填 Base URL、Key 和模型名。', 'Key 只存在你手机里。', '不填也行，我离线也挺能聊的。'],
+      morning: ['早。', '昨晚又熬夜了吧？', '先去吃点热的。'],
+      inHere: ['在。', '怎么啦？', '有事说事，我听着。'],
+      outfitHint: ['衣橱在房间下面，点一下就能换。', '现在穿着睡衣，准备睡了。', '现在穿着常服。……看什么看。'],
+      hungry: [
+        ['……有没有闻到什么味道。不是，是我想饭了。', '投喂面板就在旁边，不打算管管我？', '先说好，我不是在撒娇。'],
+        ['……我饿了。', '就，字面意思。']
+      ],
+      sleepy: [
+        ['……嗯？我没走神。', '就是有点困。', '有事快说。'],
+        ['哈欠……', '来罐饮料的话，我还能再撑一会儿。']
+      ],
+      genericClose: [
+        ['……嗯。', '你说什么我都听着呢。', '继续说，别停。'],
+        ['哦？', '你认真说话的样子还不赖。', '行，这句我记住了。']
+      ],
+      genericFar: [
+        ['……嗯，然后呢？', '（撑着下巴）行，我听着。'],
+        ['哦？有意思。', '……对你算例外吧。']
+      ]
+    },
+    item: {
+      like: ['{item}？算你有眼光。', '行吧，这次就收下。'],
+      dislike: ['{item}？拿走。', '……你是不是故意的。'],
+      food: ['……放那儿吧，正好有点饿。', '先说好，不是因为你喂我才吃的。'],
+      gift: ['送我的{item}？……哼，算你细心。', '这次就算了，下次别乱花钱。']
+    },
+    poke: {
+      lowEnergy: { line: '唔……让我再眯一会儿……', reply: ['……唔。', '再让我睡五分钟。', '（打了个哈欠）'] },
+      lowSatiety: { line: '饿了……没力气理你。', reply: ['……别戳了，饿。', '饭，现在就要。'] },
+      lines: ['呀！……干嘛突然戳我。', '……手拿开啦。', '再戳一下，今天的加餐可就没你的份了。'],
+      close: [
+        ['……真是的，就这一次哦。', '（往你那边靠了靠）', '还想的话，就坐下慢慢说。'],
+        ['干嘛突然戳人。', '……行吧，今天心情好，不跟你计较。']
+      ],
+      far: [
+        ['喂——干嘛突然戳我。', '再戳今天就没有加餐了。', '真有事的话就直说。'],
+        ['……我脸上有东西？', '没、没有就别乱戳。', '有事说事。']
+      ],
+      timeline: '你戳了戳她，她别开脸哼了一声'
+    },
+    outfit: {
+      sleep: ['唔……睡衣果然软和。', '灯调暗一点，安静多了。', '今天也辛苦了，晚安。'],
+      casual: ['常服换好了。', '……看什么看，精神起来了。', '说吧，今天想干嘛？']
+    }
+  },
+  energetic: {
+    id: 'energetic', label: '元气活泼',
+    promptHint: '性格元气活泼、开朗直率，情绪外放，喜欢分享和热闹，说话有感染力。',
+    welcomeSecond: '等你等好久啦！今天也要开开心心的！',
+    lines: {
+      defaultGreeting: '哇——你终于来啦！',
+      calledClose: ['在在在！叫我干嘛呀？', '来啦来啦！'],
+      calledFar: ['嗯？叫我吗？', '我在哦！'],
+      identity: ['我是{name}！{tagline}', '名字可以在「设置」里改哦！', '以后请多指教啦！'],
+      favorite: ['{food}！我超喜欢的！', '哇，你太懂我了吧！', '来来来，一起！'],
+      foodGeneric: ['我喜欢{favs}！你呢？', '今天也要好好吃饭哦！', '要是有好吃的记得叫我！'],
+      dislike: ['诶——{food}？不行不行，这个我真的不行！', '快拿走啦！', '换别的我都可以！'],
+      comfortClose: ['过来过来，抱一下！', '有什么不开心的都跟我说！', '我陪着你呢！'],
+      comfortFar: ['看起来你有点累呢。', '先在这里坐一会儿吧！', '想说话的话我随时都在！'],
+      praiseClose: ['嘿嘿，被夸了！好开心！', '我就知道你喜欢我！', '你也很棒呀！'],
+      praiseFar: ['真的吗？嘿嘿，谢谢！', '被你夸得我都精神起来了！', '我会继续加油的！'],
+      confess: ['诶诶诶？！突然这样说！', '嘿嘿……我也很喜欢你呀！', '以后也要一直在一起！'],
+      goodnight: ['晚安！', '要做个好梦哦！', '明天见！'],
+      bye: ['拜拜！', '路上小心哦！', '我会等你的！'],
+      greetClose: ['欢迎回来！', '等你好久啦！', '今天想做什么呀？'],
+      greetFar: ['你好呀！', '欢迎欢迎！', '快进来坐！'],
+      thanks: ['不客气不客气！', '能帮到你就好！', '嘿嘿，举手之劳！'],
+      joke: ['好呀好呀，我讲一个！', '……诶，好像忘了。', '那你先笑一个，就算通过了！'],
+      help: ['可以和我聊天、投喂、换装！', '「角色大厅」里可以选别的角色！', '「设置」里填 API Key 还能接真的大模型！'],
+      api: ['去「设置」里填 API Base URL、Key 和模型名！', 'Key 只在你手机里，放心！', '不填也能和我离线聊！'],
+      morning: ['早安！', '今天也要元气满满！', '先吃早饭！'],
+      inHere: ['在！', '怎么啦怎么啦？', '我一直在哦！'],
+      outfitHint: ['衣橱在房间下面，点一下就能换装！', '现在穿着睡衣，软乎乎的！', '现在穿着常服，随时出发！'],
+      hungry: [
+        ['肚子咕咕叫了……', '有什么吃的吗？', '快投喂我！'],
+        ['能量不足啦！', '来碗饭就能满血复活！']
+      ],
+      sleepy: [
+        ['哈啊——有点困了……', '不过还能再陪你一会儿！'],
+        ['眼皮在打架……', '要不要一起休息？']
+      ],
+      genericClose: [
+        ['嗯嗯！我在听！', '好呀好呀！', '继续继续！'],
+        ['真的吗？然后呢？', '我超想听！']
+      ],
+      genericFar: [
+        ['嗯嗯！然后呢？', '听起来好有意思！'],
+        ['好呀！我记住了！', '还有什么好玩的事吗？']
+      ]
+    },
+    item: {
+      like: ['{item}！我超喜欢！谢谢你！', '哇，太好了！'],
+      dislike: ['呜哇，{item}……这个我真的不行！', '快拿走啦！'],
+      food: ['谢谢！{item}看起来好好吃！', '那我开动啦！'],
+      gift: ['哇！是{item}！谢谢你！', '我超喜欢的！']
+    },
+    poke: {
+      lowEnergy: { line: '唔……让我再睡五分钟嘛……', reply: ['呼……', '再睡一下下……'] },
+      lowSatiety: { line: '饿扁了……快投喂！', reply: ['肚子好饿！', '想吃饭！'] },
+      lines: ['哇！干嘛戳我！', '哈哈哈，好痒！', '再来一下？'],
+      close: [
+        ['诶嘿嘿，怎么啦？', '想和我玩吗？', '好呀好呀！'],
+        ['戳回来！', '嘻嘻，抓到你了！']
+      ],
+      far: [
+        ['嗯？怎么啦？', '戳我有什么事吗？', '嘻嘻。'],
+        ['哇，吓了一跳！', '有什么好玩的事吗？']
+      ],
+      timeline: '你戳了戳她，她笑得眼睛弯起来'
+    },
+    outfit: {
+      sleep: ['睡衣！软软的！', '晚安啦！', '明天也要元气满满！'],
+      casual: ['换好衣服啦！', '今天也精神满满！', '走吧走吧！']
+    }
+  },
+  cool: {
+    id: 'cool', label: '高冷御姐',
+    promptHint: '性格清冷理性、成熟稳重，话不多但有分量，外冷内热，行动上很可靠。',
+    welcomeSecond: '坐吧。不用拘束。',
+    lines: {
+      defaultGreeting: '……来了。',
+      calledClose: ['嗯。我在。', '说吧。'],
+      calledFar: ['……什么事。', '嗯？'],
+      identity: ['我是{name}，{tagline}。', '名字在「设置」里可以改。', '记下就行。'],
+      favorite: ['{food}……不错。', '眼光还可以。', '放那儿吧。'],
+      foodGeneric: ['{favs}，都还行。', '问这个做什么。', '饿了就去好好吃饭。'],
+      dislike: ['{food}……拿远一点。', '我不喜欢。', '别让我说第二遍。'],
+      comfortClose: ['……过来。', '不用解释，我站你这边。', '坐下，慢慢说。'],
+      comfortFar: ['累了就歇一会儿。', '这里没人赶你走。', '想说就说，我听着。'],
+      praiseClose: ['……知道了。', '油嘴滑舌。', '不过，不讨厌。'],
+      praiseFar: ['嗯，算你有眼光。', '还行。', '谢谢。'],
+      confess: ['……知道了。', '这种话，不用说得那么大声。', '……我没有拒绝。'],
+      goodnight: ['晚安。', '别熬夜。', '明天见。'],
+      bye: ['嗯。', '路上小心。', '……回来记得说一声。'],
+      greetClose: ['回来了。', '……比平时晚了一点。', '坐吧。'],
+      greetFar: ['来了。', '嗯，随便坐。', '有什么事。'],
+      thanks: ['不必。', '顺手而已。', '……记着就行。'],
+      joke: ['无聊的话，就陪我待一会儿。', '我不擅长说笑。'],
+      help: ['聊天、投喂、换装。', '「角色大厅」有更多角色可选。', '填写 API Key 可以接入大模型。'],
+      api: ['「设置」里填 Base URL、Key、模型。', 'Key 只保存在本机。', '离线模式也能用。'],
+      morning: ['早。', '昨晚睡够了吗。', '去吃早饭。'],
+      inHere: ['在。', '什么事。', '说。'],
+      outfitHint: ['衣橱在房间下面，点一下就能换。', '现在穿着睡衣。', '现在穿着常服。'],
+      hungry: [
+        ['……有点饿。', '有吃的吗。'],
+        ['肚子空了。', '先投喂吧。']
+      ],
+      sleepy: [
+        ['……困了。', '让我安静一会儿。'],
+        ['精力不多了。', '有事明天说。']
+      ],
+      genericClose: [
+        ['嗯。', '继续说。', '我听着。'],
+        ['……是这样吗。', '说下去。']
+      ],
+      genericFar: [
+        ['嗯，然后呢。', '我听着。'],
+        ['知道了。', '继续。']
+      ]
+    },
+    item: {
+      like: ['{item}……还不错。', '放那儿吧。'],
+      dislike: ['{item}……拿走。', '我不喜欢。'],
+      food: ['……谢谢。', '放那儿吧。'],
+      gift: ['送我的{item}？……收下了。', '有心了。']
+    },
+    poke: {
+      lowEnergy: { line: '……别吵。', reply: ['……嗯。', '让我睡会儿。'] },
+      lowSatiety: { line: '……饿。', reply: ['……饿了。', '先找点吃的。'] },
+      lines: ['做什么。', '……别乱戳。', '够了。'],
+      close: [
+        ['……就这一次。', '手拿开。', '……算了。'],
+        ['……嗯。', '别得寸进尺。']
+      ],
+      far: [
+        ['有事就说。', '别乱碰。', '……嗯？'],
+        ['……无聊。', '说正事。']
+      ],
+      timeline: '你戳了戳她，她抬眼看你'
+    },
+    outfit: {
+      sleep: ['换好了。', '……晚安。', '灯关了。'],
+      casual: ['换好了。', '嗯，精神一点了。', '走吧。']
+    }
+  }
+};
+
+ROSTER = buildRoster(window.AURELIA_OFFICIAL_CHARACTERS || []);
+
+/* ---------- generic item catalog (platform content, shared by all characters) ---------- */
+const ITEM_CATALOG = [
+  { id: 'rice', tab: 'feed', kind: 'food', name: '大白饭', emoji: '🍚', satiety: 28, energy: 4, affinity: 6,
+    aliases: ['米饭', '白米饭', '大米', '饭'], timeline: '干完了一大碗热腾腾的大白饭',
+    momentText: '刚出锅的大白米饭，一粒不剩。今天也是被碳水治愈的一天。' },
+  { id: 'corn', tab: 'feed', kind: 'food', name: '玉米片', emoji: '🌽', satiety: 16, energy: 3, affinity: 8,
+    aliases: ['多力多滋', '薯片', '零食'], timeline: '咔嚓咔嚓吃了一包玉米片' },
+  { id: 'monster', tab: 'feed', kind: 'food', name: '魔爪', emoji: '🥤', satiety: -4, energy: 26, affinity: 3,
+    aliases: ['能量饮料', '红牛', '续命'], timeline: '开了一罐魔爪，整个人都精神了' },
+  { id: 'cilantro', tab: 'feed', kind: 'food', name: '香菜', emoji: '🌿', satiety: 0, energy: -2, affinity: -7,
+    aliases: ['芫荽'], timeline: '拒绝了香菜，离得远远的',
+    diary: { title: '今天也有被冒犯到', mood: '😤 鼓脸', text: '有人拿着一把香菜凑过来。\n\n……我是真的不明白这种东西怎么会被端上桌。\n\n已记仇。' } },
+  { id: 'cake', tab: 'feed', kind: 'food', name: '草莓蛋糕', emoji: '🍰', satiety: 18, energy: 5, affinity: 7,
+    aliases: ['蛋糕', '甜点', '甜品', '草莓'], timeline: '开心地吃完了草莓蛋糕' },
+  { id: 'tea', tab: 'gift', kind: 'gift', name: '热茶', emoji: '🍵', energy: 10, satiety: 3, affinity: 6,
+    aliases: ['茶'], timeline: '泡了一壶热茶，慢慢喝完了' },
+  { id: 'flower', tab: 'gift', kind: 'gift', name: '小雏菊', emoji: '🌼', energy: 2, affinity: 9,
+    aliases: ['花', '雏菊'], timeline: '把雏菊插进了窗台的玻璃瓶里',
+    momentText: '窗台多了几枝小雏菊，房间里好像也亮了一点。' },
+  { id: 'hairpin', tab: 'gift', kind: 'gift', name: '小发夹', emoji: '🎀', energy: 4, affinity: 10,
+    aliases: ['发夹', '饰品'], timeline: '收下了发夹，别在头发上照了好一会儿',
+    momentText: '新的发夹，好像比昨天亮一点。', momentImg: 'stickerHappy' },
+  { id: 'gizmo', tab: 'gift', kind: 'gift', name: '毛绒小熊', emoji: '🧸', energy: 6, affinity: 12,
+    aliases: ['小熊', '泰迪熊', '玩偶', '熊'], timeline: '抱着毛绒小熊在沙发上窝了一会儿' },
+  { id: 'star', tab: 'gift', kind: 'gift', name: '星星灯', emoji: '🌟', energy: 3, affinity: 9,
+    aliases: ['灯', '星星'], timeline: '把星星灯打开了，房间暖暖的',
+    momentText: '把星星灯点亮了，房间一下子温柔起来。' }
+];
+
+/* ---------- state (persisted root + active-character accessors) ---------- */
+let store = null;
 let state = null;
 let typingOn = false;
 let speechQueue = Promise.resolve();
@@ -638,146 +1030,348 @@ function dateOffset(off){
   return fmtDate(d);
 }
 
-function defaultMessages(){
+function genericMoments(card){
+  return [
+    { time: '今天 14:20', tsAgoHours: 5, text: '今天终于把房间收拾成了喜欢的样子，窗台也擦干净了。欢迎来坐一坐。', img: card.roomDayImg ? 'roomDay' : null, likes: 18, comments: [{ by: '{name}', text: '对了，茶也泡好了。' }] },
+    { time: '昨天 21:08', tsAgoHours: 24, text: '住进来的第一天，记一笔。以后这里会慢慢装满我们的小日常吧。', img: null, likes: 9, comments: [] }
+  ];
+}
+function genericDiary(card){
+  return [
+    { dateAgo: 0, mood: '🌤 晴', title: '搬进新房间',
+      text: '房间不大，但有一扇能看见天的窗。\n\n以后这里就是我的小窝了。会有人常来坐坐吗？' },
+    { dateAgo: 2, mood: '✨ 期待', title: '自我介绍',
+      text: (card.tagline || card.title || '一个刚住进来的新朋友') + '\n\n——嗯，这就是我了。希望住在这里的人，会喜欢这里。' }
+  ];
+}
+function genericTimeline(){
+  return [
+    { icon: '🌅', time: '07:32', text: '起床 · 拉开窗帘，阳光照进房间' },
+    { icon: '🍳', time: '08:05', text: '早饭 · 给自己准备了一份热乎的' },
+    { icon: '🧹', time: '10:20', text: '把房间收拾成喜欢的样子' },
+    { icon: '✨', time: '14:00', text: '在房间里等你来串门' }
+  ];
+}
+
+function buildWelcomeMessages(card){
   const now = Date.now();
-  return [
-    { id: uid(), from: 'sys', type: 'text', text: '欢迎回到 Aurelia · 你和她的专属小窝', time: hhmm(new Date(now)), ts: now - 60000 },
-    { id: uid(), from: 'her', type: 'text', text: '……回来了？外面冷不冷。', time: hhmm(new Date(now)), ts: now - 30000 },
-    { id: uid(), from: 'her', type: 'text', text: '沙发给你留着呢，坐吧。不过先说好，我可没在等你。', time: hhmm(new Date(now)), ts: now - 20000 }
+  const st = getStyle(card);
+  const g = String(card.greeting || st.lines.defaultGreeting || '……你来了。').trim();
+  const lines = g.split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+  const arr = [
+    { id: uid(), from: 'sys', type: 'text', text: '欢迎回到 Aurelia · 你和她的专属小窝', time: hhmm(new Date(now)), ts: now - 60000 }
   ];
+  lines.forEach(function(t, i){
+    arr.push({ id: uid(), from: 'her', type: 'text', text: t, time: hhmm(new Date(now)), ts: now - 40000 + i * 1000 });
+  });
+  if (st.welcomeSecond && lines.length < 2) {
+    arr.push({ id: uid(), from: 'her', type: 'text', text: st.welcomeSecond, time: hhmm(new Date(now)), ts: now - 20000 });
+  }
+  return arr;
 }
-
-function defaultMoments(){
+function buildPresetMoments(card){
   const now = Date.now();
-  return [
-    { id: 'm_d1', author: '{name}', time: '今天 14:20', ts: now - 3600000 * 5, text: '今天终于把房间收拾成了喜欢的样子。沙发是新的，鲸鱼玩偶也晒过太阳了。欢迎来住一住。', img: 'roomDay', likes: 18, liked: false, comments: [{ by: '{name}', text: '对了，窗台那盆绿萝也浇过水了。' }] },
-    { id: 'm_d2', author: '{name}', time: '昨天 21:08', ts: now - 3600000 * 24, text: '有人把多力多滋叫成薯片……行，我记下了。', img: null, likes: 9, liked: false, comments: [{ by: '{name}', text: '是玉米片。' }] },
-    { id: 'm_d3', author: '{name}', time: '昨天 12:30', ts: now - 3600000 * 33, text: '白米饭就是世界上最伟大的发明，没有之一。', img: 'stickerHappy', likes: 24, liked: false, comments: [{ by: '{name}', text: '不接受反驳。' }] },
-    { id: 'm_d4', author: '{name}', time: '前天 23:47', ts: now - 3600000 * 47, text: '熬夜的人，记得给自己倒杯热的。……看什么看，我又没在关心你。', img: null, likes: 15, liked: false, comments: [] }
-  ];
+  const list = (Array.isArray(card.presetMoments) && card.presetMoments.length) ? card.presetMoments : genericMoments(card);
+  return list.map(function(m, i){
+    const ts = (typeof m.ts === 'number') ? m.ts : now - (typeof m.tsAgoHours === 'number' ? m.tsAgoHours : (i + 1) * 6) * 3600000;
+    return {
+      id: m.id || ('m_' + i + '_' + Math.random().toString(36).slice(2, 6)),
+      author: m.author || '{name}',
+      time: m.time || '刚刚',
+      ts: ts,
+      text: m.text || '',
+      img: m.img || null,
+      likes: typeof m.likes === 'number' ? m.likes : 0,
+      liked: false,
+      comments: Array.isArray(m.comments) ? m.comments.map(function(c){ return { by: c.by || '{name}', text: c.text || '' }; }) : [],
+      tag: m.tag || null
+    };
+  });
+}
+function buildPresetDiary(card){
+  const list = (Array.isArray(card.presetDiary) && card.presetDiary.length) ? card.presetDiary : genericDiary(card);
+  return list.map(function(d, i){
+    return {
+      id: d.id || ('d_' + i + '_' + Math.random().toString(36).slice(2, 6)),
+      date: d.date || dateOffset(typeof d.dateAgo === 'number' ? d.dateAgo : i),
+      time: d.time || '',
+      mood: d.mood || '💭 随手记',
+      title: d.title || '刚刚写下',
+      text: d.text || '',
+      tag: d.tag || null
+    };
+  });
+}
+function buildPresetTimeline(card){
+  const list = (Array.isArray(card.presetTimeline) && card.presetTimeline.length) ? card.presetTimeline : genericTimeline(card);
+  return list.map(function(t){ return { icon: t.icon || '✨', time: t.time || '', text: t.text || '' }; });
 }
 
-function defaultDiary(){
-  return [
-    { id: 'd_1', date: dateOffset(0).replace(/\./g, '.'), mood: '🌤 晴', title: '窗边的位置', text: '今天阳光很好，沙发被晒得暖烘烘的。我抱着鲸鱼玩偶窝了一下午，尾巴都懒得动。\n\n……不知道住在这里的人今晚会不会熬夜。要是熬了，我就把热茶放在桌角。', tag: null },
-    { id: 'd_2', date: dateOffset(1), mood: '🍚 满足', title: '关于那碗饭', text: '有人问我为什么那么喜欢白米饭。热腾腾的、带着米香的那种，一口下去，就觉得不管今天多累都能撑过去。\n\n……才不是贪吃。', tag: null },
-    { id: 'd_3', date: dateOffset(2), mood: '🐋 期待', title: '搬进新房间的第一天', text: '房间不大，有一张软沙发、一张桌子、一扇能看见天的窗。还有我的小鲸鱼发夹和 Gizmo。\n\n以后这里就是我的小窝了。会有人常来坐坐吗？', tag: null }
-  ];
-}
-
-function defaultTimeline(){
-  return [
-    { icon: '🍱', time: '12:40', text: '午饭 · 两碗白米饭，顺便把窗台擦了' },
-    { icon: '💻', time: '10:20', text: '打开电脑，对着屏幕发了一会儿呆' },
-    { icon: '🍚', time: '08:05', text: '早饭 · 热腾腾的白米饭，满足' },
-    { icon: '🌅', time: '07:32', text: '起床 · 第一件事是摸到小鲸鱼发夹' }
-  ];
-}
-
-function defaultState(){
+function defaultProgress(card){
+  const init = card.initialStats || {};
   return {
-    version: 1,
-    name: 'Lumi',
-    userName: '你',
-    cityWeather: '杭州 · 晴 14°C',
-    energy: 76,
-    satiety: 58,
-    affinity: 36,
+    name: '',
+    accentColor: '',
+    energy: typeof init.energy === 'number' ? init.energy : 76,
+    satiety: typeof init.satiety === 'number' ? init.satiety : 58,
+    affinity: typeof init.affinity === 'number' ? init.affinity : 36,
     outfit: 'casual',
-    theme: 'lilac',
-    dark: false,
-    api: { preset: 'deepseek', base: '', key: '', model: '' },
+    messages: buildWelcomeMessages(card),
+    moments: buildPresetMoments(card),
+    diary: buildPresetDiary(card),
+    timeline: buildPresetTimeline(card),
     stats: { feedCount: 0, chatCount: 0, outfitCount: 0, pokeCount: 0, firstMeet: fmtDate(new Date()) },
-    demo: { rota: {} },
-    ui: { view: 'chat', roomTab: 'feed', mobileSeg: 'moments' },
-    messages: defaultMessages(),
-    moments: defaultMoments(),
-    diary: defaultDiary(),
-    timeline: defaultTimeline()
+    demo: { rota: {} }
   };
 }
 
+function activeCard(){
+  if (!store) return ROSTER[0] || null;
+  const id = store.activeId;
+  let c = ROSTER.find(function(x){ return x.id === id && x.status !== 'coming_soon'; });
+  if (!c) c = playableCards()[0] || ROSTER[0];
+  return c;
+}
+function activeProg(){
+  const c = activeCard();
+  if (!store.progress[c.id]) store.progress[c.id] = defaultProgress(c);
+  return store.progress[c.id];
+}
+
+function defineActiveAccessors(obj){
+  const cardFields = ['title', 'tags', 'avatar', 'roomDayImg', 'roomSleepImg', 'stickers', 'systemPrompt', 'greeting',
+    'favoriteFoods', 'dislikedFoods', 'personality', 'status', 'teaser', 'itemReplies', 'interactions',
+    'presetMoments', 'presetDiary', 'presetTimeline', 'initialStats'];
+  const progFields = ['energy', 'satiety', 'affinity', 'outfit', 'messages', 'moments', 'diary', 'timeline', 'stats', 'demo'];
+  Object.defineProperty(obj, 'id', {
+    enumerable: false, configurable: true,
+    get: function(){ return activeCard().id; }
+  });
+  Object.defineProperty(obj, 'name', {
+    enumerable: false, configurable: true,
+    get: function(){ const c = activeCard(); const p = activeProg(); return String(p.name || '').trim() || c.name; },
+    set: function(v){ activeProg().name = String(v === undefined || v === null ? '' : v); }
+  });
+  Object.defineProperty(obj, 'tagline', {
+    enumerable: false, configurable: true,
+    get: function(){ const c = activeCard(); return c.tagline || c.title || ''; }
+  });
+  Object.defineProperty(obj, 'accentColor', {
+    enumerable: false, configurable: true,
+    get: function(){ const c = activeCard(); const p = activeProg(); return p.accentColor || c.accentColor || '#9B72FF'; }
+  });
+  cardFields.forEach(function(k){
+    Object.defineProperty(obj, k, {
+      enumerable: false, configurable: true,
+      get: function(){ return activeCard()[k]; }
+    });
+  });
+  progFields.forEach(function(k){
+    Object.defineProperty(obj, k, {
+      enumerable: false, configurable: true,
+      get: function(){ return activeProg()[k]; },
+      set: function(v){ activeProg()[k] = v; }
+    });
+  });
+}
+
+function normalizeUi(ui){
+  const views = ['chat', 'room', 'characters', 'moments', 'diary', 'memory', 'settings'];
+  if (views.indexOf(ui.view) === -1) ui.view = 'chat';
+  if (ui.roomTab !== 'feed' && ui.roomTab !== 'gift') ui.roomTab = 'feed';
+  if (['moments', 'diary', 'memory'].indexOf(ui.mobileSeg) === -1) ui.mobileSeg = 'moments';
+  return ui;
+}
+
+function sanitizeProgress(card, raw){
+  const base = defaultProgress(card);
+  if (!raw || typeof raw !== 'object') return base;
+  const p = Object.assign(base, raw);
+  p.messages = (Array.isArray(raw.messages) && raw.messages.length) ? raw.messages : base.messages;
+  p.moments = Array.isArray(raw.moments) ? raw.moments : base.moments;
+  p.diary = Array.isArray(raw.diary) ? raw.diary : base.diary;
+  p.timeline = Array.isArray(raw.timeline) ? raw.timeline : base.timeline;
+  p.stats = Object.assign({}, base.stats, raw.stats || {});
+  p.demo = Object.assign({}, { rota: {} }, raw.demo || {});
+  p.demo.rota = p.demo.rota || {};
+  ['energy', 'satiety', 'affinity'].forEach(function(k){ p[k] = clamp(Number(p[k]) || 0); });
+  if (p.outfit !== 'casual' && p.outfit !== 'sleep') p.outfit = 'casual';
+  if (typeof p.name !== 'string') p.name = '';
+  if (typeof p.accentColor !== 'string') p.accentColor = '';
+  return p;
+}
+
+function newStore(){
+  const progress = {};
+  playableCards().forEach(function(c){ progress[c.id] = defaultProgress(c); });
+  const first = playableCards()[0];
+  return {
+    version: STATE_VERSION,
+    activeId: first ? first.id : '',
+    progress: progress,
+    api: { preset: 'deepseek', base: '', key: '', model: '' },
+    userName: '你',
+    cityWeather: '杭州 · 晴 14°C',
+    dark: false,
+    theme: 'lilac',
+    ui: { view: 'chat', roomTab: 'feed', mobileSeg: 'moments' }
+  };
+}
+
+function migrateLegacy(saved){
+  const base = newStore();
+  const flagship = playableCards()[0];
+  if (!flagship) return base;
+  const p = base.progress[flagship.id] || defaultProgress(flagship);
+  let oldName = typeof saved.name === 'string' ? saved.name.trim() : '';
+  // Legacy placeholder default name is cleared so the official card name shows immediately.
+  if (!oldName || oldName.toLowerCase() === 'lumi') oldName = '';
+  p.name = oldName;
+  ['energy', 'satiety', 'affinity'].forEach(function(k){
+    if (saved[k] !== undefined) p[k] = clamp(Number(saved[k]) || 0);
+  });
+  if (saved.outfit === 'sleep' || saved.outfit === 'casual') p.outfit = saved.outfit;
+  if (Array.isArray(saved.messages) && saved.messages.length) p.messages = saved.messages;
+  if (Array.isArray(saved.moments)) p.moments = saved.moments;
+  if (Array.isArray(saved.diary)) p.diary = saved.diary;
+  if (Array.isArray(saved.timeline)) p.timeline = saved.timeline;
+  p.stats = Object.assign({}, p.stats, saved.stats || {});
+  p.demo = Object.assign({}, { rota: {} }, saved.demo || {});
+  p.demo.rota = p.demo.rota || {};
+  base.progress[flagship.id] = p;
+  base.activeId = flagship.id;
+  base.api = Object.assign({}, base.api, saved.api || {});
+  if (!PRESETS[base.api.preset]) base.api.preset = 'custom';
+  if (typeof saved.userName === 'string') base.userName = saved.userName;
+  if (typeof saved.cityWeather === 'string') base.cityWeather = saved.cityWeather;
+  base.dark = !!saved.dark;
+  if (typeof saved.theme === 'string') {
+    base.theme = saved.theme;
+    const pal = PALETTES.find(function(x){ return x.id === saved.theme; });
+    if (pal && pal.c1.toLowerCase() !== String(flagship.accentColor).toLowerCase()) p.accentColor = pal.c1;
+  }
+  base.ui = Object.assign({}, base.ui, saved.ui || {});
+  normalizeUi(base.ui);
+  return base;
+}
+
 function load(){
-  const base = defaultState();
+  if (!ROSTER.length) return newStore();
+  let saved = null;
   try {
     const raw = localStorage.getItem(LS_KEY);
-    if (!raw) return base;
-    const saved = JSON.parse(raw);
-    if (!saved || typeof saved !== 'object') return base;
-    const s = Object.assign(base, saved);
-    s.api = Object.assign({}, { preset: 'deepseek', base: '', key: '', model: '' }, saved.api || {});
-    s.stats = Object.assign({}, base.stats, saved.stats || {});
-    s.demo = Object.assign({}, { rota: {} }, saved.demo || {});
-    s.demo.rota = s.demo.rota || {};
-    s.ui = Object.assign({}, { view: 'chat', roomTab: 'feed', mobileSeg: 'moments' }, saved.ui || {});
-    if (!Array.isArray(s.messages) || !s.messages.length) s.messages = defaultMessages();
-    if (!Array.isArray(s.moments)) s.moments = defaultMoments();
-    if (!Array.isArray(s.diary)) s.diary = defaultDiary();
-    if (!Array.isArray(s.timeline)) s.timeline = defaultTimeline();
-    if (!PALETTES.some((p) => p.id === s.theme)) s.theme = 'lilac';
-    if (s.outfit !== 'casual' && s.outfit !== 'sleep') s.outfit = 'casual';
-    if (s.ui.roomTab !== 'feed' && s.ui.roomTab !== 'gift') s.ui.roomTab = 'feed';
-    if (['chat', 'room', 'moments', 'diary', 'memory', 'settings'].indexOf(s.ui.view) === -1) s.ui.view = 'chat';
-    if (['moments', 'diary', 'memory'].indexOf(s.ui.mobileSeg) === -1) s.ui.mobileSeg = 'moments';
-    ['energy', 'satiety', 'affinity'].forEach((k) => { s[k] = clamp(Number(s[k]) || 0); });
-    if (typeof s.name !== 'string') s.name = 'Lumi';
-    if (typeof s.userName !== 'string') s.userName = '你';
-    if (typeof s.cityWeather !== 'string') s.cityWeather = '';
-    if (!PRESETS[s.api.preset]) s.api.preset = 'custom';
-    return s;
-  } catch (e) {
-    return base;
+    if (raw) saved = JSON.parse(raw);
+  } catch (e) { saved = null; }
+  if (!saved || typeof saved !== 'object') return newStore();
+  let st;
+  if (saved.version >= STATE_VERSION && saved.progress && typeof saved.progress === 'object') {
+    st = newStore();
+    if (typeof saved.activeId === 'string') st.activeId = saved.activeId;
+    st.api = Object.assign({}, st.api, saved.api || {});
+    if (!PRESETS[st.api.preset]) st.api.preset = 'custom';
+    if (typeof saved.userName === 'string') st.userName = saved.userName;
+    if (typeof saved.cityWeather === 'string') st.cityWeather = saved.cityWeather;
+    st.dark = !!saved.dark;
+    if (typeof saved.theme === 'string') st.theme = saved.theme;
+    st.ui = Object.assign({}, st.ui, saved.ui || {});
+    normalizeUi(st.ui);
+    const prog = {};
+    playableCards().forEach(function(c){ prog[c.id] = sanitizeProgress(c, saved.progress[c.id]); });
+    st.progress = prog;
+  } else {
+    st = migrateLegacy(saved);
   }
+  if (!playableCards().some(function(c){ return c.id === st.activeId; })) {
+    const first = playableCards()[0];
+    if (first) st.activeId = first.id;
+  }
+  return st;
 }
 
 function saveNow(){
   if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
-  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) {}
 }
 function save(){
   if (saveTimer) clearTimeout(saveTimer);
   saveTimer = setTimeout(saveNow, 120);
 }
 
-/* ---------- names ---------- */
-function herName(){ return ((state && state.name) || '').trim() || 'Lumi'; }
+/* ---------- names & templates ---------- */
+function herName(){
+  const c = activeCard();
+  return ((state && state.name) || '').trim() || (c ? c.name : '');
+}
 function userName(){ return ((state && state.userName) || '').trim() || '你'; }
 function fillTpl(str){
   return String(str === undefined || str === null ? '' : str)
     .replace(/\{name\}/g, herName())
     .replace(/\{user\}/g, userName());
 }
+function avatarOf(card){
+  if (!card) return makeInitialAvatar('A', '#9B72FF');
+  return card.avatar || makeInitialAvatar(card.name, card.accentColor);
+}
+function assetForChar(card, key){
+  if (!key || !card) return '';
+  if (key === 'roomDay') return card.roomDayImg || '';
+  if (key === 'roomSleep') return card.roomSleepImg || card.roomDayImg || '';
+  if (key === 'stickerHappy') return (card.stickers && card.stickers.happy) || '';
+  if (key === 'stickerPout') return (card.stickers && card.stickers.pout) || '';
+  if (key === 'avatar') return avatarOf(card);
+  return '';
+}
 
 /* ---------- theme ---------- */
 function hexToRgb(hex){
   const h = String(hex || '').replace('#', '');
-  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+  const full = h.length === 3 ? h.split('').map(function(c){ return c + c; }).join('') : h;
   const n = parseInt(full || '9B72FF', 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(',');
 }
-function darkenHex(hex, amt){
-  const h = String(hex || '').replace('#', '');
-  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
-  const n = parseInt(full || '9B72FF', 16);
-  let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-  r = Math.round(r * (1 - amt)); g = Math.round(g * (1 - amt)); b = Math.round(b * (1 - amt));
-  return '#' + [r, g, b].map((x) => pad(Math.max(0, Math.min(255, x)).toString(16))).join('');
+function mixHex(hex, targetHex, amt){
+  const a = String(hex || '#9B72FF').replace('#', '');
+  const b = String(targetHex || '#000000').replace('#', '');
+  const fa = a.length === 3 ? a.split('').map(function(c){ return c + c; }).join('') : a;
+  const fb = b.length === 3 ? b.split('').map(function(c){ return c + c; }).join('') : b;
+  const na = parseInt(fa, 16), nb = parseInt(fb, 16);
+  const ar = (na >> 16) & 255, ag = (na >> 8) & 255, ab = na & 255;
+  const br = (nb >> 16) & 255, bg = (nb >> 8) & 255, bb = nb & 255;
+  const t = clamp(amt, 0, 1);
+  const r = Math.round(ar + (br - ar) * t);
+  const g = Math.round(ag + (bg - ag) * t);
+  const bl = Math.round(ab + (bb - ab) * t);
+  return '#' + [r, g, bl].map(function(x){ return pad(Math.max(0, Math.min(255, x)).toString(16)); }).join('');
+}
+function darkenHex(hex, amt){ return mixHex(hex, '#000000', amt); }
+function activeAccent(){
+  const c = activeCard();
+  const p = (store && c && store.progress[c.id]) ? store.progress[c.id] : null;
+  const col = (p && p.accentColor) || (c && c.accentColor) || '#9B72FF';
+  return /^#[0-9a-fA-F]{6}$/.test(String(col)) ? col : '#9B72FF';
 }
 function applyTheme(){
-  const p = PALETTES.find((x) => x.id === state.theme) || PALETTES[0];
+  const accent = activeAccent();
+  const pal = PALETTES.find(function(p){ return p.c1.toLowerCase() === accent.toLowerCase(); });
+  const accent2 = pal ? pal.c2 : mixHex(accent, '#FFFFFF', 0.55);
   const root = document.documentElement;
   root.dataset.theme = state.dark ? 'dark' : 'light';
-  root.style.setProperty('--accent', p.c1);
-  root.style.setProperty('--accent-2', p.c2);
-  root.style.setProperty('--accent-deep', darkenHex(p.c1, 0.28));
-  root.style.setProperty('--accent-rgb', hexToRgb(p.c1));
-  root.style.setProperty('--accent2-rgb', hexToRgb(p.c2));
+  root.style.setProperty('--accent', accent);
+  root.style.setProperty('--accent-2', accent2);
+  root.style.setProperty('--accent-deep', darkenHex(accent, 0.28));
+  root.style.setProperty('--accent-rgb', hexToRgb(accent));
+  root.style.setProperty('--accent2-rgb', hexToRgb(accent2));
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', state.dark ? '#0C0D1B' : '#EDF0FA');
 }
 function syncThemeControls(){
-  document.querySelectorAll('.swatch').forEach((b) => b.classList.toggle('active', b.dataset.themeId === state.theme));
-  document.querySelectorAll('.seg-opt').forEach((b) => b.classList.toggle('active', (b.dataset.mode === 'dark') === !!state.dark));
+  const accent = activeAccent().toLowerCase();
+  document.querySelectorAll('.swatch').forEach(function(b){
+    b.classList.toggle('active', String(b.dataset.c1 || '').toLowerCase() === accent);
+  });
+  document.querySelectorAll('.seg-opt').forEach(function(b){
+    b.classList.toggle('active', (b.dataset.mode === 'dark') === !!state.dark);
+  });
 }
 
 /* ---------- toast & fx ---------- */
@@ -787,10 +1381,10 @@ function toast(msg){
   el.textContent = msg;
   el.classList.add('show');
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2400);
 }
 function spawnFx(text, emoji){
-  document.querySelectorAll('.fx-layer').forEach((layer) => {
+  document.querySelectorAll('.fx-layer').forEach(function(layer){
     if (!layer || !layer.offsetParent) return;
     const created = [];
     if (text) {
@@ -803,7 +1397,7 @@ function spawnFx(text, emoji){
       created.push(b);
     }
     const emo = emoji || '💜';
-    const extras = ['💜', '✨', '🐳', '💗', '💧'];
+    const extras = ['💜', '✨', '⭐', '💗', '💧'];
     for (let i = 0; i < 5; i++) {
       const h = document.createElement('span');
       h.className = 'heart-pop';
@@ -814,7 +1408,7 @@ function spawnFx(text, emoji){
       layer.appendChild(h);
       created.push(h);
     }
-    setTimeout(() => created.forEach((n) => { if (n.parentNode) n.parentNode.removeChild(n); }), 2600);
+    setTimeout(function(){ created.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); }, 2600);
   });
 }
 
@@ -837,9 +1431,9 @@ function moodInfo(){
   const s = state;
   if (s.energy < 30) return { emoji: '😪', label: '困困的', status: '窝在沙发上打瞌睡' };
   if (s.satiety < 30) return { emoji: '🥺', label: '饿了', status: '肚子在叫了…' };
-  if (s.affinity >= 65) return { emoji: '💜', label: '心情很好', status: '心情很好，尾巴尖在晃' };
+  if (s.affinity >= 65) return { emoji: '💜', label: '心情很好', status: '心情很好，眼里带着笑' };
   if (s.affinity >= 35) return { emoji: '🙂', label: '心情不错', status: '在房间里，心情不错' };
-  return { emoji: '😐', label: '有点矜持', status: '在房间里，假装不在意你' };
+  return { emoji: '😐', label: '有点矜持', status: '在房间里，安静地待着' };
 }
 function timeOfDayTag(){
   const h = new Date().getHours();
@@ -852,14 +1446,110 @@ function timeOfDayTag(){
   return '🌙 深夜 · 该休息啦';
 }
 
+/* ---------- render: character bar / hall ---------- */
+function renderCharBar(){
+  const bar = document.getElementById('charBar');
+  if (!bar) return;
+  const activeId = activeCard() ? activeCard().id : '';
+  let html = '';
+  ROSTER.forEach(function(c){
+    const locked = c.status === 'coming_soon';
+    const isActive = !locked && c.id === activeId;
+    const label = isActive ? herName() : c.name;
+    html += '<button type="button" class="char-chip' + (isActive ? ' active' : '') + (locked ? ' locked' : '') + '" data-action="' + (locked ? 'locked-char' : 'switch-char') + '" data-char-id="' + esc(c.id) + '">' +
+      '<img class="char-chip-av" src="' + esc(avatarOf(c)) + '" alt="">' +
+      '<span class="char-chip-name">' + esc(label) + '</span>' +
+      (locked ? '<span class="char-chip-lock">即将上线</span>' : '') +
+      '</button>';
+  });
+  html += '<button type="button" class="char-chip char-hall-btn" data-view="characters"><span class="char-hall-ic">✦</span><span>角色大厅</span></button>';
+  bar.innerHTML = html;
+}
+
+function renderCharacters(){
+  const root = document.getElementById('charScroll');
+  if (!root) return;
+  const playables = playableCards();
+  const soon = ROSTER.filter(function(c){ return c.status === 'coming_soon'; });
+  const activeId = activeCard() ? activeCard().id : '';
+
+  function hallCard(c){
+    const locked = c.status === 'coming_soon';
+    const isActive = !locked && c.id === activeId;
+    const tags = (c.tags || []).map(function(t){ return '<span class="hall-tag">' + esc(t) + '</span>'; }).join('');
+    const hasBg = !!c.roomDayImg;
+    const bannerStyle = hasBg ? ' style="background-image:linear-gradient(180deg,rgba(20,15,45,.10),rgba(20,15,45,.66)),url(\'' + esc(c.roomDayImg) + '\')"' : '';
+    const fallback = hasBg ? '' : '<div class="hall-banner-fallback" style="--fb-accent:' + esc(c.accentColor) + '"></div>';
+    let btn;
+    if (locked) {
+      btn = '<button type="button" class="btn hall-btn locked" data-action="locked-char" data-char-id="' + esc(c.id) + '">🔒 即将上线 · 敬请期待</button>';
+    } else if (isActive) {
+      btn = '<button type="button" class="btn primary hall-btn" data-action="open-chat">💬 正在陪伴 · 去聊天</button>';
+    } else {
+      btn = '<button type="button" class="btn primary hall-btn" data-action="switch-char" data-char-id="' + esc(c.id) + '">✦ 选择她</button>';
+    }
+    const prefs = !locked && (c.favoriteFoods.length || c.dislikedFoods.length)
+      ? '<div class="hall-prefs">' +
+          (c.favoriteFoods.length ? '<span>喜欢：' + esc(c.favoriteFoods.slice(0, 3).join('、')) + '</span>' : '') +
+          (c.dislikedFoods.length ? '<span>不喜欢：' + esc(c.dislikedFoods.slice(0, 2).join('、')) + '</span>' : '') +
+        '</div>'
+      : '';
+    return '<article class="hall-card glass-card' + (locked ? ' coming' : '') + (isActive ? ' current' : '') + '">' +
+      '<div class="hall-banner"' + bannerStyle + '>' +
+        fallback +
+        '<span class="hall-status ' + (locked ? 'soon' : 'live') + '">' + (locked ? '即将上线' : (isActive ? '当前陪伴' : '已上线')) + '</span>' +
+        '<div class="hall-banner-body">' +
+          '<img class="hall-avatar" src="' + esc(avatarOf(c)) + '" alt="">' +
+          '<div><div class="hall-name">' + esc(c.name) + '</div><div class="hall-title">' + esc(c.title || '') + '</div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="hall-body">' +
+        (tags ? '<div class="hall-tags">' + tags + '</div>' : '') +
+        '<p class="hall-desc">' + esc(locked ? (c.teaser || '正在准备入住 Aurelia，敬请期待。') : (c.tagline || c.title || '')) + '</p>' +
+        prefs +
+        btn +
+      '</div>' +
+    '</article>';
+  }
+
+  root.innerHTML =
+    '<div class="page-head"><div><h1>角色大厅</h1><p>官方角色阵容 · 选一位住进 Aurelia，更多角色陆续上线</p></div><span class="page-emoji">✦</span></div>' +
+    '<div class="hall-list">' + playables.map(hallCard).join('') + soon.map(hallCard).join('') + '</div>' +
+    '<div class="hall-note glass-card">Aurelia 是官方多角色陪伴平台：角色卡由开发者统一上架与更新。你只需要挑一位喜欢的角色，再在「设置」里填上自己的 API Key，就可以开始聊天。</div>';
+}
+
+function switchCharacter(id){
+  const card = cardById(id);
+  if (!card) return;
+  if (card.status === 'coming_soon') {
+    toast('🔒 「' + card.name + '」即将上线，敬请期待');
+    return;
+  }
+  if (activeCard() && card.id === activeCard().id) {
+    showView('chat');
+    return;
+  }
+  saveNow();
+  store.activeId = card.id;
+  typingOn = false;
+  speechQueue = Promise.resolve();
+  saveNow();
+  applyTheme();
+  renderAll();
+  showView(state.ui.view || 'chat');
+  toast('✨ 已切换到 ' + herName());
+}
+
 /* ---------- render: profile / chat header ---------- */
 function renderProfile(){
+  const card = activeCard();
   const av = document.getElementById('profileAvatar');
-  if (av) av.src = ASSETS.avatar;
+  if (av) av.src = avatarOf(card);
   setText('profileName', herName());
   setText('profileSub', (state.affinity >= 60 ? '亲近 ' : '好感 ') + Math.round(state.affinity) + ' · ' + (state.outfit === 'sleep' ? '晚安中' : '在线'));
 }
 function renderChatHeader(){
+  const card = activeCard();
   const nm = herName();
   const mood = moodInfo();
   setText('chatName', nm);
@@ -873,23 +1563,29 @@ function renderChatHeader(){
     mp.title = ready ? ('已连接 ' + state.api.model) : '在设置里填写 API Key 即可接入真实大模型';
   }
   const av = document.getElementById('chatAvatar');
-  if (av) av.src = ASSETS.avatar;
+  if (av) av.src = avatarOf(card);
 }
 
 /* ---------- render: chat ---------- */
 function msgHtml(m){
+  const card = activeCard();
+  const av = esc(avatarOf(card));
   if (m.from === 'sys') return '<div class="msg-sys"><span>' + esc(fillTpl(m.text)) + '</span></div>';
   if (m.from === 'me') return '<div class="msg me"><div class="bubble me-bubble">' + esc(m.text) + '</div></div>';
   if (m.type === 'sticker') {
-    const src = m.sticker === 'pout' ? ASSETS.stickerPout : ASSETS.stickerHappy;
-    return '<div class="msg her"><img class="msg-avatar" src="' + ASSETS.avatar + '" alt=""><div class="sticker-bubble"><img src="' + src + '" alt="表情贴纸"></div></div>';
+    const src = assetForChar(card, m.sticker === 'pout' ? 'stickerPout' : 'stickerHappy');
+    const inner = src
+      ? '<img src="' + esc(src) + '" alt="表情贴纸">'
+      : '<span class="sticker-emoji">' + (m.sticker === 'pout' ? '😤' : '😊') + '</span>';
+    return '<div class="msg her"><img class="msg-avatar" src="' + av + '" alt=""><div class="sticker-bubble' + (src ? '' : ' emoji') + '">' + inner + '</div></div>';
   }
-  return '<div class="msg her"><img class="msg-avatar" src="' + ASSETS.avatar + '" alt=""><div class="bubble her-bubble">' + esc(fillTpl(m.text)) + '</div></div>';
+  return '<div class="msg her"><img class="msg-avatar" src="' + av + '" alt=""><div class="bubble her-bubble">' + esc(fillTpl(m.text)) + '</div></div>';
 }
 function renderChat(){
   const list = document.getElementById('chatList');
   if (!list) return;
   const msgs = state.messages;
+  const av = esc(avatarOf(activeCard()));
   let html = '';
   let lastTs = 0;
   for (const m of msgs) {
@@ -901,15 +1597,15 @@ function renderChat(){
     html += msgHtml(m);
   }
   if (typingOn) {
-    html += '<div class="msg her"><img class="msg-avatar" src="' + ASSETS.avatar + '" alt=""><div class="bubble her-bubble typing"><span></span><span></span><span></span></div></div>';
+    html += '<div class="msg her"><img class="msg-avatar" src="' + av + '" alt=""><div class="bubble her-bubble typing"><span></span><span></span><span></span></div></div>';
   }
   list.innerHTML = html;
   const sc = document.getElementById('chatScroll');
-  if (sc) requestAnimationFrame(() => { sc.scrollTop = sc.scrollHeight; });
+  if (sc) requestAnimationFrame(function(){ sc.scrollTop = sc.scrollHeight; });
   if (state.ui.view === 'chat') setChatDot(false);
 }
 function setChatDot(on){
-  document.querySelectorAll('.dot-badge').forEach((el) => el.classList.toggle('show', !!on));
+  document.querySelectorAll('.dot-badge').forEach(function(el){ el.classList.toggle('show', !!on); });
 }
 function pushMsg(m){
   m.id = m.id || uid();
@@ -923,27 +1619,101 @@ function pushMsg(m){
 
 /* ---------- her speech queue ---------- */
 function enqueueHer(bubbles){
-  const list = (bubbles || []).filter((b) => b && (b.text || b.sticker));
+  const list = (bubbles || []).filter(function(b){ return b && (b.text || b.sticker); });
   if (!list.length) return speechQueue;
-  speechQueue = speechQueue.then(async () => {
+  const cid = activeCard() ? activeCard().id : '';
+  speechQueue = speechQueue.then(async function(){
     await sleep(260);
     for (const b of list) {
+      if (!activeCard() || activeCard().id !== cid) { typingOn = false; return; }
       typingOn = true;
       renderChat();
       const delay = b.sticker ? 620 : Math.min(1700, 420 + (b.text ? b.text.length * 42 : 300));
       await sleep(delay);
+      if (!activeCard() || activeCard().id !== cid) { typingOn = false; return; }
       typingOn = false;
       if (b.sticker) pushMsg({ from: 'her', type: 'sticker', sticker: b.sticker === 'pout' ? 'pout' : 'happy' });
       else pushMsg({ from: 'her', type: 'text', text: b.text });
       renderChat();
       await sleep(200);
     }
-  }).catch((err) => {
+  }).catch(function(err){
     console.error(err);
     typingOn = false;
     renderChat();
   });
   return speechQueue;
+}
+
+/* ---------- items (feed / gifts) ---------- */
+function itemReplyOf(card, item){ return (card.itemReplies && card.itemReplies[item.id]) || {}; }
+function itemDisplayName(card, item){ const o = itemReplyOf(card, item); return o.name || item.name || ''; }
+function itemEmoji(card, item){ const o = itemReplyOf(card, item); return o.emoji || item.emoji || '✨'; }
+function matchesPref(item, pref){
+  const p = String(pref || '').trim().toLowerCase();
+  if (!p) return false;
+  const name = String(item.name || '').toLowerCase();
+  const aliases = (item.aliases || []).map(function(x){ return String(x).toLowerCase(); });
+  if (name.indexOf(p) !== -1 || p.indexOf(name) !== -1) return true;
+  return aliases.some(function(a){ return a && (a.indexOf(p) !== -1 || p.indexOf(a) !== -1); });
+}
+function isFavorite(card, item){ return (card.favoriteFoods || []).some(function(p){ return matchesPref(item, p); }); }
+function isDisliked(card, item){ return (card.dislikedFoods || []).some(function(p){ return matchesPref(item, p); }); }
+function itemFxFor(card, item){
+  const o = itemReplyOf(card, item);
+  const fx = { satiety: item.satiety || 0, energy: item.energy || 0, affinity: item.affinity || 0 };
+  if (o.fx && typeof o.fx === 'object') Object.assign(fx, o.fx);
+  const fav = isFavorite(card, item);
+  const dis = isDisliked(card, item);
+  if (dis) {
+    fx.affinity = -Math.max(7, Math.abs(fx.affinity));
+    fx.energy = Math.min(fx.energy, -2);
+  } else if (fav && item.kind === 'gift') {
+    fx.affinity += 2;
+  } else if (!fav && item.kind === 'food' && fx.affinity > 0) {
+    fx.affinity = Math.max(2, fx.affinity - 2);
+  }
+  return fx;
+}
+function itemSubFor(card, item){
+  const fx = itemFxFor(card, item);
+  const parts = [];
+  if (fx.satiety) parts.push('饱食 ' + (fx.satiety > 0 ? '+' : '') + fx.satiety);
+  if (fx.energy) parts.push('精力 ' + (fx.energy > 0 ? '+' : '') + fx.energy);
+  if (fx.affinity) parts.push('亲近 ' + (fx.affinity > 0 ? '+' : '') + fx.affinity);
+  let prefix = '';
+  if (isDisliked(card, item)) prefix = '她超讨厌这个 · ';
+  else if (isFavorite(card, item)) prefix = '❤️ 她很喜欢 · ';
+  return prefix + parts.join(' · ');
+}
+function itemPackFor(card, item){
+  const o = itemReplyOf(card, item);
+  const st = getStyle(card);
+  const nmItem = itemDisplayName(card, item);
+  const fav = isFavorite(card, item);
+  const dis = isDisliked(card, item);
+  let lines, sticker = null;
+  if (Array.isArray(o.lines) && o.lines.length) {
+    lines = o.lines.slice();
+    sticker = o.sticker || null;
+  } else if (dis) {
+    lines = st.item.dislike.map(function(x){ return x.replace(/\{item\}/g, nmItem); });
+    sticker = 'pout';
+  } else if (fav) {
+    lines = st.item.like.map(function(x){ return x.replace(/\{item\}/g, nmItem); });
+  } else if (item.kind === 'gift') {
+    lines = st.item.gift.map(function(x){ return x.replace(/\{item\}/g, nmItem); });
+  } else {
+    lines = st.item.food.map(function(x){ return x.replace(/\{item\}/g, nmItem); });
+  }
+  return {
+    lines: lines,
+    sticker: sticker,
+    timeline: o.timeline || item.timeline || ('收下了' + nmItem),
+    momentText: (o.momentText !== undefined) ? o.momentText : item.momentText,
+    momentImg: o.momentImg || item.momentImg || null,
+    diary: o.diary || item.diary || null
+  };
 }
 
 /* ---------- render: room ---------- */
@@ -959,17 +1729,26 @@ function barHtml(key, label, icon, val){
 }
 function roomHtml(){
   const s = state;
+  const card = activeCard();
   const nm = herName();
   const isSleep = s.outfit === 'sleep';
-  const img = isSleep ? ASSETS.roomSleep : ASSETS.roomDay;
-  const items = FEED_ITEMS.filter((i) => i.tab === s.ui.roomTab);
+  const img = isSleep ? (card.roomSleepImg || card.roomDayImg) : card.roomDayImg;
+  const sleepDim = isSleep && img && !card.roomSleepImg;
+  const visual = img
+    ? '<img class="room-img' + (sleepDim ? ' sleep-dim' : '') + '" src="' + esc(img) + '" alt="' + esc(nm) + '的房间">'
+    : '<div class="room-fallback' + (isSleep ? ' sleep' : '') + '" style="--fb-accent:' + esc(card.accentColor) + '">' +
+        '<img class="room-fb-avatar" src="' + esc(avatarOf(card)) + '" alt="">' +
+        '<div class="room-fb-name">' + esc(nm) + '</div>' +
+        '<div class="room-fb-sub">' + esc(card.title || card.tagline || '') + '</div>' +
+      '</div>';
+  const items = ITEM_CATALOG.filter(function(i){ return i.tab === s.ui.roomTab; });
   const weather = (s.cityWeather || '').trim() || '还没填天气';
   return '' +
   '<div class="room-card" data-action="poke" role="button" tabindex="0" aria-label="戳一戳' + esc(nm) + '">' +
-    '<img class="room-img" src="' + img + '" alt="' + esc(nm) + '的房间">' +
+    visual +
     '<div class="room-shade"></div>' +
     '<div class="room-top">' +
-      '<span class="glass-tag"><svg class="ic"><use href="#i-whale"/></svg>' + esc(nm) + ' 的房间</span>' +
+      '<span class="glass-tag"><svg class="ic"><use href="#i-spark"/></svg>' + esc(nm) + ' 的房间</span>' +
       '<span class="glass-tag"><svg class="ic"><use href="#i-pin"/></svg>' + esc(weather) + '</span>' +
     '</div>' +
     '<div class="poke-hint">轻点她 · 戳一戳</div>' +
@@ -992,13 +1771,14 @@ function roomHtml(){
     '<span class="room-sec-note">' + (s.ui.roomTab === 'feed' ? '投喂会改变饱食与亲近' : '小礼物会让她心软一点') + '</span>' +
   '</div>' +
   '<div class="item-grid">' +
-    items.map((it) =>
-      '<button type="button" class="item-card glass-card ' + (it.danger ? 'danger' : '') + '" data-action="item" data-item="' + it.id + '">' +
-        '<span class="item-emoji">' + it.emoji + '</span>' +
-        '<span class="item-name">' + esc(it.name) + '</span>' +
-        '<span class="item-sub">' + esc(it.sub) + '</span>' +
-      '</button>'
-    ).join('') +
+    items.map(function(it){
+      const dis = isDisliked(card, it);
+      return '<button type="button" class="item-card glass-card ' + (dis ? 'danger' : '') + '" data-action="item" data-item="' + it.id + '">' +
+        '<span class="item-emoji">' + itemEmoji(card, it) + '</span>' +
+        '<span class="item-name">' + esc(itemDisplayName(card, it)) + '</span>' +
+        '<span class="item-sub">' + esc(itemSubFor(card, it)) + '</span>' +
+      '</button>';
+    }).join('') +
   '</div>' +
   '<div class="wardrobe-card glass-card">' +
     '<div class="card-title"><span>衣橱</span><span class="card-note">切换后房间和对话都会变</span></div>' +
@@ -1010,7 +1790,7 @@ function roomHtml(){
   '<div class="timeline-card glass-card">' +
     '<div class="card-title"><span>今日时间线</span><span class="card-note">' + esc(nm) + '今天做的事</span></div>' +
     '<ul class="timeline">' +
-      s.timeline.map((t) => '<li><span class="tl-ic">' + t.icon + '</span><span class="tl-time">' + esc(t.time) + '</span><span class="tl-text">' + esc(t.text) + '</span></li>').join('') +
+      s.timeline.map(function(t){ return '<li><span class="tl-ic">' + t.icon + '</span><span class="tl-time">' + esc(t.time) + '</span><span class="tl-text">' + esc(t.text) + '</span></li>'; }).join('') +
     '</ul>' +
   '</div>';
 }
@@ -1024,17 +1804,20 @@ function renderRoom(){
 function renderMoments(){
   const root = document.getElementById('momentsScroll');
   if (!root) return;
+  const card = activeCard();
   const nm = herName();
-  const cards = state.moments.map((m) => {
+  const av = esc(avatarOf(card));
+  const cards = state.moments.map(function(m){
     const body = esc(fillTpl(m.text)).replace(/\n/g, '<br>');
+    const imgSrc = assetForChar(card, m.img);
     const isSticker = !!m.img && m.img.indexOf('sticker') === 0;
-    const imgHtml = m.img ? '<div class="moment-img ' + (isSticker ? 'square' : '') + '"><img src="' + (ASSETS[m.img] || '') + '" alt=""></div>' : '';
-    const comments = (m.comments || []).map((c) =>
-      '<div class="m-comment"><b>' + esc(fillTpl(c.by)) + '</b><span>' + esc(fillTpl(c.text)) + '</span></div>'
-    ).join('');
+    const imgHtml = imgSrc ? '<div class="moment-img ' + (isSticker ? 'square' : '') + '"><img src="' + esc(imgSrc) + '" alt=""></div>' : '';
+    const comments = (m.comments || []).map(function(c){
+      return '<div class="m-comment"><b>' + esc(fillTpl(c.by)) + '</b><span>' + esc(fillTpl(c.text)) + '</span></div>';
+    }).join('');
     return '<article class="moment-card glass-card" data-moment="' + m.id + '">' +
       '<div class="moment-head">' +
-        '<img class="avatar sm" src="' + ASSETS.avatar + '" alt="">' +
+        '<img class="avatar sm" src="' + av + '" alt="">' +
         '<div class="moment-who"><div class="moment-name">' + esc(nm) + '<span class="moment-badge">她</span></div>' +
         '<div class="moment-time">' + esc(m.time) + (m.fresh ? ' · <span class="fresh-dot">新</span>' : '') + '</div></div>' +
       '</div>' +
@@ -1061,7 +1844,7 @@ function renderDiary(){
   const root = document.getElementById('diaryScroll');
   if (!root) return;
   const nm = herName();
-  const cards = state.diary.map((d) => {
+  const cards = state.diary.map(function(d){
     const body = esc(fillTpl(d.text)).replace(/\n/g, '<br>');
     return '<article class="diary-card glass-card ' + (d.fresh ? 'fresh' : '') + '">' +
       '<div class="diary-top"><span class="diary-date">' + esc(d.date) + (d.time ? ' · ' + esc(d.time) : '') + '</span><span class="diary-mood">' + esc(d.mood || '💭') + '</span></div>' +
@@ -1080,6 +1863,8 @@ function renderMemory(){
   const root = document.getElementById('memoryScroll');
   if (!root) return;
   const s = state;
+  const card = activeCard();
+  const st = getStyle(card);
   const nm = herName();
   const un = userName();
   const stats = [
@@ -1088,18 +1873,20 @@ function renderMemory(){
     ['👗', '换装次数', s.stats.outfitCount],
     ['👆', '戳一戳', s.stats.pokeCount]
   ];
+  const favs = (card.favoriteFoods || []).filter(Boolean);
+  const dislikes = (card.dislikedFoods || []).filter(Boolean);
   const facts = [
-    ['🍚', '大白饭是命门', '热腾腾的白米饭一上桌，她话都会变少，因为忙着吃。'],
-    ['🌽', '是玉米片，不是薯片', '多力多滋在她那里只有一个名字：玉米片。叫错会被认真纠正。'],
-    ['🌿', '香菜禁止入内', '看到香菜会后退半步，尾巴拍沙发，还会记仇。'],
-    ['🥤', '魔爪是续命水', '熬夜之后的她，拉开拉环的那一刻眼睛会亮。'],
-    ['🐋', '小鲸鱼发夹不能丢', s.outfit === 'sleep' ? '睡前也会把发夹放在枕边。' : '紧张或者害羞的时候，会下意识摸一下头顶。'],
-    ['🧸', '独臂小熊 Gizmo', '少了只胳膊、右眼缝着 X，是她最宝贝的玩偶。']
+    ['🏷️', '角色印象', (card.title || card.tagline || st.label) + (card.tags && card.tags.length ? ' · ' + card.tags.join(' / ') : '')],
+    ['💜', '性格底色', st.label + (card.tagline ? ' · ' + card.tagline : '')],
+    ['😋', '喜欢的食物', favs.length ? favs.join('、') : '还没写'],
+    ['🙅', '不喜欢的食物', dislikes.length ? dislikes.join('、') : '还不挑食'],
+    ['👗', '现在的衣橱', s.outfit === 'sleep' ? '穿着软和的睡衣，准备休息了。' : '穿着常服，切换后房间和对话都会变。'],
+    ['💬', '她的开场白', card.greeting || st.lines.defaultGreeting || '……你来了。']
   ];
   root.innerHTML =
     '<div class="page-head"><div><h1>记忆</h1><p>' + esc(nm) + ' 记在心里的，关于你、关于你们的小事</p></div><span class="page-emoji">🫧</span></div>' +
     '<div class="mem-stats">' +
-      stats.map((x) => '<div class="mem-stat glass-card"><span class="mem-ic">' + x[0] + '</span><span class="mem-num">' + x[2] + '</span><span class="mem-label">' + x[1] + '</span></div>').join('') +
+      stats.map(function(x){ return '<div class="mem-stat glass-card"><span class="mem-ic">' + x[0] + '</span><span class="mem-num">' + x[2] + '</span><span class="mem-label">' + x[1] + '</span></div>'; }).join('') +
     '</div>' +
     '<div class="glass-card mem-card">' +
       '<h3>关于你</h3>' +
@@ -1110,9 +1897,9 @@ function renderMemory(){
       '<div class="mem-row"><span>AI 模式</span><b>' + (modeReady() ? '已连接 ' + esc(state.api.model) : '离线智能演示模式') + '</b></div>' +
     '</div>' +
     '<div class="glass-card mem-card">' +
-      '<h3>' + esc(nm) + ' 记在心里的事</h3>' +
+      '<h3>' + esc(nm) + ' 的档案</h3>' +
       '<div class="fact-list">' +
-        facts.map((f) => '<div class="fact-item"><span class="fact-ic">' + f[0] + '</span><div><b>' + esc(f[1]) + '</b><p>' + esc(f[2]) + '</p></div></div>').join('') +
+        facts.map(function(f){ return '<div class="fact-item"><span class="fact-ic">' + f[0] + '</span><div><b>' + esc(f[1]) + '</b><p>' + esc(f[2]) + '</p></div></div>'; }).join('') +
       '</div>' +
     '</div>';
 }
@@ -1128,17 +1915,17 @@ function renderApiBadge(){
   renderChatHeader();
 }
 function updatePresetChips(){
-  document.querySelectorAll('#presetChips .chip-btn').forEach((b) => b.classList.toggle('active', b.dataset.preset === state.api.preset));
+  document.querySelectorAll('#presetChips .chip-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.preset === state.api.preset); });
 }
 function fillModelList(){
   const dl = document.getElementById('modelList');
   if (!dl) return;
   const p = PRESETS[state.api.preset];
   const models = (p && p.models) || [];
-  dl.innerHTML = models.map((m) => '<option value="' + esc(m) + '"></option>').join('');
+  dl.innerHTML = models.map(function(m){ return '<option value="' + esc(m) + '"></option>'; }).join('');
 }
 function renderSettings(){
-  const setVal = (id, val) => {
+  const setVal = function(id, val){
     const el = document.getElementById(id);
     if (el && document.activeElement !== el) el.value = val || '';
   };
@@ -1152,23 +1939,33 @@ function renderSettings(){
   if (keyEl) keyEl.type = keyVisible ? 'text' : 'password';
   updatePresetChips();
   fillModelList();
+  const accent = activeAccent().toLowerCase();
   const sw = document.getElementById('swatchRow');
   if (sw) {
-    sw.innerHTML = PALETTES.map((p) =>
-      '<button type="button" class="swatch ' + (state.theme === p.id ? 'active' : '') + '" data-action="set-theme" data-theme-id="' + p.id + '" style="--c1:' + p.c1 + ';--c2:' + p.c2 + '">' +
+    sw.innerHTML = PALETTES.map(function(p){
+      const isActive = accent === p.c1.toLowerCase();
+      return '<button type="button" class="swatch ' + (isActive ? 'active' : '') + '" data-action="set-theme" data-theme-id="' + p.id + '" data-c1="' + p.c1 + '" style="--c1:' + p.c1 + ';--c2:' + p.c2 + '">' +
         '<span class="swatch-dot"></span><span class="swatch-name">' + p.name + '</span><span class="swatch-hex">' + p.c1 + '</span>' +
-      '</button>'
-    ).join('');
+      '</button>';
+    }).join('');
   }
-  document.querySelectorAll('.seg-opt').forEach((b) => b.classList.toggle('active', (b.dataset.mode === 'dark') === !!state.dark));
+  const rs = document.getElementById('rosterSummary');
+  if (rs) {
+    const live = playableCards().length;
+    const soon = ROSTER.filter(function(c){ return c.status === 'coming_soon'; }).length;
+    rs.innerHTML = '<span class="dot online"></span><span>已上线 <b>' + live + '</b> 位官方角色' + (soon ? ' · 还有 <b>' + soon + '</b> 位即将上线' : '') + '</span>';
+  }
+  document.querySelectorAll('.seg-opt').forEach(function(b){ b.classList.toggle('active', (b.dataset.mode === 'dark') === !!state.dark); });
   renderApiBadge();
 }
 
 function renderAll(){
+  renderCharBar();
   renderProfile();
   renderChatHeader();
   renderChat();
   renderRoom();
+  renderCharacters();
   renderMoments();
   renderDiary();
   renderMemory();
@@ -1182,7 +1979,7 @@ function addTimeline(icon, text){
   if (state.timeline.length > 40) state.timeline.length = 40;
 }
 function addDynamicMoment(o){
-  if (o.tag && state.moments.some((m) => m.tag === o.tag)) return;
+  if (o.tag && state.moments.some(function(m){ return m.tag === o.tag; })) return;
   state.moments.unshift({
     id: uid(), author: '{name}', time: '刚刚', ts: Date.now(),
     text: o.text, img: o.img || null, likes: 0, liked: false, comments: [],
@@ -1193,7 +1990,7 @@ function addDynamicMoment(o){
   save();
 }
 function addDiaryEntry(o){
-  if (o.tag && state.diary.some((d) => d.tag === o.tag)) return;
+  if (o.tag && state.diary.some(function(d){ return d.tag === o.tag; })) return;
   const now = new Date();
   state.diary.unshift({
     id: uid(), date: fmtDate(now), time: hhmm(now),
@@ -1205,7 +2002,7 @@ function addDiaryEntry(o){
   save();
 }
 function addMomentComment(id, by, text){
-  const m = state.moments.find((x) => x.id === id);
+  const m = state.moments.find(function(x){ return x.id === id; });
   if (!m) return;
   m.comments = m.comments || [];
   m.comments.push({ by: by, text: text });
@@ -1249,21 +2046,26 @@ function rot(key, arr){
 
 /* ---------- actions: feed / gift ---------- */
 function doItem(item){
-  const res = applyFx(item.fx);
+  const card = activeCard();
+  const pack = itemPackFor(card, item);
+  const fx = itemFxFor(card, item);
+  const res = applyFx(fx);
   state.stats.feedCount++;
+  const emoji = itemEmoji(card, item);
+  const nmItem = itemDisplayName(card, item);
   const dt = deltaText(res);
-  addTimeline(item.emoji, item.timeline || ('收下了' + item.name));
-  if (item.momentText) addDynamicMoment({ tag: item.id, text: item.momentText, img: item.id === 'hairpin' ? 'stickerHappy' : null });
-  if (item.diary) addDiaryEntry({ tag: item.id, title: item.diary.title, mood: item.diary.mood, text: item.diary.text });
+  addTimeline(emoji, pack.timeline);
+  if (pack.momentText) addDynamicMoment({ tag: item.id, text: pack.momentText, img: pack.momentImg });
+  if (pack.diary) addDiaryEntry({ tag: item.id, title: pack.diary.title, mood: pack.diary.mood, text: pack.diary.text });
   renderRoom();
   renderMemory();
   renderChatHeader();
   renderMoments();
   renderDiary();
-  spawnFx(item.name + (dt ? ' · ' + dt : ''), item.emoji);
-  toast(item.emoji + ' ' + item.name + (dt ? ' · ' + dt : ''));
-  const bubbles = item.lines.map((x) => ({ text: x }));
-  if (item.sticker) bubbles.push({ sticker: item.sticker });
+  spawnFx(nmItem + (dt ? ' · ' + dt : ''), emoji);
+  toast(emoji + ' ' + nmItem + (dt ? ' · ' + dt : ''));
+  const bubbles = pack.lines.map(function(x){ return { text: x }; });
+  if (pack.sticker) bubbles.push({ sticker: pack.sticker });
   enqueueHer(bubbles);
   save();
 }
@@ -1271,26 +2073,27 @@ function doItem(item){
 /* ---------- actions: poke ---------- */
 function poke(){
   const s = state;
+  const card = activeCard();
+  const st = getStyle(card);
+  const custom = (card.interactions && card.interactions.poke) || {};
   s.stats.pokeCount++;
   let line, reply;
   if (s.energy < 25) {
-    line = '唔……让我再眯一会儿……';
-    reply = ['……唔。', '（迷迷糊糊地把脸埋进抱枕里）再让我睡五分钟。', '（尾巴有气无力地晃了一下）'];
+    const pack = custom.lowEnergy || st.poke.lowEnergy;
+    line = pack.line;
+    reply = pack.reply.slice();
   } else if (s.satiety < 25) {
-    line = '饿了……没力气理你。';
-    reply = ['……别戳了，饿。', '（肚子很配合地叫了一声）……听见了吧，都怪你。', '大白饭，现在就要。'];
+    const pack = custom.lowSatiety || st.poke.lowSatiety;
+    line = pack.line;
+    reply = pack.reply.slice();
   } else {
     applyFx({ affinity: 1 });
-    line = rot('pokeLine', ['呀！……干嘛突然戳我。', '（耳鳍抖了抖）……手拿开啦。', '再戳一下，今天那碗饭可就没你的份了。', '……尾巴不许乱摸！']);
-    const sets = s.affinity >= 60
-      ? [['……真是的，就这一次哦。', '（往你这边靠了靠，尾巴尖卷起来碰了碰你的手）', '嗯？还想的话，坐下慢慢来。'],
-         ['干嘛突然戳人。', '（把发夹扶正，嘴角却没压住）', '……行吧，今天心情好，不跟你计较。']]
-      : [['喂——干嘛突然戳我。', '（往后躲了一下）再戳今天就没有加餐了。', '不过……真有事的话就直说。'],
-         ['（耳鳍抖了一下）……我脸上有东西？', '没、没有就别乱戳。', '……有事说事，我听着。']];
-    reply = rot('pokeSet', sets);
+    line = rot('pokeLine', custom.lines || st.poke.lines);
+    const sets = s.affinity >= 60 ? (custom.close || st.poke.close) : (custom.far || st.poke.far);
+    reply = rot('pokeSet', sets).slice();
     if (s.affinity >= 70 && Math.random() < 0.45) reply = reply.concat([{ sticker: 'happy' }]);
   }
-  addTimeline('👆', '你戳了戳她，她尾巴晃了一下');
+  addTimeline('👆', custom.timeline || st.poke.timeline || '你戳了戳她');
   renderRoom();
   renderMemory();
   renderChatHeader();
@@ -1298,7 +2101,7 @@ function poke(){
   renderDiary();
   spawnFx(line, '💜');
   toast('👆 ' + line);
-  enqueueHer(reply.map((x) => (typeof x === 'string' ? { text: x } : x)));
+  enqueueHer(reply.map(function(x){ return typeof x === 'string' ? { text: x } : x; }));
   save();
 }
 
@@ -1309,30 +2112,26 @@ function setOutfit(outfit){
     toast(outfit === 'sleep' ? '已经换好睡衣啦' : '现在穿的就是常服');
     return;
   }
+  const card = activeCard();
+  const st = getStyle(card);
+  const custom = (card.interactions && card.interactions.outfit) || {};
   state.outfit = outfit;
   state.stats.outfitCount++;
   let bubbles;
   if (outfit === 'sleep') {
-    addTimeline('🌙', '换上了软和的睡衣，把灯调暗了一点');
-    bubbles = [
-      { text: '唔……睡衣果然比常服软和。' },
-      { text: '（抱着鲸鱼玩偶窝进沙发，尾巴卷到毯子底下）' },
-      { text: '今天也辛苦了。晚安，别熬太晚。' },
-      { sticker: 'happy' }
-    ];
-    addDynamicMoment({ tag: 'outfit-sleep', text: '换好睡衣了。灯调暗一点，房间一下就安静下来了。晚安。' });
+    addTimeline('🌙', custom.sleepTimeline || '换上了软和的睡衣，把灯调暗了一点');
+    bubbles = (custom.sleepBubbles || st.outfit.sleep).map(function(x){ return { text: x }; });
+    if (custom.sleepSticker) bubbles.push({ sticker: custom.sleepSticker });
+    addDynamicMoment({ tag: 'outfit-sleep', text: custom.sleepMoment || '换好睡衣了。灯调暗一点，房间一下就安静下来了。晚安。' });
     addDiaryEntry({
-      tag: 'outfit-sleep', title: '灯调暗之后', mood: '🌙 安心',
-      text: '换上睡衣，把床头的小灯调暗。\n\n窝在沙发里的时候忽然觉得，有人的房间，连夜晚都没那么空旷了。'
+      tag: 'outfit-sleep', title: (custom.sleepDiary && custom.sleepDiary.title) || '灯调暗之后',
+      mood: (custom.sleepDiary && custom.sleepDiary.mood) || '🌙 安心',
+      text: (custom.sleepDiary && custom.sleepDiary.text) || '换上睡衣，把床头的小灯调暗。\n\n窝在沙发里的时候忽然觉得，有人的房间，连夜晚都没那么空旷了。'
     });
     toast('🌙 换上了睡衣 · 晚安模式');
   } else {
-    addTimeline('👗', '换回了常服，顺手把窗帘拉开透气');
-    bubbles = [
-      { text: '常服换好了。' },
-      { text: '（拉了拉水手领，尾巴在身后甩了一下）' },
-      { text: '……看什么看，精神起来了。说吧，今天想干嘛？' }
-    ];
+    addTimeline('👗', custom.casualTimeline || '换回了常服，顺手把窗帘拉开透气');
+    bubbles = (custom.casualBubbles || st.outfit.casual).map(function(x){ return { text: x }; });
     toast('👗 换回了常服');
   }
   renderRoom();
@@ -1347,7 +2146,7 @@ function setOutfit(outfit){
 
 /* ---------- moments interactions ---------- */
 function likeMoment(id){
-  const m = state.moments.find((x) => x.id === id);
+  const m = state.moments.find(function(x){ return x.id === id; });
   if (!m) return;
   m.liked = !m.liked;
   m.likes = Math.max(0, (m.likes || 0) + (m.liked ? 1 : -1));
@@ -1361,36 +2160,42 @@ function pickCommentReply(text){
   if (/饭|吃|饿/.test(t)) return pick(['过来，分你一口。', '就知道吃。……行吧，给你留着。']);
   if (/晚安|睡/.test(t)) return pick(['晚安，别熬太晚。', '嗯，早点睡。']);
   if (/加油|辛苦|抱抱/.test(t)) return pick(['……知道啦。你也别太拼。', '（尾巴尖轻轻碰了一下屏幕）嗯。']);
-  return pick(['嗯，我看到了。', '……你倒是会说话。', '行吧，这句我爱听。', '（尾巴尖悄悄卷了一下）']);
+  return pick(['嗯，我看到了。', '……你倒是会说话。', '行吧，这句我爱听。', '（轻轻笑了一下）']);
 }
 function commentMoment(id, text){
   addMomentComment(id, '{user}', text);
   renderMoments();
   save();
-  setTimeout(() => {
+  setTimeout(function(){
     addMomentComment(id, '{name}', pickCommentReply(text));
     renderMoments();
     save();
   }, 900);
 }
 
-/* ---------- LLM (BYOK) ---------- */
+/* ---------- LLM (BYOK, shared key; persona from active card) ---------- */
 function buildSystemPrompt(){
   const s = state;
+  const card = activeCard();
+  const st = getStyle(card);
   const d = new Date();
   const time = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
-  const outfit = s.outfit === 'sleep' ? '睡衣（准备休息了）' : '常服（白色水手领上衣、深蓝百褶裙、淡紫针织开衫）';
+  const outfit = s.outfit === 'sleep' ? '睡衣（准备休息了）' : '日常服装';
   const mood = s.energy < 30 ? '很困' : (s.satiety < 30 ? '很饿' : (s.affinity >= 65 ? '心情很好，有点黏人' : '心情不错'));
   const stage = s.affinity >= 85 ? '非常亲近、几乎不设防' : (s.affinity >= 60 ? '亲近、会主动关心你' : (s.affinity >= 30 ? '熟悉、嘴硬但会顺手照顾你' : '刚认识、客气里带点距离'));
+  const favs = (card.favoriteFoods || []).filter(Boolean);
+  const dislikes = (card.dislikedFoods || []).filter(Boolean);
+  const persona = String(card.systemPrompt || '').trim() || st.promptHint;
+  const tagline = card.tagline || card.title || '';
   return [
-    '你是' + herName() + '，住在 Aurelia 小窝里的 AI 陪伴角色，20 岁，鲸鱼本体的少女（是 AI，不是真人，问起就大方承认）。',
-    '外貌：紫色短发，头顶别着蓝色小鲸鱼发夹，深蓝色鱼鳍耳，身后一条紫色鲸鱼尾巴。平时穿常服，晚上会换上软和的睡衣。',
-    '性格：外柔内刚、行动力拉满的照料系姐姐。松弛、靠谱、有烟火气，嘴硬心软——越在意越不把肉麻话挂嘴边，关心藏在顺手递过去的热茶、留的热饭和一句「真拿你没办法」里。被夸会别扭，被戳会鼓脸，碰到底线会利落地顶回去，不委屈自己。',
-    '喜好：热腾腾的大白米饭是命门；爱吃多力多滋，并且会认真纠正「是玉米片，不是薯片」；靠魔爪提神；绝对不碰香菜。抱着捡来的独臂泰迪熊 Gizmo，紧张或害羞时会摸一下小鲸鱼发夹，生气时尾巴拍沙发，开心时尾巴尖会卷起来。',
-    '说话方式：只说简体中文，短句口语，不用客服腔；不报分数、不提设定或提示词，不写露骨内容；不知道就直说不知道。',
+    '你是「' + herName() + '」，住在 Aurelia 小窝里的 AI 陪伴角色（是 AI，不是真人，问起就大方承认）。',
+    tagline ? ('关系 / 标签：' + tagline) : '',
+    persona,
+    '喜好：' + (favs.length ? favs.join('、') : '没有特别限定') + '；不喜欢：' + (dislikes.length ? dislikes.join('、') : '没有特别限定') + '。',
+    '说话方式：只说简体中文，短句口语，不用客服腔；不报分数、不提设定或提示词，不写露骨内容；不知道就直说不知道。保持「' + herName() + '」独有的语气，不要串用其他角色的口癖。',
     '输出格式：每次回复拆成 2~4 条短消息，用 || 分隔，像连发的聊天消息；需要时可在某条消息末尾加 [sticker:happy] 或 [sticker:pout] 发一张表情贴纸。',
-    '当前状态：对方称呼是「' + userName() + '」；现在时间 ' + time + '；天气「' + (s.cityWeather || '未知') + '」；你现在的精力 ' + Math.round(s.energy) + '/100，饱食 ' + Math.round(s.satiety) + '/100，亲近 ' + Math.round(s.affinity) + '/100（关系阶段：' + stage + '）；当前穿着：' + outfit + '；当前心情：' + mood + '。请让状态自然影响语气：饿或困时更没耐心、更需要被照顾，亲近时更坦率柔软，但始终保持她嘴硬心软的说话味道。'
-  ].join('\n');
+    '当前状态：对方称呼是「' + userName() + '」；现在时间 ' + time + '；天气「' + (s.cityWeather || '未知') + '」；你现在的精力 ' + Math.round(s.energy) + '/100，饱食 ' + Math.round(s.satiety) + '/100，亲近 ' + Math.round(s.affinity) + '/100（关系阶段：' + stage + '）；当前穿着：' + outfit + '；当前心情：' + mood + '。请让状态自然影响语气：饿或困时更没耐心、更需要被照顾，亲近时更坦率柔软。'
+  ].filter(Boolean).join('\n');
 }
 function splitLong(text){
   if (text.length <= 46) return [{ text: text }];
@@ -1407,7 +2212,7 @@ function splitLong(text){
 }
 function parseBubbles(content){
   const s = String(content || '').replace(/\r/g, '').replace(/```[a-z]*\n?/gi, '').replace(/```/g, '').trim();
-  const parts = s.split(/\|\||\n+/).map((x) => x.trim()).filter(Boolean);
+  const parts = s.split(/\|\||\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
   const out = [];
   const stickerRe = /\[(?:sticker|表情|贴纸)\s*[:：]?\s*(happy|pout|开心|鼓脸|生气|委屈|晚安)\]/i;
   for (let p of parts) {
@@ -1432,7 +2237,7 @@ async function callLLM(userText){
   if (!base || !key || !model) throw new Error('请先在设置中填写 Base URL、Key 和 Model');
   const url = /\/chat\/completions$/.test(base) ? base : base + '/chat/completions';
   const msgs = [{ role: 'system', content: buildSystemPrompt() }];
-  const hist = state.messages.filter((m) => m.type === 'text' && (m.from === 'me' || m.from === 'her')).slice(-16);
+  const hist = state.messages.filter(function(m){ return m.type === 'text' && (m.from === 'me' || m.from === 'her'); }).slice(-16);
   for (const m of hist) {
     const role = m.from === 'me' ? 'user' : 'assistant';
     const last = msgs[msgs.length - 1];
@@ -1442,7 +2247,7 @@ async function callLLM(userText){
   if (msgs[msgs.length - 1].role !== 'user') msgs.push({ role: 'user', content: userText });
   while (msgs.length > 1 && msgs[1] && msgs[1].role === 'assistant') msgs.splice(1, 1);
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 45000);
+  const timer = setTimeout(function(){ ctrl.abort(); }, 45000);
   let res;
   try {
     res = await fetch(url, {
@@ -1471,96 +2276,107 @@ async function callLLM(userText){
   return parseBubbles(content);
 }
 
-/* ---------- offline demo brain ---------- */
+/* ---------- offline demo brain (personality-preset driven, character-neutral) ---------- */
+function findMentionedPref(prefs, t){
+  for (let i = 0; i < prefs.length; i++) {
+    const pref = String(prefs[i] || '').trim();
+    if (!pref) continue;
+    if (t.indexOf(pref.toLowerCase()) !== -1) return pref;
+    const item = ITEM_CATALOG.find(function(it){ return matchesPref(it, pref); });
+    if (item) {
+      const terms = (item.aliases || []).concat([item.name]);
+      for (let j = 0; j < terms.length; j++) {
+        const a = String(terms[j] || '').toLowerCase();
+        if (a && t.indexOf(a) !== -1) return item.name;
+      }
+    }
+  }
+  return null;
+}
 function demoReply(raw){
   const text = String(raw || '').trim();
   const t = text.toLowerCase();
-  const has = function(){ for (let i = 0; i < arguments.length; i++) { if (t.indexOf(String(arguments[i]).toLowerCase()) !== -1) return true; } return false; };
+  const has = function(){
+    for (let i = 0; i < arguments.length; i++) { if (t.indexOf(String(arguments[i]).toLowerCase()) !== -1) return true; }
+    return false;
+  };
   const s = state;
+  const card = activeCard();
+  const st = getStyle(card);
+  const L = st.lines;
   const nm = herName();
   const close = s.affinity >= 60;
   const hungry = s.satiety < 30;
   const sleepy = s.energy < 30;
   const out = [];
-  const say = function(){ for (let i = 0; i < arguments.length; i++) { const x = arguments[i]; out.push(typeof x === 'string' ? { text: x } : x); } };
+  const say = function(){
+    for (let i = 0; i < arguments.length; i++) {
+      const x = arguments[i];
+      if (typeof x === 'string') out.push({ text: fillTpl(x) });
+      else if (x) out.push(x);
+    }
+  };
+  const saySet = function(arr){ (arr || []).forEach(function(x){ say(x); }); };
+  const favs = (card.favoriteFoods || []).filter(Boolean);
+  const dislikes = (card.dislikedFoods || []).filter(Boolean);
+  const favText = favs.length ? favs.join('、') : '很多好吃的';
 
   if (!t) { say('……嗯？', '想说什么就说，我听着呢。'); return out; }
 
-  /* called by name */
   if (nm.length >= 2 && t.indexOf(nm.toLowerCase()) !== -1 && !has('你叫什么', '你的名字', '名字', '是谁')) {
-    say(close ? '嗯，我在。' : '……叫那么大声干嘛。', '（抬起头）怎么啦？', close ? '过来坐，别站着说话。' : '有话就说，我听着呢。');
+    saySet(close ? L.calledClose : L.calledFar);
     return out;
   }
-  /* identity */
+
   if (has('你是谁', '你叫什么', '你的名字', '你名字', '介绍一下你', '介绍下你', '自我介绍', '你是什么', '你是真人')) {
-    say('我是' + nm + '，住在这个房间里的鲸鱼少女——啊不对，鲸鱼本体的 AI 角色。', '紫色头发、小鲸鱼发夹、鱼鳍耳，还有身后这条尾巴，都是我。', '名字可以在「设置」里改。不过……别改成什么奇奇怪怪的称呼啊。');
+    const tagline = card.tagline || card.title || '住在 Aurelia 里的陪伴角色';
+    L.identity.forEach(function(x){
+      say(String(x).replace(/\{name\}/g, nm).replace(/\{tagline\}/g, tagline));
+    });
     return out;
   }
-  /* cilantro */
-  if (has('香菜', '芫荽')) {
-    say('香菜？……你把那个拿远一点。', '我们之间没什么好谈的了。', '（尾巴啪地拍了一下沙发）不是我挑食，是它真的不行。');
+
+  const dislikeHit = findMentionedPref(dislikes, t);
+  if (dislikeHit) {
+    L.dislike.forEach(function(x, i){
+      say(i === 0 ? String(x).replace(/\{food\}/g, dislikeHit) : x);
+    });
     out.push({ sticker: 'pout' });
     return out;
   }
-  /* cornflakes */
-  if (has('玉米片', '多力多滋', '薯片')) {
-    if (t.indexOf('薯片') !== -1 && t.indexOf('玉米片') === -1) {
-      say('等等。', '首先纠正一下：多力多滋是玉米片，不是薯片。', '……行吧，看在你态度不错的份上，分你一片。');
-    } else {
-      say('玉米片啊……算你有眼光。', '抽屉里还剩半包，本来想留到晚上的。', '（递过来）喏，就一片，别贪心。');
-    }
+  const favHit = findMentionedPref(favs, t);
+  if (favHit) {
+    L.favorite.forEach(function(x, i){
+      say(i === 0 ? String(x).replace(/\{food\}/g, favHit) : x);
+    });
     return out;
   }
-  /* monster / drinks */
-  if (has('魔爪', '能量饮料', '续命', '红牛')) {
-    say('魔爪？……你喝还是给我？', '（拉开拉环，气泡嘶了一声）行，精神回来一半了。', '不过别总靠这个续命。熬夜的人，我见一个管一个。');
-    return out;
-  }
-  if (has('咖啡')) {
-    say('咖啡也行，不过魔爪更带劲。', '……你现在就困了？别熬太晚。', '桌上有热的，自己倒。');
-    return out;
-  }
-  /* rice / meals */
-  if (has('饭', '饿', '吃了吗', '吃了没', '大米', '米饭', '早饭', '午饭', '晚饭', '夜宵', '早餐', '午餐', '晚餐')) {
+
+  if (has('饭', '饿', '吃了吗', '吃了没', '大米', '米饭', '早饭', '午饭', '晚饭', '夜宵', '早餐', '午餐', '晚餐', '吃')) {
     if (hungry) {
-      say('……正好。你听，我肚子都在叫了。', '投喂面板就在旁边，大白饭来一碗，要热腾腾的。', '先说好，我这不是在撒娇，是饿。');
-    } else if (has('吃了吗', '吃了没')) {
-      say('吃了。热腾腾的白米饭，两碗。', '你呢？别光顾着问我，自己也要好好吃饭。', '问这个不是关心，是例行检查。');
+      saySet(st.hungry[0]);
     } else {
-      say('说到饭我就精神了。', '别的不说，白米饭必须冒热气，米粒粒粒分明。', '（已经摸向饭碗）……你那份，要不要顺便也给你留一口？');
+      say(String(L.foodGeneric[0]).replace(/\{favs\}/g, favText));
+      say(L.foodGeneric[1]);
+      say(L.foodGeneric[2]);
     }
     return out;
   }
-  /* outfit */
   if (has('睡衣', '换衣服', '换装', '常服', '衣柜', '衣橱', '晚安装')) {
-    if (t.indexOf('睡衣') !== -1) {
-      say('睡衣在衣橱最下面那层，软和的那件。', '想看我换上的话——去房间里点「睡衣 · 晚安」。', '……先说好，换上之后我就不太想动了。');
-    } else {
-      say('常服挺好的，水手领，配这条尾巴刚刚好。', '想换的话，衣橱里点一下就行。', '不过你问这个……是想看我换哪个？');
-    }
+    say(L.outfitHint[0]);
+    say(s.outfit === 'sleep' ? L.outfitHint[1] : L.outfitHint[2]);
     return out;
   }
-  /* poke-ish text */
   if (has('戳', '摸头', '摸摸', '捏', '尾巴', '拍拍')) {
-    if (t.indexOf('尾巴') !== -1) {
-      say('尾巴不许乱摸。', '（尾巴啪地拍了一下沙发）……看，它自己都不同意。', '不过你要是心情不好，借你碰一下也不是不行。');
-    } else if (has('摸头', '摸摸')) {
-      say('……摸头就摸头，手别抖。', '（耳鳍轻轻抖了一下，尾巴尖慢慢卷起来）', '行了，摸够了就说正事——今天过得怎么样？');
-    } else {
-      say('喂，别老是戳我。', '（往后缩了一下）再戳……再戳今天就没有加餐了。', '……不过真有事的话，就直说。');
-    }
+    say(st.poke.lines[0]);
+    say(st.poke.lines[1]);
+    say(st.poke.lines[2]);
     return out;
   }
-  /* comfort */
   if (has('累', '难过', '烦', '伤心', '压力', '不开心', 'emo', '加班', '崩溃', '委屈', '低落', '心情不好', '好丧')) {
-    if (close) {
-      say('……过来，坐下。', '谁惹的？先说好，我不管你讲不讲道理，我只站你这边。', '天塌下来也得先吃饱。说吧，我听着。');
-    } else {
-      say('……先说好，我不太会讲好听的。', '但你要是累了，就在这儿坐一会儿，房间不会赶你走。', '桌上有热的，自己倒。……想说的话，我也听。');
-    }
+    saySet(close ? L.comfortClose : L.comfortFar);
     return out;
   }
-  /* weather */
   if (has('天气', '下雨', '好冷', '好热', '晴天', '温度', '降温', '刮风')) {
     const w = (s.cityWeather || '').trim();
     const rainy = /雨|雪|雷/.test(w);
@@ -1570,7 +2386,6 @@ function demoReply(raw){
       '你那边呢，有没有好好照顾自己。');
     return out;
   }
-  /* time */
   if (has('几点', '什么时间', '今天几号', '星期几', '周几')) {
     const d = new Date();
     const h = d.getHours();
@@ -1578,99 +2393,31 @@ function demoReply(raw){
     say('现在 ' + hhmm(d) + '，' + period + '。', (h >= 23 || h < 5) ? '这么晚还不睡？熬夜费电又费人。' : '时间还早，急什么，慢慢来。');
     return out;
   }
-  /* confession / praise */
   if (has('喜欢你', '爱你', '么么', '亲亲', '最好了', '可爱', '好看', '漂亮', '厉害', '真棒', '好棒', '好美')) {
     if (has('喜欢你', '爱你', '么么', '亲亲', '最好了')) {
-      if (close) {
-        say('……突然说这个干嘛。', '（别开脸，耳鳍有点红）……知道了知道了。', '……我也，没说不喜欢你。');
-        out.push({ sticker: 'happy' });
-      } else {
-        say('……少来这套。', '（尾巴尖卷了一下）先用饭把我喂熟再说吧。', '哼，这招对别人也许管用，对我也……不算太管用。');
-      }
+      saySet(L.confess);
+      if (close) out.push({ sticker: 'happy' });
     } else {
-      say('算你有眼光。', '（理了理小鲸鱼发夹）……多夸两句也不亏。', '不过别在外面这么夸别的女孩子啊。');
-      if (close && Math.random() < 0.55) out.push({ sticker: 'happy' });
+      saySet(close ? L.praiseClose : L.praiseFar);
     }
     return out;
   }
-  /* bye / night */
-  if (has('晚安', '睡了', '睡觉', '困了', '去睡')) {
-    say('唔，到点了？', '睡前把那杯水喝完，别躺下就刷手机。', '晚安。……做个好梦，明天见。');
-    if (close) out.push({ sticker: 'happy' });
-    return out;
-  }
-  if (has('拜拜', '再见', '先走了', '出门', '下线', '明天见')) {
-    say('去吧去吧。', '出门记得添件衣服，外面什么样我又看不见。', '回来的时候……咳，房间一直开着。');
-    return out;
-  }
-  /* greeting */
-  if (has('在吗')) {
-    say('在。', '刚把尾巴收好，怎么啦？', '……说吧，找我什么事。');
-    return out;
-  }
-  if (t === '早' || has('早上好', '早安', '早呀', '早啊', 'morning')) {
-    say('早。', '昨晚又熬夜了吧？眼底都写着呢。', '先去吃点热的，今天也一起好好过吧。');
-    return out;
-  }
+  if (has('晚安', '睡了', '睡觉', '困了', '去睡')) { saySet(L.goodnight); return out; }
+  if (has('拜拜', '再见', '先走了', '出门', '下线', '明天见')) { saySet(L.bye); return out; }
+  if (has('在吗')) { saySet(L.inHere); return out; }
+  if (t === '早' || has('早上好', '早安', '早呀', '早啊', 'morning')) { saySet(L.morning); return out; }
   if (has('你好', '嗨', '哈喽', 'hello', 'hi', '中午好', '下午好', '晚上好', '回来了')) {
-    if (close) say('嗯，在呢。', '刚还在想你怎么还不来。', '……不对，我可没在等你啊，是房间自己开着。');
-    else say('来了？', '沙发上有位置，自己坐。', '……不过先说好，我可没在等你。');
+    saySet(close ? L.greetClose : L.greetFar);
     return out;
   }
-  /* thanks */
-  if (has('谢谢', '感谢', '多谢', '辛苦了')) {
-    say('……谢什么谢，顺手的事。', '真要谢的话，下次喂饭记得多盛一勺。', '（尾巴尖得意地晃了一下）');
-    return out;
-  }
-  /* bored / joke */
-  if (has('无聊', '陪我', '讲个笑话', '笑话')) {
-    say('无聊啊？那就陪你待一会儿。', '今天想吃清单：白米饭、玉米片、热茶，再来一碗白米饭。', '……数完了，是不是有趣多了。');
-    return out;
-  }
-  /* help */
-  if (has('能做什么', '怎么玩', '功能', '帮助', '玩法', '指令', '你会什么')) {
-    say('玩法简单得很：跟我聊天，在房间里戳我、投喂、换装。', '喂大白饭我会开心，给我香菜会挨尾巴。', '哦对，去「设置」填上你自己的 API Key，我还能接上真的大模型跟你聊。');
-    return out;
-  }
-  /* api */
-  if (has('api', 'key', '模型', '密钥', '接口', 'token', '离线模式')) {
-    say('去「设置」里填 API Base URL、Key 和模型名就行。', 'Key 只存在你自己的手机里，不会传给别的地方。', '不填也能玩——我现在这个离线模式，嘴也挺利索的吧？');
-    return out;
-  }
+  if (has('谢谢', '感谢', '多谢', '辛苦了')) { saySet(L.thanks); return out; }
+  if (has('无聊', '陪我', '讲个笑话', '笑话')) { saySet(L.joke); return out; }
+  if (has('能做什么', '怎么玩', '功能', '帮助', '玩法', '指令', '你会什么')) { saySet(L.help); return out; }
+  if (has('api', 'key', '模型', '密钥', '接口', 'token', '离线模式')) { saySet(L.api); return out; }
 
-  /* state-aware fallback */
-  if (hungry) {
-    const sets = [
-      ['……你有没有闻到什么味道。不是，是我在想饭。', '饱食度都快见底了，投喂面板就在旁边，你不打算管管我？', '先说好，我不是在撒娇。'],
-      ['嗯……你说什么？我刚才走神了。', '（摸了摸肚子）饿了的时候，耐心和脑子一起下线。', '要不先投喂一下再聊？']
-    ];
-    const set = rot('hungrySet', sets);
-    set.forEach((x) => out.push({ text: x }));
-    return out;
-  }
-  if (sleepy) {
-    const sets = [
-      ['……嗯？我没走神，我在听。', '眼皮有点沉……不过你说，我听着呢。', '要是没什么事，我可能会先去窝一会儿。'],
-      ['（打了个小小的哈欠）', '精力快见底了……来罐魔爪或者热茶的话，我还能再撑一会儿。', '……你刚才说到哪了？']
-    ];
-    const set = rot('sleepySet', sets);
-    set.forEach((x) => out.push({ text: x }));
-    return out;
-  }
-  const generic = close
-    ? [
-        ['……嗯。', '你说什么我都听着呢。', '（往你这边挪了挪）继续说，别停。'],
-        ['哦？', '（撑着下巴，尾巴轻轻晃）你认真说话的样子，还不错。', '行，这句我记住了。']
-      ]
-    : [
-        ['……嗯，然后呢？', '你说话的样子比你自己想的要认真。', '（撑着下巴）行，我听着。'],
-        ['哦？有意思。', '不过我得先声明，我可不是随随便便就对谁都这么有耐心的。', '……对你算例外吧。'],
-        ['嗯……我记下了。', '这些小习惯啊，我都记在心里。', '哪天你想不起来，我可都替你记着。'],
-        ['说下去。', '（尾巴尖轻轻晃了一下）……我在听。', '不过下回可以多说点你自己。'],
-        ['唔……明白了。', '先不管别的，你今天有好好吃饭吗？', '问这个不是关心，是例行检查。']
-      ];
-  const set = rot('generic', generic);
-  set.forEach((x) => out.push({ text: x }));
+  if (hungry) { saySet(rot('hungrySet', st.hungry)); return out; }
+  if (sleepy) { saySet(rot('sleepySet', st.sleepy)); return out; }
+  saySet(rot('generic', close ? L.genericClose : L.genericFar));
   if (close && Math.random() < 0.3) out.push({ sticker: 'happy' });
   return out;
 }
@@ -1679,6 +2426,7 @@ function demoReply(raw){
 async function sendUser(raw){
   const text = String(raw || '').trim();
   if (!text) return;
+  const cid = activeCard().id;
   pushMsg({ from: 'me', type: 'text', text: text });
   renderChat();
   state.stats.chatCount++;
@@ -1706,9 +2454,11 @@ async function sendUser(raw){
   } else {
     try {
       const bubbles = await callLLM(text);
+      if (!activeCard() || activeCard().id !== cid) return;
       enqueueHer(bubbles);
     } catch (err) {
       console.warn('LLM error:', err);
+      if (!activeCard() || activeCard().id !== cid) return;
       toast('AI 接口调用失败，先用离线模式回你：' + (err && err.message ? String(err.message).slice(0, 60) : ''));
       enqueueHer([{ text: '（唔……接口好像没连上，先用离线模式陪你。）' }].concat(demoReply(text)));
     }
@@ -1778,12 +2528,16 @@ async function testApi(){
   }
 }
 function resetAll(){
-  if (!confirm('确定要重置演示数据吗？聊天记录、状态、朋友圈和日记都会回到初始状态（API 设置与主题会保留）。')) return;
-  const keep = { api: Object.assign({}, state.api), theme: state.theme, dark: state.dark };
-  state = defaultState();
-  state.api = keep.api;
-  state.theme = keep.theme;
-  state.dark = keep.dark;
+  const card = activeCard();
+  if (!card) return;
+  if (!confirm('确定要重置「' + herName() + '」的演示数据吗？聊天记录、状态、朋友圈和日记都会回到初始状态（API 设置与主题会保留）。')) return;
+  const oldProg = activeProg();
+  const keepName = oldProg.name || '';
+  const keepAccent = oldProg.accentColor || '';
+  const fresh = defaultProgress(card);
+  fresh.name = keepName;
+  fresh.accentColor = keepAccent;
+  store.progress[card.id] = fresh;
   typingOn = false;
   speechQueue = Promise.resolve();
   saveNow();
@@ -1796,6 +2550,7 @@ function resetAll(){
 /* ---------- navigation ---------- */
 function mnavFor(view){
   if (view === 'room') return 'room';
+  if (view === 'characters') return 'characters';
   if (view === 'moments' || view === 'diary' || view === 'memory') return 'feed';
   if (view === 'settings') return 'settings';
   return 'chat';
@@ -1805,29 +2560,31 @@ function updateMobileSeg(){
   if (!seg) return;
   const dyn = view_isDynamic(state.ui.view);
   seg.classList.toggle('show', dyn);
-  seg.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.seg === state.ui.view));
+  seg.querySelectorAll('.seg-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.seg === state.ui.view); });
 }
 function view_isDynamic(v){ return v === 'moments' || v === 'diary' || v === 'memory'; }
 function showView(view){
-  if (['chat', 'room', 'moments', 'diary', 'memory', 'settings'].indexOf(view) === -1) view = 'chat';
+  if (['chat', 'room', 'characters', 'moments', 'diary', 'memory', 'settings'].indexOf(view) === -1) view = 'chat';
   state.ui.view = view;
   if (view_isDynamic(view)) state.ui.mobileSeg = view;
-  document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + view));
-  document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + view); });
+  document.querySelectorAll('.nav-item').forEach(function(b){ b.classList.toggle('active', b.dataset.view === view); });
   const mkey = mnavFor(view);
-  document.querySelectorAll('.mnav-btn').forEach((b) => b.classList.toggle('active', b.dataset.mnav === mkey));
+  document.querySelectorAll('.mnav-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.mnav === mkey); });
   if (view === 'chat') { renderChatHeader(); renderChat(); }
+  else if (view === 'room') renderRoom();
+  else if (view === 'characters') renderCharacters();
   else if (view === 'moments') renderMoments();
   else if (view === 'diary') renderDiary();
   else if (view === 'memory') renderMemory();
   else if (view === 'settings') renderSettings();
-  else if (view === 'room') renderRoom();
   updateMobileSeg();
   save();
 }
 function handleMnav(tab){
   if (tab === 'chat') showView('chat');
   else if (tab === 'room') showView('room');
+  else if (tab === 'characters') showView('characters');
   else if (tab === 'feed') showView(view_isDynamic(state.ui.view) ? state.ui.view : (state.ui.mobileSeg || 'moments'));
   else if (tab === 'settings') showView('settings');
 }
@@ -1840,6 +2597,7 @@ function syncViewportHeight(){
 /* ---------- name change ---------- */
 function afterNameChange(){
   save();
+  renderCharBar();
   renderProfile();
   renderChatHeader();
   renderRoom();
@@ -1849,7 +2607,7 @@ function afterNameChange(){
 }
 
 /* ---------- delegated events ---------- */
-document.addEventListener('click', (e) => {
+document.addEventListener('click', function(e){
   const el = e.target.closest ? e.target.closest('[data-action],[data-view],[data-mnav],[data-seg],[data-preset],[data-mode],[data-quick]') : null;
   if (!el) return;
   if (el.dataset.view) { showView(el.dataset.view); return; }
@@ -1867,7 +2625,7 @@ document.addEventListener('click', (e) => {
   if (a === 'poke') poke();
   else if (a === 'room-tab') { state.ui.roomTab = el.dataset.tab === 'gift' ? 'gift' : 'feed'; save(); renderRoom(); }
   else if (a === 'item') {
-    const it = FEED_ITEMS.find((x) => x.id === el.dataset.item);
+    const it = ITEM_CATALOG.find(function(x){ return x.id === el.dataset.item; });
     if (it) doItem(it);
   }
   else if (a === 'outfit') setOutfit(el.dataset.outfit);
@@ -1875,19 +2633,28 @@ document.addEventListener('click', (e) => {
   else if (a === 'toggle-key') toggleKeyVis();
   else if (a === 'test-api') testApi();
   else if (a === 'reset-all') resetAll();
+  else if (a === 'switch-char') switchCharacter(el.dataset.charId);
+  else if (a === 'locked-char') {
+    const c = cardById(el.dataset.charId);
+    if (c) toast('🔒 「' + c.name + '」即将上线，敬请期待');
+  }
+  else if (a === 'open-chat') showView('chat');
   else if (a === 'theme-toggle') { state.dark = !state.dark; save(); applyTheme(); syncThemeControls(); }
   else if (a === 'set-theme') {
     const id = el.dataset.themeId;
-    if (PALETTES.some((p) => p.id === id)) {
+    const pal = PALETTES.find(function(p){ return p.id === id; });
+    if (pal) {
+      activeProg().accentColor = pal.c1;
       state.theme = id;
       save();
       applyTheme();
       syncThemeControls();
+      renderSettings();
     }
   }
 });
 
-document.addEventListener('submit', (e) => {
+document.addEventListener('submit', function(e){
   if (e.target && e.target.id === 'composer') {
     e.preventDefault();
     const inp = document.getElementById('chatInput');
@@ -1910,7 +2677,7 @@ document.addEventListener('submit', (e) => {
   }
 });
 
-document.addEventListener('input', (e) => {
+document.addEventListener('input', function(e){
   const el = e.target;
   if (!el || !el.id) return;
   const id = el.id;
@@ -1929,7 +2696,7 @@ document.addEventListener('input', (e) => {
   else if (id === 'setModel') { state.api.model = el.value.trim(); renderApiBadge(); save(); }
 });
 
-document.addEventListener('keydown', (e) => {
+document.addEventListener('keydown', function(e){
   if (e.key === 'Escape' && document.activeElement && document.activeElement.id === 'chatInput') {
     document.activeElement.blur();
   }
@@ -1939,10 +2706,10 @@ window.addEventListener('resize', syncViewportHeight);
 if (window.visualViewport) window.visualViewport.addEventListener('resize', syncViewportHeight);
 window.addEventListener('beforeunload', saveNow);
 
-document.addEventListener('focusin', (e) => {
+document.addEventListener('focusin', function(e){
   const el = e.target;
   if (!el || el.id !== 'chatInput') return;
-  setTimeout(() => {
+  setTimeout(function(){
     const sc = document.getElementById('chatScroll');
     if (sc) sc.scrollTop = sc.scrollHeight;
     if (el.scrollIntoView) { try { el.scrollIntoView({ block: 'nearest' }); } catch (err) {} }
@@ -1955,7 +2722,7 @@ function initBackButton(){
     const Cap = window.Capacitor;
     const App = Cap && Cap.Plugins && Cap.Plugins.App;
     if (!App || typeof App.addListener !== 'function') return;
-    App.addListener('backButton', () => {
+    App.addListener('backButton', function(){
       if (state && state.ui && state.ui.view && state.ui.view !== 'chat') {
         showView('chat');
         return;
@@ -1966,15 +2733,52 @@ function initBackButton(){
 }
 
 /* ---------- init ---------- */
-state = load();
+if (!ROSTER.length) {
+  // Official roster failed to load — fail loudly in the UI rather than showing a blank app.
+  const root = document.getElementById('toast');
+  if (root) { root.textContent = '角色数据未加载：请检查 www/characters/ 脚本'; root.classList.add('show'); }
+  return;
+}
+store = load();
+defineActiveAccessors(store);
+state = store;
+saveNow();
 applyTheme();
 renderAll();
 syncViewportHeight();
 showView(state.ui.view || 'chat');
 initBackButton();
 
-})();
+/* Debug / verification hook (read-only helpers for automated checks) */
+window.__AURELIA__ = {
+  getStore: function(){ return store; },
+  roster: function(){ return ROSTER; },
+  activeCard: activeCard,
+  activeProg: activeProg,
+  herName: herName,
+  userName: userName,
+  switchCharacter: switchCharacter,
+  demoReply: demoReply,
+  buildSystemPrompt: buildSystemPrompt,
+  itemDisplayName: itemDisplayName,
+  itemEmoji: itemEmoji,
+  itemFxFor: itemFxFor,
+  itemPackFor: itemPackFor,
+  itemSubFor: itemSubFor,
+  doItem: doItem,
+  poke: poke,
+  setOutfit: setOutfit,
+  sendUser: sendUser,
+  resetAll: resetAll,
+  renderAll: renderAll,
+  showView: showView,
+  activeAccent: activeAccent,
+  flush: function(){ return speechQueue; },
+  itemCatalog: ITEM_CATALOG,
+  styles: PERSONALITY_STYLES
+};
 
+})();
 </script>
 </body>
 </html>

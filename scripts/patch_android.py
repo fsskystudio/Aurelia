@@ -33,8 +33,12 @@ APP_NAME = 'Aurelia'
 VERSION_NAME = '1.0.0'
 VERSION_CODE = '1'
 ICON_BG = '#C9B4FF'
-# legacy names that must never appear in the shipped web bundle (unicode escapes)
-BANNED = ('\u72f8\u54e9', '\u5c0f\u6c50', '\u9732\u53ef')
+# Official characters live in www/characters/ as data files under the Aurelia brand.
+REQUIRED_WEB_FILES = (
+    'characters/registry.js',
+    'characters/lili.js',
+    'characters/coming-soon.js',
+)
 
 
 def die(msg):
@@ -188,12 +192,15 @@ def verify_web_bundle():
     html = index.read_text(encoding='utf-8', errors='replace')
     if '<title>Aurelia' not in html or '>Aurelia</div>' not in html:
         die('synced web bundle is not branded Aurelia')
-    for banned in BANNED:
-        if banned in html:
-            die('banned string in synced web bundle: ' + banned)
-    if not (MAIN / 'assets' / 'public' / 'assets' / 'embed' / 'avatar.webp').is_file():
+    if 'characters/registry.js' not in html:
+        die('synced web bundle does not load characters/registry.js')
+    web_dir = MAIN / 'assets' / 'public'
+    for rel in REQUIRED_WEB_FILES:
+        if not (web_dir / rel).is_file():
+            die('synced web bundle is missing ' + rel)
+    if not (web_dir / 'assets' / 'embed' / 'avatar.webp').is_file():
         die('synced web bundle is missing assets/embed/avatar.webp')
-    info('verified synced web bundle (www -> android assets)')
+    info('verified synced web bundle (www -> android assets, official roster present)')
 
 
 def main():
